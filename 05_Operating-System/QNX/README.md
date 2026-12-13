@@ -45,6 +45,7 @@ Security design rules: keep the safety guest's interface to the infotainment gue
 
 - **[Build a QNX image from scratch for Raspberry Pi 4 Model B](Build-QNX-Image-Raspberry-Pi-4.md)**: custom target image (full SD image) and BSP route (IFS + buildfile + `mkifs`), flashing, first boot, customising, and [how the IFS works](Build-QNX-Image-Raspberry-Pi-4.md#c7-how-the-ifs-works) in QNX's six boot steps.
 - **[QNX boot sequence in 20 steps](QNX-Boot-Sequence.md)**: reset vector to HMI, with a table showing how to verify each step on the Raspberry Pi 4 and the equivalent stage on the Dragon Q6A.
+- **[QNX in 2026: latest status (PDF)](QNX-Latest-2026.pdf)**: SDP 8.0.5, OS for Safety 8.0, Hypervisor for Safety 8.0, Alloy Kore, security features, Rust, 2026 timeline, with sources.
 - **[QNX command reference](QNX-Commands.md)**: 90 commands with expected output: system, processes, scheduling, IFS, logs/tracing, devices, network, expert tools and a security audit (secpol, abilities, pathtrust, QTD).
 - **[Lab: split the IFS and measure the boot time](IFS-Split-Boot-Time-Lab.md)**: primary + secondary IFS with `mount_ifs`, boot markers, laptop timing script, results table.
 

@@ -1,0 +1,145 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>QNX in 2026: latest status</title>
+<style>
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+body{font-family:"Lato","Helvetica Neue",Arial,sans-serif;font-size:10.5pt;color:#222;line-height:1.42}
+h1{font-size:24pt;margin:0 0 4px;color:#1d2a44}h2{font-size:14.5pt;color:#1d2a44;border-bottom:2px solid #5B4FC7;padding-bottom:3px;margin:18px 0 8px;page-break-after:avoid}
+h3{font-size:11.5pt;margin:12px 0 4px;color:#3B2F8F;page-break-after:avoid}
+.sub{color:#555;font-size:11pt;margin-bottom:12px}
+.warn{background:#FFF4E5;border:1.5px solid #E8A33D;border-left:6px solid #E8A33D;border-radius:6px;padding:9px 12px;margin:12px 0;font-size:10pt}
+.warn b.t{color:#9A5B00}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.kpi{border:1.4px solid #5B4FC7;background:#EEEDFB;border-radius:8px;padding:8px;text-align:center}
+.kpi .n{font-size:17pt;font-weight:700;color:#3B2F8F}.kpi .l{font-size:8.8pt;color:#333}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:9.4pt;page-break-inside:auto}
+th{background:#1d2a44;color:#fff;text-align:left;padding:5px 6px}td{border-bottom:1px solid #ddd;padding:5px 6px;vertical-align:top}
+tr{page-break-inside:avoid}tr:nth-child(even) td{background:#f7f7fb}
+.tag{display:inline-block;font-size:8pt;padding:1px 6px;border-radius:9px;background:#E3F4EE;color:#145A3E;border:1px solid #1F7A55}
+.note{font-size:9pt;color:#555}
+img{width:100%;border:1px solid #ddd;border-radius:6px}
+.src li{font-size:8.6pt;word-break:break-all;margin-bottom:2px}
+.pb{page-break-before:always}
+footer{font-size:8pt;color:#777}
+</style></head><body>
+
+<h1>QNX in 2026: latest status</h1>
+<div class="sub">Products, releases, security features and market position, as of 13 December 2026 · Knowledge-Nexus · Naveenkumar Balasubramanian</div>
+
+<div class="warn"><b class="t">Heads-up: how this content was made.</b> The information here is gathered from <b>publicly available documents</b>: QNX/BlackBerry press releases and documentation, SEC filings, partner pages and trade press, listed in the sources at the end. It was researched and written <b>with the help of Claude</b>, Anthropic's AI assistant. It can contain mistakes or be out of date; check the original sources before you rely on it. Financial figures are as reported by BlackBerry; this is not investment advice.</div>
+
+<div class="kpis">
+<div class="kpi"><div class="n">275M+</div><div class="l">vehicles with QNX software (BlackBerry, 2026)</div></div>
+<div class="kpi"><div class="n">$80.3M</div><div class="l">QNX revenue, quarter to 31 Aug 2026 (+27% year on year)</div></div>
+<div class="kpi"><div class="n">&gt;$1.2B</div><div class="l">QNX royalty backlog (Oct 2026), up from ~$950M in Feb 2026</div></div>
+<div class="kpi"><div class="n">8.0.5</div><div class="l">latest QNX SDP 8.0 update (edition of 25 Jun 2026)</div></div>
+</div>
+
+<h2>1. The big picture</h2>
+<ul>
+<li><b>QNX is now a division of BlackBerry focused on foundational software</b>: the OS, hypervisor and tools under cars, robots, medical and industrial systems. In BlackBerry's fiscal Q2 2027 it produced almost half of group revenue.</li>
+<li><b>QNX SDP 8.0 is the base of every current product.</b> Its next-generation microkernel is designed to scale across SoCs from 2 to 64 cores with near-linear scaling, while keeping hard real-time behaviour.</li>
+<li><b>Three growth themes in 2026:</b> software-defined vehicles (Alloy Kore with Vector), Physical AI and robotics, and opening the platform to developers (QNX Everywhere, QNX Launchpad, a global hackathon).</li>
+<li><b>Safety-certified line-up is complete on 8.0:</b> QNX OS for Safety 8.0 (2025) and QNX Hypervisor for Safety 8.0 (general availability March 2026).</li>
+</ul>
+
+<h2>2. Product line-up</h2>
+<table>
+<tr><th style="width:22%">Product</th><th>What it is</th><th style="width:26%">Status (2026)</th></tr>
+<tr><td><b>QNX SDP 8.0</b><br>(QNX OS 8.0, tools, Software Center)</td><td>Next-generation microkernel RTOS and development platform; the baseline for all future QNX OS and hypervisor products. Hosts: Windows 11, Ubuntu 22.04/24.04, RHEL 9 (64-bit; no Arm or macOS hosts).</td><td>Updates 8.0.3 (Oct 2025) and <b>8.0.5</b> (Jun 2026, updated Dec 2026)</td></tr>
+<tr><td><b>QNX OS for Safety (QOS) 8.0</b></td><td>Pre-certified OS built on SDP 8.0. TÜV Rheinland certification to ISO 26262 ASIL D, IEC 61508 SIL 3, IEC 62304 Class C and ISO/SAE 21434; qualified C/C++ toolchains (ISO 26262 TCL3, IEC 61508 TL3). Binary compatible with SDP 8.0.</td><td>Launched Aug 2025; chosen for NVIDIA DRIVE AGX Thor dev kit and by Momenta/XHEART</td></tr>
+<tr><td><b>QNX Hypervisor 8.0 / for Safety 8.0</b></td><td>Embedded virtualization on the QNX microkernel: runs QNX, Linux and Android guests on one SoC with isolation and VIRTIO devices. The Safety variant adds a certified virtual machine manager targeting ISO 26262 ASIL D, IEC 61508 SIL 4 and IEC 62304 Class C use.</td><td>Hypervisor for Safety 8.0 GA 10 Mar 2026</td></tr>
+<tr><td><b>Alloy Kore</b> (with Vector)</td><td>Foundational vehicle software platform: QNX safety-certified OS and virtualization pre-integrated with Vector middleware for high-performance vehicle computers.</td><td>Early access since CES 2026; certified version (ASIL D, ISO/SAE 21434) planned for late 2026; first design win: Coretura</td></tr>
+<tr><td><b>QNX Cabin</b></td><td>Hardware-agnostic software solution related to QNX Hypervisor, for digital-cockpit development (see the QNX product pages).</td><td>Available</td></tr>
+<tr><td><b>QNX Everywhere</b></td><td>Free access to QNX software for non-commercial use: licences, quick-start images (e.g. Raspberry Pi 4), docs and samples.</td><td>Active; QNX uses it as the entry point for Physical AI developers</td></tr>
+<tr><td><b>QNX Launchpad</b></td><td>Programme giving qualifying startups and SMBs access to commercial SDP 8.0 on early-stage terms.</td><td>Announced 14 Oct 2026</td></tr>
+</table>
+
+<h2>3. What's new in QNX SDP 8.0.5</h2>
+<table>
+<tr><th style="width:20%">Area</th><th>Changes</th></tr>
+<tr><td>Kernel</td><td>Process Introspection API; container kernel support; in-kernel pipes; deferred system RAM; CPU on/off-lining fixes; new <code>procnto</code> option for a system-wide default thread stack size; <b>SSBS and Spectre v2 mitigation</b></td></tr>
+<tr><td>Networking</td><td>io-sock FreeBSD base moved from 13.5 to 14.3; new io-sock sysctl tunables</td></tr>
+<tr><td>Filesystems</td><td>Power-Safe (QNX6) trimming and defragmentation; inotify support in fsevmgr</td></tr>
+<tr><td>Services</td><td>New <b>Process Launcher and Monitor Service (PLMS)</b> for launching and monitoring components from a configuration file</td></tr>
+<tr><td>Tools</td><td>GDBServer for QNX hosts; CPU offlining and introspection utilities</td></tr>
+<tr><td>Graphics</td><td>Screen debug overlay, Vulkan loader update, new Screen Driver Development Kit</td></tr>
+<tr><td>BSP frameworks</td><td>New GPIO framework; separate PCI hardware library; PCIe Gen4/Gen5 support</td></tr>
+<tr><td>Security</td><td>New <code>secpolev_get_timestamp()</code> for security events; fixes in <code>secpolgenerate</code> and <code>libsecpolev</code>; sanitizer fixes</td></tr>
+</table>
+<p class="note">Note: the Synaptics PCIe Wi-Fi and experimental wireless drivers were not updated for 8.0.5; QNX advises not upgrading if you depend on them.</p>
+
+<h2 class="pb">4. Security features to know (QNX 8.0)</h2>
+<table>
+<tr><th style="width:24%">Feature</th><th>What it does</th><th style="width:30%">Check it (see the repo's command page)</th></tr>
+<tr><td>Security policies</td><td>A compiled policy (<code>secpol.bin</code>) pushed at boot assigns each process a type and only the abilities it needs. <code>secpolgenerate</code> records real behaviour to draft the policy; <code>secpolcompile</code> (host) compiles it; <code>secpolpush</code> enforces it.</td><td><code>secpol -v</code>, <code>ls -l /proc/boot/secpol.bin</code></td></tr>
+<tr><td>Abilities</td><td>Fine-grained privileges (priority, mounting, binding privileged ports …) instead of all-or-nothing root.</td><td><code>pidin abilities</code></td></tr>
+<tr><td>Pathtrust</td><td>Only binaries and libraries from trusted filesystems may run (procnto <code>-qt</code>); setuid bits on untrusted files are ignored. The primary IFS is implicitly trusted.</td><td><code>mount</code> shows <code>trusted</code>; untrusted exec test with <code>on -A …</code></td></tr>
+<tr><td>QNX Trusted Disk (QTD)</td><td>Integrity-protected, read-only filesystem image (built with <code>mkqfs</code>) that can be mounted as trusted.</td><td><code>mount</code> output</td></tr>
+<tr><td>Signed secondary IFS</td><td><code>mount_ifs</code> can verify an RSA-SHA256 signature before mounting; <code>mount_ifs-auth</code> always requires it.</td><td>Boot-script source</td></tr>
+<tr><td>CPU mitigations (8.0.5)</td><td>SSBS and Spectre v2 mitigation in the kernel.</td><td>Release notes / platform config</td></tr>
+</table>
+<p class="note">Secure boot of the primary image itself is a property of the SoC and loader; the Raspberry Pi 4 has no such chain, so these features are best learned there and productised on a secure-boot SoC.</p>
+
+<h2>5. Languages and toolchains</h2>
+<ul>
+<li><b>C/C++</b>: <code>qcc</code> (GCC-based) remains the main toolchain; QOS 8.0 ships qualified C/C++ toolchains.</li>
+<li><b>Rust</b>: QNX SDP 8.0 lists a QNX-adapted <code>rustc</code>/cargo flow in its utilities reference. Upstream Rust has <code>aarch64-unknown-nto-qnx800</code> and <code>x86_64-pc-nto-qnx800</code> targets (tier 3, implemented with Elektrobit). In November 2026 Ferrous Systems announced <b>Ferrocene 26.08</b> with the first TÜV SÜD-qualified Armv8-A and x86-64 targets for SDP 8.0.</li>
+<li><b>Networking stack</b>: QNX OS 8.0 always uses <b>io-sock</b> (FreeBSD-based); io-pkt is legacy (7.x).</li>
+</ul>
+
+<h2>6. 2026 timeline</h2>
+<table>
+<tr><th style="width:16%">When</th><th>Event</th></tr>
+<tr><td>Jan 2026</td><td>CES: QNX and Vector unveil <b>Alloy Kore</b> (early access; Mercedes-Benz among OEMs evaluating). QNX announced for BMW's <b>Neue Klasse</b> generation.</td></tr>
+<tr><td>Feb–Mar 2026</td><td>Embedded World: robotics and Physical AI demos. <b>QNX Hypervisor for Safety 8.0</b> generally available (10 Mar).</td></tr>
+<tr><td>Apr 2026</td><td>FY2026 results: record QNX quarter ($78.7M), royalty backlog ~$950M. Leapmotor D19 (QNX SDP 8.0 + Hypervisor for Safety 8.0 central controller) in production.</td></tr>
+<tr><td>May 2026</td><td>Robotics Summit: <i>Inside the Robot</i> report (1,000 robotics developers; 89% see Physical AI as critical within 3–5 years).</td></tr>
+<tr><td>Jun 2026</td><td><b>QNX SDP 8.0.5</b> released.</td></tr>
+<tr><td>Sep 2026</td><td>Q2 FY2027: QNX revenue $80.3M (+27%), 87% adjusted gross margin; first Alloy Kore win (<b>Coretura</b>, the Volvo Group–Daimler Truck venture), largest in QNX history; Momenta/XHEART pick QOS 8.0 for an ASIL D autonomous-driving platform.</td></tr>
+<tr><td>Oct 2026</td><td>Royalty backlog passes <b>$1.2B</b>; <b>QNX Launchpad</b> for startups announced.</td></tr>
+<tr><td>Nov 2026</td><td>First global QNX hackathon ($50,000 in prizes, built on SDP 8.0); Ferrocene for SDP 8.0; CES 2027 plans (Physical AI, robotics, SDV demos).</td></tr>
+</table>
+
+<h2 class="pb">7. Where QNX runs: SDP 8.0 board support (examples)</h2>
+<p>QNX's SDP 8.0 GA release notes list board support packages including: <b>Raspberry Pi 4 Model B</b>, generic x86-64 (Intel), NXP i.MX 8M Plus, i.MX 8QuadMax, i.MX93, Toradex Apalis/Verdin, and TI Jacinto 7 (TDA4VM and others); later BSPs add AMD Ryzen embedded and Xilinx Zynq UltraScale+ boards, plus a Raspberry Pi 5 BSP. Automotive Qualcomm and NVIDIA platforms are supported through commercial channels. <b>No public SDP 8.0 BSP was found for the Qualcomm QCS6490 (Dragon Q6A).</b></p>
+
+<h3>The QNX boot sequence you can verify on the Pi 4</h3>
+<img src="../QNX_Boot_Sequence_20_Steps.png" alt="QNX boot sequence in 20 steps">
+
+<h2>8. What this means for your learning path</h2>
+<table>
+<tr><th style="width:5%">#</th><th style="width:35%">Do this</th><th>Why (2026 relevance)</th></tr>
+<tr><td>1</td><td>Build and boot SDP 8.0 on the Pi 4 (CTI + BSP routes)</td><td>8.0 is the baseline of every current product, safety and hypervisor included</td></tr>
+<tr><td>2</td><td>Walk the 20-step boot sequence and run the 90 commands</td><td>The same concepts (IFS, syspage, resource managers) apply on production SoCs</td></tr>
+<tr><td>3</td><td>Split the IFS and time the boot</td><td>Fast critical start-up is a core automotive and robotics requirement</td></tr>
+<tr><td>4</td><td>Add a security policy, pathtrust and a signed secondary IFS</td><td>Matches ISO/SAE 21434 expectations and QNX's 8.0 security tooling</td></tr>
+<tr><td>5</td><td>Try a QNX VM with <code>mkqnximage --secpol --pathtrust --qtd</code></td><td>Fastest way to see all three security features working</td></tr>
+<tr><td>6</td><td>Write one small component in Rust for QNX 8.0</td><td>Memory-safe languages are arriving in certified QNX toolchains</td></tr>
+<tr><td>7</td><td>Read up on hypervisor guests (Linux/Android on QNX)</td><td>Mixed-criticality consolidation is how cockpit + ADAS controllers are built now</td></tr>
+</table>
+
+<h2>Sources</h2>
+<ul class="src">
+<li>BlackBerry, Q2 FY2027 results (Sep 2026): https://www.morningstar.com/news/accesswire/1226125msn/blackberry-reports-second-quarter-fiscal-year-2027-results</li>
+<li>Automotive World, "BlackBerry lifts outlook as QNX revenue hits a new high" (30 Sep 2026): https://www.automotiveworld.com/news/blackberry-lifts-outlook-as-qnx-revenue-hits-a-new-high/</li>
+<li>QNX press release, royalty backlog exceeds $1.2B (20 Oct 2026): https://qnx.software/en/press-release/2026/blackberry-qnx-royalty-backlog-exceeds-1-2-billion</li>
+<li>BlackBerry Form 10-K FY2026 (royalty backlog definition, ~$950M): https://www.sec.gov/Archives/edgar/data/1070235/000107023526000039/bbry-20260228.htm</li>
+<li>BlackBerry FY2026 results (Apr 2026): https://www.benzinga.com/node/51725318</li>
+<li>QNX SDP 8.0.5 release notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html</li>
+<li>QNX SDP 8.0.3 release notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html</li>
+<li>QNX SDP 8.0 product page (scalability 2–64 cores): https://qnx.software/en/software/products-and-solutions/qnx-software-development-platform</li>
+<li>QNX SDP 8.0 GA release notes (BSP list): https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/sdp8_rn.html</li>
+<li>QNX OS for Safety 8.0: https://blackberry.qnx.com/en/products/safety-certified/qnx-os-for-safety · launch: https://embeddedcomputing.com/technology/software-and-os/os-filesystems-libraries/qnx-launches-qnx-os-for-safety-qos-80-for-safety-and-security-critical-embedded-systems</li>
+<li>QNX Hypervisor 8.0 / for Safety 8.0: https://qnx.software/en/software/products-and-solutions/qnx-hypervisor-and-hypervisor-for-safety · GA report (MONOist, Apr 2026): https://monoist.itmedia.co.jp/mn/articles/2604/02/news089.html</li>
+<li>Alloy Kore: https://www.vector.com/en/product/alloy-kore/ · Automotive World: https://www.automotiveworld.com/topics/software-defined-vehicle/qnx-and-vector-unveil-foundational-sdv-software/</li>
+<li>QNX at CES 2026 (BMW Neue Klasse, Alloy Kore): https://qnx.software/en/events/2026/ces</li>
+<li>QNX media room (Leapmotor D19, Launchpad, reports): https://qnx.suite.accessnewswire.com/</li>
+<li>QNX Launchpad (14 Oct 2026): https://www.newswire.com/news/qnx-launchpad-introduced-to-help-startups-build-and-scale-mission-critical</li>
+<li>QNX hackathon (2 Nov 2026): https://stockhouse.com/news/press-releases/2026/11/02/qnx-launches-global-developer-hackathon-with-50-000-in-prizes-to-accelerate</li>
+<li>QNX at CES 2027 (19 Nov 2026): https://stockhouse.com/news/press-releases/2026/11/19/qnx-brings-physical-ai-and-next-generation-software-defined-vehicle-innovation</li>
+<li>Inside the Robot report (2026): https://qnx.software/content/dam/qnx-xwalk/pdf/reports/qnx-inside-the-robot-report.pdf</li>
+<li>Ferrocene SDK for QNX SDP 8.0 (Nov 2026): https://embeddedcomputing.com/technology/software-and-os/compilers-toolchains/ferrous-systems-announces-ferrocene-sdk-for-qnx-software-development-platform-sdp-80</li>
+<li>Rust nto-qnx platform support: https://doc.rust-lang.org/stable/rustc/platform-support/nto-qnx.html</li>
+<li>QNX OS System Security Guide (security policies, pathtrust): https://qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/security_policies.html</li>
+</ul>
+<footer>Generated from 05_Operating-System/QNX/pdf-source/qnx_latest_2026.html in the Knowledge-Nexus repository.</footer>
+</body></html>
