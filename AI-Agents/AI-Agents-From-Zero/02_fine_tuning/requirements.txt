@@ -1,0 +1,6 @@
+# Install CPU-only PyTorch first (smaller download, no GPU needed):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# then:
+#   pip install -r requirements.txt
+transformers
+peft

@@ -1,0 +1,2 @@
+Multi-factor authentication (MFA): turn on MFA for your university account using the authenticator app.
+MFA stops most account takeovers even when a password is stolen. Never approve an MFA prompt you did not start.

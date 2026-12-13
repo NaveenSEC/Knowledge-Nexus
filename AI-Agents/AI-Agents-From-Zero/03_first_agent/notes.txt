@@ -1,0 +1,6 @@
+Supervisor meeting: every Thursday at 11:00 in room B204.
+Thesis deadline: 30 June.
+Conference: submit the multi-agent security paper to the workshop by 15 March.
+Wi-Fi password for the lab is on the whiteboard, never in email.
+Favourite coffee place: the cafe next to the library.
+Dataset location: the shared drive, folder /projects/mas-security/data.
