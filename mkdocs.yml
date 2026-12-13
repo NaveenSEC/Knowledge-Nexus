@@ -119,6 +119,7 @@ nav:
   - Home Lab:
       - Home-Lab/README.md
       - Rack: Home-Lab/Rack.md
+      - Connections and wiring: Home-Lab/Connections.md
       - 1 Lab setup: Home-Lab/01-Lab-Setup.md
       - 2 Raspberry Pi Linux: Home-Lab/02-Raspberry-Pi-Linux.md
       - 3 Raspberry Pi QNX: Home-Lab/03-Raspberry-Pi-QNX.md

@@ -1,6 +1,6 @@
 # 1 · Lab setup: rack, network, serial consoles, SSH
 
-[← Home Lab](README.md)
+[← Home Lab](README.md) · Full wiring with every cable and pin: [Connections](Connections.md)
 
 ## 1. Assemble the rack (top to bottom)
 

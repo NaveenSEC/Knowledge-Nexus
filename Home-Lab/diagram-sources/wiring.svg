@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="860" viewBox="0 0 1500 860" font-family="Lato, Carlito, Arial, sans-serif">
+<rect width="1500" height="860" fill="#fff"/>
+<line x1="300" y1="432" x2="1400" y2="432" stroke="#E07B00" stroke-width="6"/>
+<line x1="300" y1="442" x2="1400" y2="442" stroke="#E07B00" stroke-width="3" stroke-dasharray="10 6"/>
+<rect x="276" y="424" width="48" height="26" rx="4" fill="#fff" stroke="#E07B00" stroke-width="2"/><text x="300" y="442" font-size="12" text-anchor="middle" fill="#E07B00">120 Ω</text>
+<rect x="1376" y="424" width="48" height="26" rx="4" fill="#fff" stroke="#E07B00" stroke-width="2"/><text x="1400" y="442" font-size="12" text-anchor="middle" fill="#E07B00">120 Ω</text>
+<line x1="530" y1="400" x2="530" y2="432" stroke="#E07B00" stroke-width="4"/>
+<line x1="760" y1="400" x2="760" y2="432" stroke="#E07B00" stroke-width="4"/>
+<line x1="840" y1="400" x2="840" y2="432" stroke="#E07B00" stroke-width="4"/>
+<line x1="1300" y1="480" x2="1300" y2="442" stroke="#E07B00" stroke-width="4"/>
+<line x1="770" y1="650" x2="770" y2="442" stroke="#E07B00" stroke-width="4"/>
+<rect x="900" y="448" width="360" height="22" rx="4" fill="#fff"/><text x="905" y="464" font-size="13.5" font-weight="700" fill="#E07B00">C20 CAN bus: CAN_H (solid) · CAN_L (dashed) · GND</text>
+<path d="M230,70 L260,70" fill="none" stroke="#2E6FD8" stroke-width="3.5"/>
+<rect x="226" y="59" width="38" height="20" rx="10" fill="#2E6FD8"/><text x="245" y="74" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C1</text>
+<path d="M470,70 L500,70" fill="none" stroke="#2E6FD8" stroke-width="3.5"/>
+<rect x="466" y="59" width="38" height="20" rx="10" fill="#2E6FD8"/><text x="485" y="74" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C2</text>
+<path d="M730,70 L760,70" fill="none" stroke="#2E6FD8" stroke-width="3.5"/>
+<rect x="726" y="59" width="38" height="20" rx="10" fill="#2E6FD8"/><text x="745" y="74" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C6</text>
+<path d="M560,110 L560,150 L380,150 L380,260" fill="none" stroke="#2E6FD8" stroke-width="3.5"/>
+<rect x="361" y="189" width="38" height="20" rx="10" fill="#2E6FD8"/><text x="380" y="204" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C3</text>
+<path d="M600,110 L600,165 L690,165 L690,260" fill="none" stroke="#2E6FD8" stroke-width="3.5"/>
+<rect x="671" y="189" width="38" height="20" rx="10" fill="#2E6FD8"/><text x="690" y="204" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C4</text>
+<path d="M640,110 L640,180 L1000,180 L1000,260" fill="none" stroke="#2E6FD8" stroke-width="3.5"/>
+<rect x="981" y="189" width="38" height="20" rx="10" fill="#2E6FD8"/><text x="1000" y="204" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C5</text>
+<path d="M1060,70 L1110,70" fill="none" stroke="#7B4FC7" stroke-width="3.5"/>
+<rect x="1066" y="59" width="38" height="20" rx="10" fill="#7B4FC7"/><text x="1085" y="74" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C16</text>
+<path d="M1140,110 L1140,205 L470,205 L470,260" fill="none" stroke="#222222" stroke-width="3.5"/>
+<rect x="451" y="221" width="38" height="20" rx="10" fill="#222222"/><text x="470" y="236" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C10</text>
+<path d="M1170,110 L1170,220 L780,220 L780,260" fill="none" stroke="#222222" stroke-width="3.5"/>
+<rect x="761" y="229" width="38" height="20" rx="10" fill="#222222"/><text x="780" y="244" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C11</text>
+<path d="M1200,110 L1200,235 L1090,235 L1090,260" fill="none" stroke="#222222" stroke-width="3.5"/>
+<rect x="1131" y="224" width="38" height="20" rx="10" fill="#222222"/><text x="1150" y="239" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C12</text>
+<path d="M1330,110 L1330,260" fill="none" stroke="#7B4FC7" stroke-width="3.5"/>
+<rect x="1311" y="174" width="38" height="20" rx="10" fill="#7B4FC7"/><text x="1330" y="189" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C14</text>
+<path d="M1210,340 L1250,340 L1250,245 L1400,245 L1400,110" fill="none" stroke="#7B4FC7" stroke-width="3.5"/>
+<rect x="1231" y="289" width="38" height="20" rx="10" fill="#7B4FC7"/><text x="1250" y="304" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C17</text>
+<path d="M1460,55 L1490,55 L1490,545 L1470,545" fill="none" stroke="#7B4FC7" stroke-width="3.5"/>
+<rect x="1471" y="409" width="38" height="20" rx="10" fill="#7B4FC7"/><text x="1490" y="424" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C13</text>
+<path d="M1460,90 L1480,90 L1480,685 L900,685" fill="none" stroke="#7B4FC7" stroke-width="3.5"/>
+<rect x="1081" y="674" width="38" height="20" rx="10" fill="#7B4FC7"/><text x="1100" y="689" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C15</text>
+<path d="M240,480 L400,480 L400,400" fill="none" stroke="#8A8A8A" stroke-width="3.5" stroke-dasharray="8 6"/>
+<rect x="291" y="469" width="38" height="20" rx="10" fill="#8A8A8A"/><text x="310" y="484" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C7</text>
+<path d="M240,500 L710,500 L710,400" fill="none" stroke="#8A8A8A" stroke-width="3.5" stroke-dasharray="8 6"/>
+<rect x="601" y="489" width="38" height="20" rx="10" fill="#8A8A8A"/><text x="620" y="504" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C8</text>
+<path d="M240,520 L1020,520 L1020,400" fill="none" stroke="#8A8A8A" stroke-width="3.5" stroke-dasharray="8 6"/>
+<rect x="911" y="509" width="38" height="20" rx="10" fill="#8A8A8A"/><text x="930" y="524" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C9</text>
+<path d="M470,400 L470,650" fill="none" stroke="#1F8A55" stroke-width="3.5"/>
+<rect x="451" y="589" width="38" height="20" rx="10" fill="#1F8A55"/><text x="470" y="604" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C18</text>
+<path d="M1380,380 L1380,412 L870,412 L870,400" fill="none" stroke="#B8860B" stroke-width="3.5" stroke-dasharray="3 4"/>
+<rect x="1101" y="401" width="38" height="20" rx="10" fill="#B8860B"/><text x="1120" y="416" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C19</text>
+<rect x="30" y="30" width="200" height="80" rx="10" fill="#FFFFFF" stroke="#C8C4BC" stroke-width="2"/>
+<text x="130.0" y="54" font-size="16" font-weight="700" text-anchor="middle" fill="#222">Home router</text>
+<text x="130.0" y="76" font-size="13" text-anchor="middle" fill="#444">internet, family Wi-Fi</text>
+<rect x="260" y="30" width="210" height="80" rx="10" fill="#EEEDFB" stroke="#5B4FC7" stroke-width="2"/>
+<text x="365.0" y="54" font-size="16" font-weight="700" text-anchor="middle" fill="#222">Lab router / firewall</text>
+<text x="365.0" y="76" font-size="13" text-anchor="middle" fill="#444">WAN ← home, LAN → switch</text>
+<text x="365.0" y="96" font-size="13" text-anchor="middle" fill="#444">10.10.0.1</text>
+<rect x="500" y="30" width="230" height="80" rx="10" fill="#EEEDFB" stroke="#5B4FC7" stroke-width="2"/>
+<text x="615.0" y="54" font-size="16" font-weight="700" text-anchor="middle" fill="#222">8-port gigabit switch</text>
+<text x="615.0" y="76" font-size="13" text-anchor="middle" fill="#444">lab network 10.10.0.0/24</text>
+<rect x="760" y="30" width="300" height="80" rx="10" fill="#E3F4EE" stroke="#1F7A55" stroke-width="2"/>
+<text x="910.0" y="54" font-size="16" font-weight="700" text-anchor="middle" fill="#222">Laptop (Windows)</text>
+<text x="910.0" y="76" font-size="13" text-anchor="middle" fill="#444">PuTTY, Wireshark, VS, CubeIDE</text>
+<text x="910.0" y="96" font-size="13" text-anchor="middle" fill="#444">10.10.0.100</text>
+<rect x="1110" y="30" width="350" height="80" rx="10" fill="#F2EFE9" stroke="#C8C4BC" stroke-width="2"/>
+<text x="1285.0" y="54" font-size="16" font-weight="700" text-anchor="middle" fill="#222">Powered USB hub (7 ports)</text>
+<text x="1285.0" y="76" font-size="13" text-anchor="middle" fill="#444">3× USB-UART · ST-LINK · analyser</text>
+<text x="1285.0" y="96" font-size="13" text-anchor="middle" fill="#444">USB-CAN · Q6A EDL</text>
+<rect x="330" y="260" width="260" height="140" rx="10" fill="#EEEDFB" stroke="#5B4FC7" stroke-width="2"/>
+<text x="460.0" y="284" font-size="16" font-weight="700" text-anchor="middle" fill="#222">Pi-1 · Raspberry Pi 4 (QNX)</text>
+<text x="460.0" y="306" font-size="13" text-anchor="middle" fill="#444">RJ45 · USB-C 5 V/3 A · micro-HDMI 0</text>
+<text x="460.0" y="326" font-size="13" text-anchor="middle" fill="#444">UART: pins 8 (TX) / 10 (RX) / 6 (GND)</text>
+<text x="460.0" y="346" font-size="13" text-anchor="middle" fill="#444">CAN HAT on SPI0</text>
+<text x="460.0" y="366" font-size="13" text-anchor="middle" fill="#444">10.10.0.11</text>
+<rect x="640" y="260" width="260" height="140" rx="10" fill="#E3F4EE" stroke="#1F7A55" stroke-width="2"/>
+<text x="770.0" y="284" font-size="16" font-weight="700" text-anchor="middle" fill="#222">Pi-2 · Raspberry Pi 4 (Linux)</text>
+<text x="770.0" y="306" font-size="13" text-anchor="middle" fill="#444">RJ45 · USB-C 5 V/3 A</text>
+<text x="770.0" y="326" font-size="13" text-anchor="middle" fill="#444">UART: pins 8 / 10 / 6</text>
+<text x="770.0" y="346" font-size="13" text-anchor="middle" fill="#444">2-ch CAN HAT: can0 + can1</text>
+<text x="770.0" y="366" font-size="13" text-anchor="middle" fill="#444">10.10.0.12</text>
+<rect x="950" y="260" width="260" height="140" rx="10" fill="#FBEAE7" stroke="#B5523B" stroke-width="2"/>
+<text x="1080.0" y="284" font-size="16" font-weight="700" text-anchor="middle" fill="#222">Dragon Q6A (QCS6490)</text>
+<text x="1080.0" y="306" font-size="13" text-anchor="middle" fill="#444">RJ45 · power per Radxa spec</text>
+<text x="1080.0" y="326" font-size="13" text-anchor="middle" fill="#444">debug UART header</text>
+<text x="1080.0" y="346" font-size="13" text-anchor="middle" fill="#444">USB for EDL flashing + EDL button</text>
+<text x="1080.0" y="366" font-size="13" text-anchor="middle" fill="#444">10.10.0.20</text>
+<rect x="1290" y="260" width="180" height="120" rx="10" fill="#FFF8E8" stroke="#B8860B" stroke-width="2"/>
+<text x="1380.0" y="284" font-size="16" font-weight="700" text-anchor="middle" fill="#222">Logic analyser</text>
+<text x="1380.0" y="306" font-size="13" text-anchor="middle" fill="#444">8 ch, 3.3 V</text>
+<text x="1380.0" y="326" font-size="13" text-anchor="middle" fill="#444">UART / SPI / CAN-TTL</text>
+<text x="1380.0" y="346" font-size="13" text-anchor="middle" fill="#444">share GND</text>
+<rect x="1260" y="480" width="210" height="130" rx="10" fill="#FBEAE7" stroke="#B5523B" stroke-width="2"/>
+<text x="1365.0" y="504" font-size="16" font-weight="700" text-anchor="middle" fill="#222">STM32 Discovery</text>
+<text x="1365.0" y="526" font-size="13" text-anchor="middle" fill="#444">ST-LINK USB: power,</text>
+<text x="1365.0" y="546" font-size="13" text-anchor="middle" fill="#444">SWD debug, virtual COM</text>
+<text x="1365.0" y="566" font-size="13" text-anchor="middle" fill="#444">CAN_TX/RX → transceiver</text>
+<rect x="30" y="460" width="210" height="140" rx="10" fill="#F2EFE9" stroke="#8A8A8A" stroke-width="2"/>
+<text x="135.0" y="484" font-size="16" font-weight="700" text-anchor="middle" fill="#222">Power</text>
+<text x="135.0" y="506" font-size="13" text-anchor="middle" fill="#444">USB-C PD station / PSUs</text>
+<text x="135.0" y="526" font-size="13" text-anchor="middle" fill="#444">Pi 4: 5 V / 3 A each</text>
+<text x="135.0" y="546" font-size="13" text-anchor="middle" fill="#444">Q6A: Radxa adapter</text>
+<text x="135.0" y="566" font-size="13" text-anchor="middle" fill="#444">router, switch, hub: own PSUs</text>
+<rect x="330" y="650" width="260" height="70" rx="10" fill="#FFFFFF" stroke="#C8C4BC" stroke-width="2"/>
+<text x="460.0" y="674" font-size="16" font-weight="700" text-anchor="middle" fill="#222">Monitor + USB keyboard</text>
+<text x="460.0" y="696" font-size="13" text-anchor="middle" fill="#444">first QNX boot only</text>
+<rect x="640" y="650" width="260" height="70" rx="10" fill="#FFF1E0" stroke="#E07B00" stroke-width="2"/>
+<text x="770.0" y="674" font-size="16" font-weight="700" text-anchor="middle" fill="#222">USB-CAN adapter</text>
+<text x="770.0" y="696" font-size="13" text-anchor="middle" fill="#444">CANable / PCAN-USB (laptop side)</text>
+<line x1="30" y1="770" x2="66" y2="770" stroke="#2E6FD8" stroke-width="4"/><text x="74" y="775" font-size="13.5" fill="#333">Ethernet (Cat6)</text>
+<line x1="208.0" y1="770" x2="244.0" y2="770" stroke="#8A8A8A" stroke-width="4" stroke-dasharray="8 6"/><text x="252.0" y="775" font-size="13.5" fill="#333">Power</text>
+<line x1="314.0" y1="770" x2="350.0" y2="770" stroke="#222222" stroke-width="4"/><text x="358.0" y="775" font-size="13.5" fill="#333">Serial debug (USB-UART 3.3 V)</text>
+<line x1="592.8" y1="770" x2="628.8" y2="770" stroke="#7B4FC7" stroke-width="4"/><text x="636.8" y="775" font-size="13.5" fill="#333">USB</text>
+<line x1="684.4" y1="770" x2="720.4" y2="770" stroke="#E07B00" stroke-width="4"/><text x="728.4" y="775" font-size="13.5" fill="#333">CAN bus</text>
+<line x1="804.8" y1="770" x2="840.8" y2="770" stroke="#1F8A55" stroke-width="4"/><text x="848.8" y="775" font-size="13.5" fill="#333">micro-HDMI</text>
+<line x1="946.8" y1="770" x2="982.8" y2="770" stroke="#B8860B" stroke-width="4" stroke-dasharray="3 4"/><text x="990.8" y="775" font-size="13.5" fill="#333">Logic analyser probes</text>
+<text x="30" y="810" font-size="13.5" fill="#555">Cable numbers C1–C20 match the cable table in Home-Lab/Connections.md · all serial and logic levels are 3.3 V · every debug lead also needs GND</text>
+</svg>

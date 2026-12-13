@@ -23,6 +23,7 @@ One desk-sized lab built from **2 Raspberry Pi 4 Model B boards, an STM32 Discov
 
 | # | Guide | You will |
 |---|---|---|
+| 0 | [**Connections: every cable and pin**](Connections.md) | Wire the whole lab: network, power, serial debug, USB, CAN, HDMI, SWD/JTAG, logic analyser, with a numbered wiring diagram |
 | 1 | [Lab setup: rack, network, serial, SSH](01-Lab-Setup.md) | Assemble the rack, build an isolated lab network, get serial consoles and SSH keys on every board |
 | 2 | [Raspberry Pi: Linux security](02-Raspberry-Pi-Linux.md) | Install, harden and *check* a Linux system; run the C/C++ courses natively |
 | 3 | [Raspberry Pi: QNX 8.0](03-Raspberry-Pi-QNX.md) | Boot QNX, explore the microkernel, write a message-passing server/client, look at security policies |
@@ -35,7 +36,7 @@ One desk-sized lab built from **2 Raspberry Pi 4 Model B boards, an STM32 Discov
 
 ![Home lab rack](Home_Lab_Rack.png)
 
-**Full rack page: [Rack.md](Rack.md)** (unit-by-unit layout, shopping list, assembly steps, cabling, power and heat).
+**Full rack page: [Rack.md](Rack.md)** · **Every cable: [Connections.md](Connections.md)** (unit-by-unit layout, shopping list, assembly steps, cabling, power and heat).
 
 A 10-inch mini rack keeps the boards, switch, router and power in one tidy block. Mini racks in this size range from 4U to 12U ([Project Mini Rack list](https://github.com/geerlingguy/mini-rack)). The 8U DeskPi RackMate T1 fits this lab with room for a fan panel. On a budget, a pegboard with a DIN rail and an acrylic Pi stack gives the same layout.
 
