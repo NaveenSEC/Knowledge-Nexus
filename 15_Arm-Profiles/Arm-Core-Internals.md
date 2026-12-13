@@ -9,15 +9,16 @@
 
 ## Your three boards
 
-| | Raspberry Pi 4 | Dragon Q6A | STM32 IoT Discovery |
+| | Raspberry Pi 4 | Dragon Q6A | STM32 B-U585I-IOT02A |
 |---|---|---|---|
-| Chip | Broadcom BCM2711 | Qualcomm QCS6490 | STM32L475 (B-L475E-IOT01A) **or** STM32U585 (B-U585I-IOT02A) |
-| Profile / architecture | A-profile, Armv8-A | A-profile, Armv8.2-A | M-profile: Armv7E-M (L475) or Armv8-M Mainline (U585) |
-| Cores | 4× Cortex-A72 | Kryo 670: 1× A78 prime + 3× A78 + 4× A55 (DynamIQ) | 1× Cortex-M4F (L475) or 1× Cortex-M33 with TrustZone (U585) |
-| Memory protection | MMU | MMU | MPU |
+| Chip | Broadcom BCM2711 | Qualcomm QCS6490 | STM32U585AII6Q |
+| Profile / architecture | A-profile, Armv8-A | A-profile, Armv8.2-A | M-profile, Armv8-M Mainline |
+| Cores | 4× Cortex-A72 | Kryo 670: 1× A78 prime + 3× A78 + 4× A55 (DynamIQ) | 1× Cortex-M33 with TrustZone, DSP, FPU, up to 160 MHz |
+| Memory protection | MMU | MMU | MPU + SAU (TrustZone-M) |
+| Memory | 1–8 GB DRAM (by model) | LPDDR DRAM, size by board variant | 2 MB flash + 786 KB SRAM on chip |
 | OS in your lab | QNX 8.0 (Pi-1), Linux (Pi-2) | Linux (Ubuntu), Android | Bare metal / RTOS |
 
-Check your Discovery board's label: the rows below give both variants where they differ.
+Board details and exercises: [Home Lab guide 7](../01_Home-Lab/07-STM32-Discovery.md).
 
 ## 1. Architecture, core, SoC
 
@@ -27,7 +28,7 @@ Check your Discovery board's label: the rows below give both variants where they
 
 Each core identifies itself in a read-only register:
 - **A-profile: `MIDR_EL1`.** Implementer `0x41` = Arm; part `0xD08` = Cortex-A72. Linux shows it in `/proc/cpuinfo`.
-- **M-profile: `CPUID` at `0xE000ED00`.** For example, `0x410FC241` = Arm Cortex-M4 r0p1.
+- **M-profile: `CPUID` at `0xE000ED00`.** Implementer `0x41` (Arm) and part `0xD21` = Cortex-M33, as on your STM32U585.
 
 ## 2. Registers and instruction sets
 
@@ -93,7 +94,7 @@ Secondary cores are switched on through **PSCI** calls (`CPU_ON`) to the EL3 fir
 
 | Feature | What it does | Pi 4 (A72, v8.0) | Q6A (A78/A55, v8.2) | STM32 |
 |---|---|---|---|---|
-| **TrustZone** | Secure and Non-secure worlds | Present in the core; Pi firmware doesn't set up a TEE (OP-TEE possible) | Used: QTEE in the Secure world | **L475: no** · **U585: TrustZone-M** |
+| **TrustZone** | Secure and Non-secure worlds | Present in the core; Pi firmware doesn't set up a TEE (OP-TEE possible) | Used: QTEE in the Secure world | **TrustZone-M** (enable with option byte `TZEN`) |
 | **PAN / UAO** | Kernel can't accidentally use user memory | PAN no (v8.1) | Yes | — |
 | **PAC** (pointer authentication, v8.3) | Signs return addresses against ROP | No | No | M85 only (PACBTI) |
 | **BTI** (v8.5) | Valid branch targets only (against JOP) | No | No | M85 only |
@@ -120,24 +121,24 @@ Run these yourself. Most need only a shell or the STM32 debugger.
 - **STM32 column:** STM32CubeIDE debugger: *Window → Show View → Memory* or the *SFRs* view, with the board connected over ST-LINK (SWD).
 - **Pi 4 column:** shows Linux (Pi-2) and QNX (Pi-1) where they differ.
 
-| # | What to learn | Raspberry Pi 4 (BCM2711, 4× A72) | QCS6490 (Dragon Q6A, Linux) | STM32 IoT Discovery (M4 / M33) |
+| # | What to learn | Raspberry Pi 4 (BCM2711, 4× A72) | QCS6490 (Dragon Q6A, Linux) | STM32 B-U585I-IOT02A (Cortex-M33) |
 |---|---|---|---|---|
-| 1 | **Which core is it?** | Linux: `grep -E "implementer\|part" /proc/cpuinfo \| sort \| uniq -c` → `0x41` / `0xd08` (A72) · QNX: `pidin syspage=cpuinfo` | Same command: **two different part numbers** = two core types (big A78 + LITTLE A55). Qualcomm's Kryo cores may report Qualcomm's implementer code instead of `0x41`; note what you see | Read `CPUID` at `0xE000ED00`: `0x410FC241` = M4 r0p1; part `0xD21` = M33 |
-| 2 | **Architecture features** | `grep -m1 Features /proc/cpuinfo` → `fp asimd evtstrm crc32 cpuid` (Armv8.0: no `atomics`) | Same: expect extra flags such as `atomics`, `asimddp`, `lrcpc` (Armv8.2) | M4: FPU present? Check `CPACR` (`0xE000ED88`); M33: DSP + FPU + TrustZone |
+| 1 | **Which core is it?** | Linux: `grep -E "implementer\|part" /proc/cpuinfo \| sort \| uniq -c` → `0x41` / `0xd08` (A72) · QNX: `pidin syspage=cpuinfo` | Same command: **two different part numbers** = two core types (big A78 + LITTLE A55). Qualcomm's Kryo cores may report Qualcomm's implementer code instead of `0x41`; note what you see | Read `CPUID` at `0xE000ED00`: implementer `0x41`, part number `0xD21` = Cortex-M33 (bits 15:4); note the revision bits |
+| 2 | **Architecture features** | `grep -m1 Features /proc/cpuinfo` → `fp asimd evtstrm crc32 cpuid` (Armv8.0: no `atomics`) | Same: expect extra flags such as `atomics`, `asimddp`, `lrcpc` (Armv8.2) | DSP + FPU + TrustZone: check `CPACR` (`0xE000ED88`) for FPU access, and the Security Extension via the SAU (`SAU_TYPE` at `0xE000EDD4` = number of SAU regions) |
 | 3 | **Cores and clusters** | `lscpu` → 4 cores, 1 cluster | `lscpu`; `cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_max_freq` → three speed groups (prime, gold, silver) | 1 core |
 | 4 | **Which EL does the kernel run at?** | `dmesg \| grep -i "started at EL"` → usually EL2 (Linux can host KVM) | Same command: often **EL1**, because Qualcomm's hypervisor keeps EL2 | Privileged Thread mode after reset: read `CONTROL` in the debugger |
-| 5 | **Caches** | `lscpu --caches` → L1d 32 KiB, L1i 48 KiB per core, L2 1 MiB shared | `lscpu --caches` → different L1/L2 per core type plus a shared L3 | No data cache on M4 (flash accelerator only); M33 on U585 has an instruction cache (ICACHE) |
-| 6 | **MMU / MPU** | `getconf PAGE_SIZE` (4096); `cat /proc/self/maps`; QNX: `pidin syspage=asinfo`, `pidin -p ksh mapinfo` | `getconf PAGE_SIZE`; `cat /proc/<pid>/maps` for a process | `MPU_TYPE` at `0xE000ED90` → number of regions (8 on M4, 8 or 16 on M33) |
-| 7 | **Interrupt controller** | `dmesg \| grep -i gic` → GIC-400 (GICv2); `cat /proc/interrupts` · QNX: `pidin syspage=intrinfo`, `pidin irqs` | `dmesg \| grep -i gic` → GICv3 expected; `cat /proc/interrupts` shows per-core counts | NVIC: look at `NVIC_ISER` (`0xE000E100`) and the vector table at `VTOR` (`0xE000ED08`) |
+| 5 | **Caches** | `lscpu --caches` → L1d 32 KiB, L1i 48 KiB per core, L2 1 MiB shared | `lscpu --caches` → different L1/L2 per core type plus a shared L3 | ICACHE for code; DCACHE in front of external (Octo-SPI) memory; read their control registers in the SFR view |
+| 6 | **MMU / MPU** | `getconf PAGE_SIZE` (4096); `cat /proc/self/maps`; QNX: `pidin syspage=asinfo`, `pidin -p ksh mapinfo` | `getconf PAGE_SIZE`; `cat /proc/<pid>/maps` for a process | `MPU_TYPE` at `0xE000ED90` → number of regions. With TrustZone there's a Secure MPU and a Non-secure MPU (`0xE002ED90`, the non-secure alias) |
+| 7 | **Interrupt controller** | `dmesg \| grep -i gic` → GIC-400 (GICv2); `cat /proc/interrupts` · QNX: `pidin syspage=intrinfo`, `pidin irqs` | `dmesg \| grep -i gic` → GICv3 expected; `cat /proc/interrupts` shows per-core counts | NVIC: `NVIC_ISER` (`0xE000E100`); with TrustZone, `NVIC_ITNS` decides which interrupts go to the non-secure world; two vector tables (secure `VTOR_S`, non-secure `VTOR_NS`) |
 | 8 | **Timer** | `dmesg \| grep arch_timer` → 54.00 MHz · QNX: `pidin syspage=qtime` | `dmesg \| grep arch_timer` → its frequency (Qualcomm usually 19.2 MHz) | `SysTick` at `0xE000E010`; enable `DWT_CYCCNT` (`0xE0001004`) and count cycles of a loop |
-| 9 | **Boot chain** | Pi ROM → EEPROM → `start4.elf` → kernel / IFS ([QNX steps](../05_Operating-System/QNX/QNX-Boot-Sequence.md)) | PBL → XBL → UEFI → Linux ([secure boot flow](../02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Secure-Boot-Flow.md)) | Memory at `0x08000000`: word 0 = initial SP, word 1 = reset handler |
+| 9 | **Boot chain** | Pi ROM → EEPROM → `start4.elf` → kernel / IFS ([QNX steps](../05_Operating-System/QNX/QNX-Boot-Sequence.md)) | PBL → XBL → UEFI → Linux ([secure boot flow](../02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Secure-Boot-Flow.md)) | TZEN=0: vector table at `0x08000000` (word 0 = SP, word 1 = reset). TZEN=1: boot starts in the **secure** world (secure alias `0x0C00_0000`), which then starts the non-secure image |
 | 10 | **CPU power / bring-up** | `dmesg \| grep -i psci`; `ls /sys/devices/system/cpu/cpu0/cpuidle` | Same; compare idle states of big and little cores | Low-power modes (Sleep/Stop/Standby) in the reference manual |
-| 11 | **TrustZone** | No TEE by default; try OP-TEE ([Home Lab guide 4](../01_Home-Lab/04-Raspberry-Pi-OP-TEE.md)) | `ls /dev \| grep -i -E "tee\|qsee\|qcom"` → QTEE interfaces ([QTEE](../04_Hardware-Security-Module/QTEE/)) | U585: option byte `TZEN` in STM32CubeProgrammer (**read only**: ⚠ don't change option bytes while learning); L475: no TrustZone |
+| 11 | **TrustZone** | No TEE by default; try OP-TEE ([Home Lab guide 4](../01_Home-Lab/04-Raspberry-Pi-OP-TEE.md)) | `ls /dev \| grep -i -E "tee\|qsee\|qcom"` → QTEE interfaces ([QTEE](../04_Hardware-Security-Module/QTEE/)) | Option byte `TZEN` in STM32CubeProgrammer (read it first). Secure/non-secure aliases: flash `0x0C00_0000`/`0x0800_0000`, SRAM `0x3000_0000`/`0x2000_0000`. ⚠ Turning `TZEN` off again needs an RDP regression that **erases flash**: see guide 7 before changing it |
 | 12 | **Memory ordering** | Write a two-thread test with and without `__atomic_thread_fence` / `DMB`; watch the rare reordering | Same; it shows up more on big out-of-order cores | Single core: barriers needed after MPU/VTOR changes (`DSB` + `ISB`) |
-| 13 | **Vector unit** | NEON (`asimd`): compile with `-O3`, inspect with `objdump -d` for `v` registers | NEON + dot product (`asimddp`) | M4/M33: DSP instructions (`SMLAD`); no Helium |
+| 13 | **Vector unit** | NEON (`asimd`): compile with `-O3`, inspect with `objdump -d` for `v` registers | NEON + dot product (`asimddp`) | DSP instructions (`SMLAD`), single-precision FPU; no Helium (that's M52/M55/M85) |
 | 14 | **Performance counters** | `sudo perf stat -e cycles,instructions,cache-misses ls` (Linux) | Same; run once pinned to a big core and once to a little core (`taskset`) | `DWT_CYCCNT` cycle counts |
 | 15 | **Faults** | Linux: a NULL dereference → `SIGSEGV` (MMU fault, ESR in `dmesg` for kernel faults) | Same | Trigger a fault in a test build and read `CFSR` (`0xE000ED28`) and `HFSR` in the debugger |
-| 16 | **Debug access** | JTAG on GPIO with `enable_jtag_gpio=1` in `config.txt` | Production-locked unless APDP allows it ([APDP](../02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md)) | SWD through ST-LINK. ⛔ **Never** set RDP Level 2 while learning: it permanently locks debug |
+| 16 | **Debug access** | JTAG on GPIO with `enable_jtag_gpio=1` in `config.txt` | Production-locked unless APDP allows it ([APDP](../02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md)) | SWD through the on-board STLINK-V3E. ⛔ **Never** set RDP Level 2 while learning: it locks debug, and leaving it needs a password provisioned in advance |
 
 ### Suggested order
 
@@ -155,4 +156,5 @@ Run these yourself. Most need only a shell or the STM32 debugger.
 - Trusted Firmware-A (BL31, PSCI): https://www.trustedfirmware.org/projects/tf-a/
 - Linux arm64 documentation (booting, CPU feature registers, `/proc/cpuinfo` flags): https://docs.kernel.org/arch/arm64/
 - Raspberry Pi `config.txt` (`enable_jtag_gpio`): https://www.raspberrypi.com/documentation/computers/config_txt.html
-- STM32L475 and STM32U585 reference manuals and datasheets (st.com)
+- STM32U585 datasheet, reference manual RM0456 and board user manual UM2839 (st.com)
+- B-U585I-IOT02A product page: https://www.st.com/en/evaluation-tools/b-u585i-iot02a.html · STM32U585AI: https://www.st.com/en/microcontrollers-microprocessors/stm32u585ai.html

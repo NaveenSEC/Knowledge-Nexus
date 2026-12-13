@@ -3,7 +3,7 @@
 > [!WARNING]
 > **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
 
-One desk-sized lab built from **2 Raspberry Pi 4 Model B boards, an STM32 Discovery board and a Radxa Dragon Q6A (QCS6490)**, for practising everything in this repo on real hardware: QNX, Linux hardening, TEEs, CAN/UDS, secure boot and edge AI.
+One desk-sized lab built from **2 Raspberry Pi 4 Model B boards, an STM32 B-U585I-IOT02A Discovery kit (Cortex-M33 + TrustZone) and a Radxa Dragon Q6A (QCS6490)**, for practising everything in this repo on real hardware: QNX, Linux hardening, TEEs, CAN/UDS, secure boot and edge AI.
 
 ![Home lab setup](Home_Lab_Setup.png)
 
@@ -15,7 +15,7 @@ One desk-sized lab built from **2 Raspberry Pi 4 Model B boards, an STM32 Discov
 | **Pi-2** (Pi 4 Model B) | Linux security + CAN/UDS tester + lab services + attacker tools | Raspberry Pi OS Lite 64-bit | [Linux](../05_Operating-System/Linux/): hardening, AppArmor, nftables, IDS; [TCP/IP](../07_Core-Concepts/TCP_IP/), [Cyberattacks](../12_Cyberattacks/) |
 | **OP-TEE** | Runs in **QEMU** (on the laptop with WSL2, or on Pi-2) | OP-TEE + TF-A, QEMU v8 target | [OP-TEE](../04_Hardware-Security-Module/OP-TEE/), [TEE](../04_Hardware-Security-Module/TEE/). The Pi 4 is not an OP-TEE platform |
 | **Dragon Q6A** | Qualcomm platform + edge AI | Radxa OS / Qualcomm Linux / Android 15 | [QTEE](../04_Hardware-Security-Module/QTEE/), [Secure Boot & APDP](../02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/), [Android](../05_Operating-System/Android/), NPU |
-| **STM32 Discovery / IoT board** | Bare-metal "ECU" | STM32Cube HAL / FreeRTOS | [ProgramC](../08_ProgramC/) topic 20, [AUTOSAR](../05_Operating-System/AUTOSAR/) concepts, SecOC, readout protection |
+| **STM32 B-U585I-IOT02A** (Cortex-M33, TrustZone) | Bare-metal "ECU", TrustZone-M and MCU crypto | STM32Cube HAL / FreeRTOS | [ProgramC](../08_ProgramC/) topic 20, [AUTOSAR](../05_Operating-System/AUTOSAR/) concepts, SecOC, readout protection |
 | **Laptop** | Development + analysis | Windows | Visual Studio, VS Code, Wireshark, STM32CubeIDE, QNX Momentics |
 
 **Why two Pi 4s work well:** both can run QNX 8.0 or 64-bit Linux, and you can swap their roles by swapping SD cards. **Later, a third board:** a **Pi 3B/3B+** adds a *physical* OP-TEE board; another Pi 4 gives you a separate attacker box so Pi-2 stays a clean "victim". The rack and network already have a free slot (10.10.0.13).
@@ -33,7 +33,7 @@ One desk-sized lab built from **2 Raspberry Pi 4 Model B boards, an STM32 Discov
 | 4 | [OP-TEE in QEMU](04-Raspberry-Pi-OP-TEE.md) | Build TF-A + OP-TEE + Linux for QEMU v8, run `xtest`, write a trusted application |
 | 5 | [CAN, UDS and automotive networking](05-CAN-and-Automotive-Network.md) | Wire Pi-1, Pi-2 and the STM32 on one CAN bus, sniff/replay frames, run the UDS ECU simulator (0x10/0x22/0x27), attack and defend |
 | 6 | [Dragon Q6A](06-Dragon-Q6A.md) | Run Linux and Android, check the Qualcomm security state, use the NPU |
-| 7 | [STM32 Discovery](07-STM32-Discovery.md) | Register-level GPIO, UART, CAN node, hardware RNG/crypto, readout protection, TrustZone-M (on L5/U5 boards) |
+| 7 | [STM32 Discovery](07-STM32-Discovery.md) | Register-level GPIO, UART, CAN node, hardware RNG/crypto, readout protection, TrustZone-M, hardware crypto (AES/PKA/HASH), TF-M |
 
 ## Rack
 

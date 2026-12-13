@@ -84,7 +84,12 @@ Oscillator frequency and INT pins **differ between HAT models**. Copy the `dtove
 | **CRX / RXD** | MCU **CAN_RX** pin |
 | CANH / CANL | to the CAN bus twisted pair |
 
-The CAN pins depend on the board. On the STM32F4-Discovery (STM32F407), CAN1 can use **PB9 (TX) / PB8 (RX)** or **PD1 (TX) / PD0 (RX)**. On other kits, find `CAN_TX/CAN_RX` (or `FDCAN1_TX/RX`) in the board's user manual and set them in STM32CubeMX.
+**Your board (B-U585I-IOT02A)** has an FDCAN controller but **no CAN transceiver**, so add one (3.3 V module). To find usable pins:
+1. In the STM32U585 **datasheet**, look up the alternate-function table for `FDCAN1_TX` / `FDCAN1_RX`.
+2. In the board user manual **UM2839** (connector tables for Arduino, STMod+ and Pmod), find which of those pins reach a connector and aren't already used by an on-board device.
+3. Set them in STM32CubeMX (Pinout view → FDCAN1) and wire the transceiver's TXD/RXD to them.
+
+Other kits: on the STM32F4-Discovery (STM32F407), CAN1 can use **PB9 (TX) / PB8 (RX)** or **PD1 (TX) / PD0 (RX)**.
 
 ### CAN bus wiring rules (C20)
 

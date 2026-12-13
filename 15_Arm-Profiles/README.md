@@ -32,7 +32,7 @@ Arm doesn't make chips. It designs **architectures** (the rules: instructions, r
 | **Typical cores** | Cortex-A53, A55, A72, A76, A78, A78AE, A720AE; since 2025 the **C1** family (C1-Ultra / Premium / Pro / Nano); Neoverse for servers | Cortex-R4, R5, R8, **R52, R52+**, **R82, R82AE** | Cortex-M0+, M3, **M4**, M7, M23, **M33**, M35P, M52, M55, M85 |
 | **Typical software** | Linux, Android, QNX, Windows, hypervisors | AUTOSAR Classic, safety RTOSes, Zephyr; Linux possible on R82 | FreeRTOS, Zephyr, Eclipse ThreadX, AUTOSAR Classic, bare metal |
 | **Clock / size** | ~1–4+ GHz, multi-core clusters, GBs of DRAM | Hundreds of MHz to ~1 GHz, several cores, MBs of SRAM | Tens to hundreds of MHz, KB to a few MB of SRAM |
-| **In your home lab** | Pi 4 (4× Cortex-A72), Dragon Q6A (Cortex-A78 + Cortex-A55) | none yet | STM32 IoT Discovery (Cortex-M4 on B-L475E-IOT01A, Cortex-M33 on B-U585I-IOT02A) |
+| **In your home lab** | Pi 4 (4× Cortex-A72), Dragon Q6A (Cortex-A78 + Cortex-A55) | none yet | **B-U585I-IOT02A** (STM32U585, Cortex-M33 with TrustZone) |
 
 ## 2. How each profile works
 
@@ -113,7 +113,7 @@ These are **examples of current product families**. Each supplier has many parts
 
 | Supplier | Product families (examples) | Arm cores | Typical use |
 |---|---|---|---|
-| **STMicroelectronics** | **STM32** (F0…F7, L4 in your B-L475E-IOT01A, U5 in B-U585I-IOT02A, H7, N6) | M0+, M3, M4, M7, M33, M55, M85 | General purpose, IoT, motor control, ML at the edge |
+| **STMicroelectronics** | **STM32** (F0…F7, L4, **U5 in your B-U585I-IOT02A**, H7, N6) | M0+, M3, M4, M7, M33, M55, M85 | General purpose, IoT, motor control, ML at the edge |
 | **NXP** | LPC, Kinetis, MCX, i.MX RT crossover, **S32K** (automotive) | M0+, M4, M7, M33 | Automotive body/ECUs (S32K), industrial, IoT |
 | **Infineon** | TRAVEO T2G (automotive), PSoC, XMC | M0+, M4, M7, M33 | Automotive body and cluster, industrial |
 | **Renesas** | **RA** family | M23, M33, M4, M85 | Industrial, IoT, security |
