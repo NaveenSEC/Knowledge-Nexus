@@ -1,0 +1,41 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{border:1.4px solid #C8C4BC;border-radius:10px;padding:12px 14px}
+.panel h2{font-size:17px;margin-bottom:10px;color:#333}
+.row{display:flex;align-items:center;gap:8px;justify-content:center;margin:6px 0}
+.col{display:flex;flex-direction:column}
+.cell{border:1.6px solid #5B4FC7;background:#EEEDFB;color:#3B2F8F;padding:6px 10px;font-family:monospace;font-size:13.5px;margin-top:-1.6px}
+.cell.g{border-color:#1F7A55;background:#E3F4EE;color:#145A3E}
+.cell.r{border-color:#B5523B;background:#FBEAE7;color:#7A2E1E}
+.cell.w{border-color:#C8C4BC;background:#fff;color:#444}
+.lab{font-size:12.5px;color:#666;text-align:center;margin-bottom:4px}
+.ar{font-size:20px;color:#666}
+.note{font-size:13.5px;color:#444;margin-top:8px;line-height:1.45}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #ddd;padding:4px 6px;text-align:left}th{background:#F2EFE9}
+</style></head><body>
+<h1>C++ object model: classes, virtual calls, copy vs move</h1>
+<div class="sub">ProgramC++ topics 03, 04, 06, 13, 18 · what the compiler builds for your classes</div>
+<div class="grid">
+ <div class="panel"><h2>Class = data + functions + invariant (topic 03)</h2>
+  <div class="row"><div class="col"><div class="lab">class BankAccount</div>
+   <div class="cell r">private: std::string owner_</div><div class="cell r">private: long balance_ (≥ 0)</div>
+   <div class="cell g">public: deposit(amount)</div><div class="cell g">public: withdraw(amount) → bool</div><div class="cell g">public: balance() const</div><div class="cell w">static int open_accounts_ (one per class)</div></div></div>
+  <div class="note">Constructor establishes the invariant, member functions keep it, destructor releases resources. Objects die in <b>reverse order</b> of construction.</div></div>
+ <div class="panel"><h2>Virtual dispatch through a vtable (topic 06)</h2>
+  <div class="row">
+   <div class="col"><div class="lab">Circle object</div><div class="cell r">vptr</div><div class="cell">radius_</div></div><div class="ar">→</div>
+   <div class="col"><div class="lab">Circle vtable</div><div class="cell g">&amp;Circle::area</div><div class="cell g">&amp;Circle::name</div><div class="cell g">&amp;Circle::~Circle</div></div></div>
+  <div class="note"><b>shape-&gt;area()</b> reads vptr, then calls slot 0 → the real type's function. Base class needs a <b>virtual destructor</b>. Copying into a Base <i>value</i> slices off the derived part.</div></div>
+ <div class="panel"><h2>Copy vs move (topics 04, 13)</h2>
+  <div class="row"><div class="col"><div class="lab">copy: b = a</div><div class="cell">a.data → [1 2 3]</div><div class="cell g">b.data → [1 2 3] (new)</div></div>
+  <div class="col"><div class="lab">move: c = std::move(a)</div><div class="cell w">a.data → nullptr</div><div class="cell g">c.data → [1 2 3] (stolen)</div></div></div>
+  <div class="note"><b>Rule of 0</b>: hold resources in vector/string/unique_ptr and write no special members. If you must manage one, write all five and make moves <b>noexcept</b>.</div></div>
+ <div class="panel"><h2>Inheritance hierarchy used in the demos</h2>
+  <div class="row"><div class="cell w">Shape (abstract: area() = 0, virtual ~Shape)</div></div>
+  <div class="row"><div class="ar">↙</div><div class="ar">↘</div></div>
+  <div class="row"><div class="cell">Circle</div><div class="cell">Rect</div><div class="ar">→</div><div class="cell g">Square (final)</div></div>
+  <table style="margin-top:8px"><tr><th>Keyword</th><th>Meaning</th></tr>
+  <tr><td>virtual</td><td>decided at run time</td></tr><tr><td>override</td><td>compiler checks it overrides</td></tr>
+  <tr><td>final</td><td>no further overriding / deriving</td></tr><tr><td>= 0</td><td>pure virtual → abstract class</td></tr></table></div>
+</div>
+</body></html>

@@ -1,0 +1,44 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{border:1.4px solid #C8C4BC;border-radius:10px;padding:12px 14px}
+.panel h2{font-size:17px;margin-bottom:10px;color:#333}
+.row{display:flex;align-items:center;gap:8px;justify-content:center;margin:6px 0}
+.cell{border:1.6px solid #5B4FC7;background:#EEEDFB;color:#3B2F8F;padding:6px 10px;font-family:monospace;font-size:13.5px;border-radius:6px}
+.cell.g{border-color:#1F7A55;background:#E3F4EE;color:#145A3E}
+.cell.r{border-color:#B5523B;background:#FBEAE7;color:#7A2E1E}
+.cell.w{border-color:#C8C4BC;background:#fff;color:#444}
+.ar{font-size:20px;color:#666}
+.note{font-size:13.5px;color:#444;margin-top:8px;line-height:1.45}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #ddd;padding:4px 6px;text-align:left}th{background:#F2EFE9}
+.q{border:1.6px solid #5B4FC7;background:#EEEDFB;color:#3B2F8F;border-radius:8px;padding:6px 10px;font-size:13.5px;text-align:center}
+.a{border:1.6px solid #1F7A55;background:#E3F4EE;color:#145A3E;border-radius:8px;padding:6px 10px;font-size:13.5px;font-family:monospace}
+.tree{display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;align-items:center}
+</style></head><body>
+<h1>C++ ownership, RAII and choosing an STL container</h1>
+<div class="sub">ProgramC++ topics 08, 11, 12, 15 · who frees what, and which container to use</div>
+<div class="grid">
+ <div class="panel"><h2>RAII: the destructor always cleans up (topics 11, 12)</h2>
+  <div class="row"><div class="cell g">{ File f("log.txt");</div><div class="ar">→</div><div class="cell">use f …</div><div class="ar">→</div><div class="cell r">throw / return / }</div><div class="ar">→</div><div class="cell g">~File() closes</div></div>
+  <div class="note">Same idea everywhere: <b>unique_ptr</b> (memory), <b>lock_guard</b> (mutex), <b>ofstream</b> (file), <b>jthread</b> (thread). No <b>new</b>/<b>delete</b> in normal code.</div></div>
+ <div class="panel"><h2>Smart pointers (topic 11)</h2>
+  <table><tr><th>Type</th><th>Owners</th><th>Cost</th><th>Use for</th></tr>
+  <tr><td>unique_ptr&lt;T&gt;</td><td>exactly 1 (move only)</td><td>same as raw pointer</td><td>default owner, factories</td></tr>
+  <tr><td>shared_ptr&lt;T&gt;</td><td>many (ref count)</td><td>control block, atomic counts</td><td>truly shared lifetime</td></tr>
+  <tr><td>weak_ptr&lt;T&gt;</td><td>0 (observer)</td><td>—</td><td>caches, parent links, breaking cycles</td></tr>
+  <tr><td>T* / T&amp;</td><td>0 (borrow)</td><td>—</td><td>"use but don't own" parameters</td></tr></table></div>
+ <div class="panel"><h2>Which container? (topic 08)</h2>
+  <div class="tree">
+   <div class="q">Size fixed at compile time?</div><div class="ar">→</div><div class="a">std::array</div>
+   <div class="q">Need lookup by key?</div><div class="ar">→</div><div class="a">unordered_map (fast) / map (sorted)</div>
+   <div class="q">Only unique values?</div><div class="ar">→</div><div class="a">unordered_set / set</div>
+   <div class="q">Add/remove at both ends?</div><div class="ar">→</div><div class="a">deque</div>
+   <div class="q">Always want the largest first?</div><div class="ar">→</div><div class="a">priority_queue</div>
+   <div class="q">Anything else</div><div class="ar">→</div><div class="a">std::vector (default)</div></div></div>
+ <div class="panel"><h2>Threads share memory safely only with sync (topic 15)</h2>
+  <div class="row"><div class="cell">producer</div><div class="ar">→</div><div class="cell g">queue + mutex + condition_variable</div><div class="ar">→</div><div class="cell">consumer</div></div>
+  <table style="margin-top:8px"><tr><th>Tool</th><th>When</th></tr>
+  <tr><td>std::mutex + lock_guard</td><td>protect shared data</td></tr><tr><td>std::atomic&lt;T&gt;</td><td>single counters/flags</td></tr>
+  <tr><td>condition_variable</td><td>wait for "data ready"</td></tr><tr><td>std::async / future</td><td>run a task, get its result</td></tr>
+  <tr><td>scoped_lock(m1, m2)</td><td>lock several mutexes without deadlock</td></tr></table></div>
+</div>
+</body></html>

@@ -1,0 +1,45 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+.pipe{display:grid;grid-template-columns:repeat(7,auto);align-items:center;gap:6px;justify-content:center}
+.ar{font-size:22px;color:#666;text-align:center}
+.box{padding:10px 12px}.box b{font-size:16px}.box span{font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.mem{display:flex;flex-direction:column;gap:0}
+.mem .box{border-radius:0;margin-top:-1.6px;text-align:left;display:flex;justify-content:space-between;gap:12px}
+.mem .box b{display:inline;font-size:15px}.mem .box span{display:inline;font-size:13px;text-align:right}
+h2{font-size:18px;color:#444;margin-bottom:8px;text-align:center}
+.gap{background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f1f0ee 6px,#f1f0ee 12px)!important;height:46px}
+</style></head><body>
+<h1>How a C program is built and where its data lives</h1>
+<div class="sub">ProgramC topics 01, 05, 10, 11, 12 · the same model applies on Windows, Linux, Raspberry Pi and microcontrollers</div>
+<div class="pipe">
+ <div class="box wht"><b>main.c</b><span>source + #include</span></div><div class="ar">→</div>
+ <div class="box lav"><b>Preprocessor</b><span>#include, #define, #if<br>→ main.i</span></div><div class="ar">→</div>
+ <div class="box lav"><b>Compiler</b><span>C → assembly → machine code<br>→ main.obj / main.o</span></div><div class="ar">→</div>
+ <div class="box grn"><b>Linker</b><span>+ other .obj + libraries<br>resolves extern symbols → .exe / .elf</span></div>
+</div>
+<div class="two">
+ <div><h2>Process memory map (typical)</h2>
+  <div class="mem">
+   <div class="box red"><b>Stack ↓</b><span>locals, parameters, return addresses<br>auto storage · fast · limited size</span></div>
+   <div class="box bei gap"><b></b><span></span></div>
+   <div class="box grn"><b>Heap ↑</b><span>malloc / calloc / realloc / free<br>you own it: free exactly once</span></div>
+   <div class="box lav"><b>.bss</b><span>globals/statics without initialiser (zeroed)</span></div>
+   <div class="box lav"><b>.data</b><span>globals/statics with initialiser</span></div>
+   <div class="box wht"><b>.rodata</b><span>string literals, const tables</span></div>
+   <div class="box wht"><b>.text</b><span>machine code (on an MCU: in flash)</span></div>
+  </div></div>
+ <div><h2>Where each variable goes</h2>
+  <div class="box wht" style="text-align:left"><span style="font-family:monospace;font-size:13.5px;line-height:1.7">
+  int g = 5;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// .data, external linkage<br>
+  static int hits;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// .bss, internal linkage<br>
+  const char *m = "hi"; // m in .data, "hi" in .rodata<br><br>
+  void f(int n) {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// n on the stack<br>
+  &nbsp;&nbsp;int x = 0;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// stack (automatic)<br>
+  &nbsp;&nbsp;static int calls;&nbsp;&nbsp;// .bss, keeps value<br>
+  &nbsp;&nbsp;int *p = malloc(40); // p on stack, block on heap<br>
+  &nbsp;&nbsp;free(p); p = NULL;<br>
+  }</span></div>
+  <div class="box red" style="margin-top:12px"><b>Classic bugs</b><span>stack overflow (deep recursion) · heap overflow · use-after-free · double free · leak · returning the address of a local variable</span></div>
+ </div>
+</div>
+</body></html>

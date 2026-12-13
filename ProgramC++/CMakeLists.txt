@@ -1,0 +1,23 @@
+# Alternative to the .sln: Visual Studio -> File -> Open -> Folder, or VS Code CMake Tools, or:
+#   cmake -S . -B build && cmake --build build --config Release && build/Release/ProgramCpp.exe all
+# Also builds on Linux / Raspberry Pi with GCC or Clang.
+cmake_minimum_required(VERSION 3.16)
+project(ProgramCpp LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+file(GLOB SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
+add_executable(ProgramCpp ${SOURCES})
+target_include_directories(ProgramCpp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+if(MSVC)
+  target_compile_definitions(ProgramCpp PRIVATE _CRT_SECURE_NO_WARNINGS)
+  target_compile_options(ProgramCpp PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(ProgramCpp PRIVATE -Wall -Wextra -Wpedantic)
+  find_package(Threads)
+  if(Threads_FOUND)
+    target_link_libraries(ProgramCpp PRIVATE Threads::Threads)
+  endif()
+  if(CMAKE_C_COMPILER_ID OR CMAKE_CXX_COMPILER_ID)
+    target_link_libraries(ProgramCpp PRIVATE m)
+  endif()
+endif()

@@ -105,6 +105,9 @@ nav:
       - Backprop Detection MAS: AI-Agents/Backprop_Detection_MAS/README.md
       - MAS Consensus Attack Lab: AI-Agents/MAS-Consensus-Attack-Lab/README.md
       - Reading list: AI-Agents/Basics.md
+  - Programming:
+      - C course: ProgramC/README.md
+      - C++ course: ProgramC++/README.md
   - Development Boards:
       - Development-Boards/README.md
       - Dragon Q6A (QCS6490):
