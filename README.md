@@ -14,7 +14,12 @@ Every folder has its own README that explains what is inside and how to run it.
 | | [RH850 Secure Boot](Security-Architecture/RH850-Secure-Boot/) | HSM-checked boot on Renesas RH850 | Overview |
 | | [Qualcomm SA8255 Secure Boot](Security-Architecture/Qualcomm-SA8255-Secure-Boot/) | Chain of trust on SA8255 | Overview |
 | | [Qualcomm SA8255 Secure JTAG](Security-Architecture/Qualcomm-SA8255-Secure-JTAG/) | Debug lock and signed unlock | Overview |
-| [AI Agents](AI-Agents/) | | LLM agents, multi-agent systems, attacks and defenses | 5 projects |
+| [AI Agents](AI-Agents/) | [AI Agents From Zero](AI-Agents/AI-Agents-From-Zero/) | 8-step course: Python, LLMs, fine-tuning, agents, memory, attacks, multi-agent systems (with slides) | Course |
+| | [Simple MAS](AI-Agents/Simple%20MAS/) | Planner, Researcher, Writer, Reviewer agents with demo, Claude API and local-model backends | Project |
+| | [Tiny LLM Agent](AI-Agents/Tiny_LLM_Agent/) | Miniature GPT in numpy as the brain of a CAN-bus attack detector | Project |
+| | [Backprop Detection MAS](AI-Agents/Backprop_Detection_MAS/) | 20 backprop-trained agents voting on CAN-bus attacks | Project |
+| | [MAS Consensus Attack Lab](AI-Agents/MAS-Consensus-Attack-Lab/) | Byzantine attack on distributed consensus, with the W-MSR defense | Project |
+| | [Reading list](AI-Agents/Basics.md) | Papers and visual explainers on LLMs | Notes |
 | [Hardware Security Module](Hardware-Security-Module/) | [SHE](Hardware-Security-Module/SHE/) | SHE key update protocol M1–M5, Python + C99, with tests | Project |
 | | [TEE](Hardware-Security-Module/TEE/) | Trusted execution environments | To do |
 | | [OP-TEE](Hardware-Security-Module/OP-TEE/) | Open-source TEE for Arm TrustZone | To do |
@@ -41,6 +46,11 @@ Knowledge-Nexus/
 │   ├── Qualcomm-SA8255-Secure-Boot/
 │   └── Qualcomm-SA8255-Secure-JTAG/
 ├── AI-Agents/
+│   ├── AI-Agents-From-Zero/
+│   ├── Simple MAS/
+│   ├── Tiny_LLM_Agent/
+│   ├── Backprop_Detection_MAS/
+│   └── MAS-Consensus-Attack-Lab/
 ├── Hardware-Security-Module/
 │   ├── SHE/
 │   ├── TEE/
