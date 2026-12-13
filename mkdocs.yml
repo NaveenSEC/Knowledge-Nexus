@@ -202,7 +202,9 @@ nav:
       - 13_Ethical-Hacking-Lab/README.md
       - Exploitation: 13_Ethical-Hacking-Lab/EXPLOITATION.md
       - IoT Security Research Guide: 13_Ethical-Hacking-Lab/IoT_Security_Research_Guide.md
-  - New Trends: 14_New-Trends/README.md
+  - New Trends:
+      - 14_New-Trends/README.md
+      - "Case study: Danfoss refrigeration attack (2026)": 14_New-Trends/Danfoss-Refrigeration-Controller-Attack-2026.md
   - Arm Profiles:
       - 15_Arm-Profiles/README.md
       - Arm core internals: 15_Arm-Profiles/Arm-Core-Internals.md

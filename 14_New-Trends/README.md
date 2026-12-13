@@ -5,6 +5,8 @@
 
 What is changing in the field now, why it matters, and where in this repo to start learning it.
 
+> 📌 **Case study:** [Danfoss refrigeration controller attacks (Oct 2026)](Danfoss-Refrigeration-Controller-Attack-2026.md): how hundreds of French supermarkets' fridges were forced into defrost, the attack flow, timeline, key takeaways and lessons for automotive/embedded security.
+
 ![Security trends](Security_Trends.png)
 
 ## 1. Post-quantum cryptography (PQC)
