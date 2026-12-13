@@ -23,7 +23,7 @@ JTAG and other debug ports give full control of a chip: halt the CPU, read any m
 
 ## How it differs across generations
 
-| | Earlier design | v2 design | Latest design (with TME) |
+| | Earlier design ([v1.0](https://qualcomm.com/documents/secure-boot-and-image-authentication-technical-overview)) | v2 design ([v2.0](https://qualcomm.com/documents/secure-boot-and-image-authentication-technical-overview-v20)) | Latest design with TME ([v3.0](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/secure-boot-and-image-authentication.pdf)) |
 |---|---|---|---|
 | Debug settings in image metadata | In certificate fields | Debug capability + serial-number binding in the metadata field | Adds an explicit **debug lock** and **development lifecycle** field |
 | Who can reopen debug | Signed images for listed serial numbers | Signed images for listed serial numbers | Same, and a signer can stop later debug activation through early boot images |
@@ -52,8 +52,9 @@ The automotive SoCs below are the ones most often met in cockpit and ADAS projec
 
 ## Sources
 
-- [Secure Boot and Image Authentication, Technical Overview (latest, v3.0)](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/secure-boot-and-image-authentication.pdf), Qualcomm
-- [Secure Boot and Image Authentication, Technical Overview v2.0](https://qualcomm.com/documents/secure-boot-and-image-authentication-technical-overview-v20), Qualcomm
+- [Secure Boot and Image Authentication, Technical Overview (latest, v3.0, 2024)](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/secure-boot-and-image-authentication.pdf), Qualcomm
+- [Secure Boot and Image Authentication, Technical Overview v2.0](https://qualcomm.com/documents/secure-boot-and-image-authentication-technical-overview-v20), Qualcomm, 2019
+- [Secure Boot and Image Authentication, Technical Overview v1.0](https://qualcomm.com/documents/secure-boot-and-image-authentication-technical-overview), Qualcomm, published January 2017
 - [Qualcomm product security technical resources](https://www.qualcomm.com/company/product-security/technical-resources) (list of whitepapers and dates)
 - [Dragonwing: Enable secure boot](https://dragonwingdocs.qualcomm.com/System/Security/enable-secure-boot) and [Sign and flash the images](https://dragonwingdocs.qualcomm.com/System/Security/sign-and-flash-the-images), Qualcomm (IoT chips, incl. QCS9100 of the Lemans family)
 - [Dragonwing: Set the QFPROM fuses](https://dragonwingdocs.qualcomm.com/System/Security/set-the-qfprom-fuses), Qualcomm

@@ -15,7 +15,7 @@ Secure boot makes a device run only software that its maker authorised. Each sta
 
 ![Qualcomm secure boot generations](Qualcomm_Secure_Boot_Generations.png)
 
-| | Earlier design (whitepaper v1.0, 2017) | v2 design (whitepaper v2.0, 2019) | Latest design (whitepaper v3.0, 2024) |
+| | Earlier design ([whitepaper v1.0, 2017](https://qualcomm.com/documents/secure-boot-and-image-authentication-technical-overview)) | v2 design ([whitepaper v2.0, 2019](https://qualcomm.com/documents/secure-boot-and-image-authentication-technical-overview-v20)) | Latest design ([whitepaper v3.0, 2024](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/secure-boot-and-image-authentication.pdf)) |
 |---|---|---|---|
 | **What PBL (ROM) loads** | A boot loader chain that later loads the TEE | Two images: **XBL_SEC** (EL3, boots the TEE, isolates TrustZone memory) and **XBL** (EL1, boots the rich OS side) | Two images: the **TME runtime** and **XBL-SC**, which replaces XBL and XBL_SEC and runs in monitor mode |
 | **Root of trust** | PBL + fuses | PBL + fuses | **Trust Management Engine (TME)**: SoC root of trust, fuse configuration, hardware-backed key management |
@@ -53,8 +53,9 @@ All of these were listed as affected by CVE-2024-45555, a boot-verification issu
 
 ## Sources
 
-- [Secure Boot and Image Authentication, Technical Overview (latest, v3.0)](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/secure-boot-and-image-authentication.pdf), Qualcomm
-- [Secure Boot and Image Authentication, Technical Overview v2.0](https://qualcomm.com/documents/secure-boot-and-image-authentication-technical-overview-v20), Qualcomm
+- [Secure Boot and Image Authentication, Technical Overview (latest, v3.0, 2024)](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/secure-boot-and-image-authentication.pdf), Qualcomm
+- [Secure Boot and Image Authentication, Technical Overview v2.0](https://qualcomm.com/documents/secure-boot-and-image-authentication-technical-overview-v20), Qualcomm, 2019
+- [Secure Boot and Image Authentication, Technical Overview v1.0](https://qualcomm.com/documents/secure-boot-and-image-authentication-technical-overview), Qualcomm, published January 2017
 - [Qualcomm product security technical resources](https://www.qualcomm.com/company/product-security/technical-resources) (list of whitepapers and dates)
 - [Dragonwing: Enable secure boot](https://dragonwingdocs.qualcomm.com/System/Security/enable-secure-boot) and [Sign and flash the images](https://dragonwingdocs.qualcomm.com/System/Security/sign-and-flash-the-images), Qualcomm (IoT chips, incl. QCS9100 of the Lemans family)
 - [Dragonwing: Set the QFPROM fuses](https://dragonwingdocs.qualcomm.com/System/Security/set-the-qfprom-fuses), Qualcomm
