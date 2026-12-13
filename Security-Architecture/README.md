@@ -40,6 +40,9 @@
 - Service 0x29 fixes each of these
 - APCE in particular gives individual identities, scoped rights and revocable trust, and either approach can bootstrap session keys for protecting the traffic that follows
 
+### UDS_0x27_Variants_Comparison
+![UDS 0x27 Security Access variants compared](UDS_0x27_Variants_Comparison.png)
+
 ### Choices: APCE Vs ACR
   - APCE suits large tool fleets, aftermarket or independent workshop access, and anywhere you need roles or revocation
   - ACR suits closed environments such as end-of-line production, a single OEM tool, or ECUs too constrained for certificate parsing. Use the asymmetric flavour unless the symmetric keys are diversified per ECU.

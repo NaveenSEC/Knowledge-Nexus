@@ -1,0 +1,58 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+body{width:1594px;padding:30px 24px 30px}
+h1{font-size:30px}.sub{font-size:17px;margin-bottom:22px}
+table{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed}
+td,th{border:1.4px solid;border-radius:9px;padding:10px 10px;text-align:center;font-size:15px;line-height:1.35;vertical-align:middle;background:#fff}
+td.k{background:#F2EFE9;border-color:#C8C4BC;text-align:left;font-weight:700;font-size:16px;color:#2b2b2b;padding-left:16px}
+th{font-size:18px;font-weight:700}
+.gS{background:#EEEDFB;border-color:#5B4FC7;color:#3B2F8F}
+.gB{background:#E3F4EE;border-color:#1F7A55;color:#145A3E}
+th.s{font-size:16px}
+td.S{border-color:#5B4FC7}
+td.B{border-color:#1F7A55}
+td.ALL{border-color:#B5523B}
+td.bad{background:#FBEAE7;border-color:#B5523B;color:#7A2E1E}
+td.mid{background:#FDF3E1;border-color:#C98A1B;color:#7A5208}
+td.good{background:#EAF3E0;border-color:#5E8C2F;color:#3D6418}
+.foot{margin-top:10px;background:#F2EFE9;border:1.4px solid #C8C4BC;border-radius:10px;padding:12px;text-align:center;font-size:15.5px;line-height:1.5;color:#3a3a3a}
+.foot i{font-style:normal;color:#666}
+</style></head><body>
+<h1>UDS Service 0x27 · Security Access (seed and key) variants compared</h1>
+<div class="sub">One message flow, different ways to compute the key · the patterns are OEM-specific; ISO 14229 fixes only the messages</div>
+<table>
+<colgroup><col style="width:190px"><col><col><col><col><col></colgroup>
+<tr><th style="border:none;background:none"></th><th colspan="3" class="gS">Tool computes the key locally</th><th colspan="2" class="gB">Server computes the key (online)</th></tr>
+<tr><th style="border:none;background:none"></th>
+ <th class="gS s">Secret algorithm</th><th class="gS s">Shared key, family-wide</th><th class="gS s">Per-ECU diversified key</th>
+ <th class="gB s">Backend symmetric key</th><th class="gB s">Backend signature</th></tr>
+<tr><td class="k">Sub-functions</td><td colspan="5" class="ALL">requestSeed = odd (0x01, 0x03, …) · sendKey = the next even (0x02, 0x04, …) · each pair is one security level</td></tr>
+<tr><td class="k">Message flow</td><td colspan="5" class="ALL">27 01 → 67 01 + seed → 27 02 + key → 67 02 (unlocked)</td></tr>
+<tr><td class="k">Key computation</td>
+ <td class="S">key = f(seed), proprietary bit operations</td><td class="S">key = AES-CMAC(K, seed)</td><td class="S">key = AES-CMAC(K_ECU, seed)<br>K_ECU = KDF(master, ECU ID)</td>
+ <td class="B">OEM server computes AES-CMAC(K_ECU, seed)</td><td class="B">OEM server signs the seed; key = signature</td></tr>
+<tr><td class="k">Tool holds</td>
+ <td class="S">The algorithm</td><td class="S">Secret key K</td><td class="S">Master key (or per-ECU keys)</td>
+ <td colspan="2" class="B">No secret, only a login to the OEM server</td></tr>
+<tr><td class="k">ECU holds</td>
+ <td class="S">The same algorithm</td><td class="S">The same key K</td><td class="S">Its own K_ECU</td>
+ <td class="B">Its own K_ECU</td><td class="B">OEM public key only</td></tr>
+<tr><td class="k">Who is proven</td><td colspan="5" class="ALL">Only "someone who can compute the key" · no tool identity · tool only, never the ECU</td></tr>
+<tr><td class="k">Certificates</td><td colspan="5" class="ALL">None</td></tr>
+<tr><td class="k">Session keys</td><td colspan="5" class="ALL">None: traffic after unlock is not protected</td></tr>
+<tr><td class="k">If one ECU is hacked</td>
+ <td class="bad">Algorithm extracted: every vehicle with that ECU type is open</td><td class="bad">K extracted: every ECU of the family is open</td><td class="mid">Only that one ECU is open</td>
+ <td class="mid">Only that one ECU is open</td><td class="good">Only public key: cannot forge keys</td></tr>
+<tr><td class="k">If one tool leaks</td>
+ <td colspan="3" class="bad">Secret leaks with it: tool can be cloned and copied freely</td>
+ <td colspan="2" class="good">Nothing to leak; server can block that user</td></tr>
+<tr><td class="k">Roles, expiry, revocation</td>
+ <td colspan="3" class="S">Only security levels; no identity, expiry or revocation</td>
+ <td colspan="2" class="B">Server login gives per-user rights, logging and blocking</td></tr>
+<tr><td class="k">ECU cost</td>
+ <td class="S">Very low: bit operations</td><td class="S">Low: AES</td><td class="S">Low: AES</td><td class="B">Low: AES</td><td class="B">Medium: signature verify</td></tr>
+<tr><td class="k">Typical use</td>
+ <td class="S">Legacy ECUs (often reverse-engineered)</td><td class="S">Older OEM ECUs, workshop tools</td><td class="S">Newer ECUs without 0x29</td>
+ <td class="B">Flashing and EOL with network access</td><td class="B">Key programming, immobiliser, high-value functions</td></tr>
+</table>
+<div class="foot">Same everywhere: seed should be random and single-use · wrong key = NRC 0x35 invalidKey · too many tries = 0x36, then a delay (0x37)<br><i>Seed of all zeros = level already unlocked · unlocked state ends on session change or ECU reset · Service 0x29 adds identity, roles, revocation and session keys</i></div>
+</body></html>
