@@ -1,0 +1,24 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+.flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:stretch;row-gap:14px}
+.ar{display:flex;align-items:center;justify-content:center;font-size:22px;color:#666}
+.box{padding:10px 14px}.box b{font-size:16px}.box span{font-size:14px;line-height:1.35}
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.dnr{grid-column:5;text-align:center;font-size:22px;color:#666}
+</style></head><body>
+<h1>Dragon Q6A (QCS6490) · APDP debug policy flow</h1>
+<div class="sub">APDP = application processor debug policy (apdp.mbn): a signed, serial-number-bound image that re-opens selected debug on a secure-boot device</div>
+<div class="flow">
+ <div class="box red"><b>1 · Locked device</b><span>Stage 2 sec.elf blown: JTAG, secure dumps and TZ logs closed</span></div><div class="ar">→</div>
+ <div class="box wht"><b>2 · Read serial number</b><span>e.g. /sys/devices/soc0/serial_number</span></div><div class="ar">→</div>
+ <div class="box lav"><b>3 · Approve request</b><span>Which device, which debug flags, why; log it</span></div>
+ <div></div><div></div><div></div><div></div><div class="dnr">↓</div>
+ <div class="box grn"><b>6 · Reboot</b><span>XBL/TZ load APDP and verify it</span></div><div class="ar">←</div>
+ <div class="box grn"><b>5 · Flash</b><span>fastboot flash apdp_a apdp.mbn (or apdp entry in rawprogram via EDL)</span></div><div class="ar">←</div>
+ <div class="box lav"><b>4 · Generate and sign</b><span>sectools secure-debug --generate --serial-number … --sign → apdp.mbn</span></div>
+</div>
+<div class="dec">
+ <div class="box grn"><b>Checks pass: signature chains to fused root hash · OEM/product ID match · serial = this chip</b><span>Only the listed features open: JTAG (invasive), TZ logs (non-invasive), crash dumps / minidumps. Hardware-key-derived secrets change: secure storage, SFS, RPMB may become unreadable.</span></div>
+ <div class="box red"><b>Any check fails (other device, wrong key, tampered)</b><span>Policy ignored: device stays locked. Same image is useless on any other board.</span></div>
+</div>
+<div class="box bei note"><b>7 · Close debug again</b><span>Erase or overwrite the apdp partition and reboot; verify JTAG is closed. Keep APDP signing keys in an HSM, never on a laptop.</span></div>
+</body></html>

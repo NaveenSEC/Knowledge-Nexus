@@ -4,6 +4,8 @@ A credit-card-sized single board computer for industrial IoT and edge AI, built 
 
 **Compare it with the SA8775P, SA8255P and other Qualcomm chips:** [Comparison.md](Comparison.md)
 
+**Secure boot and APDP (debug policy) flows on this board:** [Secure-Boot-and-APDP/](Secure-Boot-and-APDP/) ([Secure Boot flow](Secure-Boot-and-APDP/Secure-Boot-Flow.md) · [APDP flow](Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md))
+
 ## Specifications
 
 | Item | Dragon Q6A |
@@ -31,7 +33,7 @@ The QCS6490 is essentially the QCM6490 (used in the Fairphone 5) without the cel
 - **Platform security practice:** Qualcomm's public Dragonwing security guides (secure boot, QFPROM fuses, SecTools v2, debug policy) list the QCS6490 explicitly, so you can study the same concepts as in [Security Concepts](../../Security-Architecture/Security-Concepts/) on a board you own.
 - **Embedded Linux:** device tree, boot chain, and kernel work on a mainline-supported Qualcomm board.
 
-> **Before experimenting with secure boot:** blowing QFPROM fuses is permanent. A mistake can leave the board unable to boot anything. Read the full Qualcomm guide first, check whether Radxa supports secure-boot provisioning on this board, and consider a spare board.
+> **Before experimenting with secure boot:** blowing QFPROM fuses is permanent. A mistake can leave the board unable to boot anything. Read the full Qualcomm guide first, check whether Radxa supports secure-boot provisioning on this board, and consider a spare board. The step-by-step flow and a no-risk practice path are in [Secure-Boot-and-APDP](Secure-Boot-and-APDP/).
 
 ## Getting started
 

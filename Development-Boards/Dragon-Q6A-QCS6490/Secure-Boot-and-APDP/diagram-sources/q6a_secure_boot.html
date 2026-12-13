@@ -1,0 +1,30 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.col h2{font-size:19px;text-align:center;margin-bottom:10px;color:#444}
+.step{margin-bottom:6px}
+.dn{text-align:center;font-size:20px;color:#666;line-height:20px;margin-bottom:6px}
+.box{padding:9px 14px}
+.box b{font-size:16px;margin-bottom:3px}.box span{font-size:14px;line-height:1.35}
+</style></head><body>
+<h1>Dragon Q6A (QCS6490) · secure boot flow</h1>
+<div class="sub">From Qualcomm's public Dragonwing security guides · left: one-time provisioning on the host · right: what the chip checks at every power-on</div>
+<div class="cols">
+<div class="col"><h2>A. Provisioning (host, once)</h2>
+<div class="box wht"><b>1 · OEM ID</b><span>From Qualcomm, or 0 for practice</span></div><div class="dn">↓</div>
+<div class="box lav"><b>2 · Keys and certificates</b><span>Root CA → attestation CA (OpenSSL locally, HSM in production)</span></div><div class="dn">↓</div>
+<div class="box lav"><b>3 · SHA-384 of root cert</b><span>openssl dgst -sha384 qpsa_rootca.cer → value for PK hash 0</span></div><div class="dn">↓</div>
+<div class="box grn"><b>4 · Sign every boot image</b><span>sectools secure-image / metabuild-secure-image (XBL, TZ, hyp, devcfg, AOP, UEFI …)</span></div><div class="dn">↓</div>
+<div class="box grn"><b>5 · Generate sec.elf</b><span>sectools fuse-blower: Stage 1 basic, or Stage 2 complete (debug off, anti-rollback, write-locks)</span></div><div class="dn">↓</div>
+<div class="box bei"><b>6 · Flash signed images, check boot</b><span>Without sec.elf first</span></div><div class="dn">↓</div>
+<div class="box red"><b>7 · Flash sec.elf (secdata) and reboot</b><span>Fuses blow: PERMANENT</span></div>
+</div>
+<div class="col"><h2>B. Boot chain (device, every boot)</h2>
+<div class="box red"><b>QFPROM fuses</b><span>PK hash 0 (384-bit) · SECURE_BOOTn_AUTH_EN · anti-rollback · debug disables</span></div><div class="dn">↓ root of trust</div>
+<div class="box lav"><b>PBL (boot ROM)</b><span>Hashes root cert, compares with fuse, verifies XBL signature</span></div><div class="dn">↓</div>
+<div class="box lav"><b>XBL + xbl_config</b><span>DDR init; verifies the next images</span></div><div class="dn">↓</div>
+<div class="box lav"><b>TZ (QTEE) · hyp · devcfg · AOP</b><span>Each checked before it runs; APDP read here (debug policy)</span></div><div class="dn">↓</div>
+<div class="box grn"><b>UEFI firmware</b><span>Last Qualcomm-signed stage</span></div><div class="dn">↓ optional UEFI Secure Boot (PK / KEK / db)</div>
+<div class="box grn"><b>systemd-boot / UKI → Linux</b><span>Signed EFI binaries; then dm-verity etc. in the OS</span></div><div class="dn">↓</div>
+<div class="box bei"><b>Any check fails → boot stops</b><span>Device can still enter EDL, but only signed programmers run (VIP)</span></div>
+</div></div>
+</body></html>

@@ -110,6 +110,10 @@ nav:
       - Dragon Q6A (QCS6490):
           - Development-Boards/Dragon-Q6A-QCS6490/README.md
           - Comparison with other Qualcomm chips: Development-Boards/Dragon-Q6A-QCS6490/Comparison.md
+          - Secure Boot and APDP:
+              - Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/README.md
+              - Secure Boot flow: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Secure-Boot-Flow.md
+              - APDP debug policy flow: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md
   - Hardware Security Module:
       - Hardware-Security-Module/README.md
       - SHE:

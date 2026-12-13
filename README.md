@@ -22,7 +22,7 @@ Every folder has its own README that explains what is inside and how to run it.
 |  | [Backprop Detection MAS](AI-Agents/Backprop_Detection_MAS/) | • 20 backprop-trained detector agents<br>• Coordinator voting on CAN-bus attacks | Project |
 |  | [MAS Consensus Attack Lab](AI-Agents/MAS-Consensus-Attack-Lab/) | • Single agent → consensus<br>• Byzantine attacks<br>• W-MSR defense, experiments | Project |
 |  | [Reading list](AI-Agents/Basics.md) | • Transformer and GPT explainers<br>• Key papers | Notes |
-| [Development Boards](Development-Boards/) | [Dragon Q6A (QCS6490)](Development-Boards/Dragon-Q6A-QCS6490/) | • Specifications<br>• Edge AI and security practice<br>• [Comparison with SA8775P, SA8255P and other Qualcomm chips](Development-Boards/Dragon-Q6A-QCS6490/Comparison.md) | Overview + comparison |
+| [Development Boards](Development-Boards/) | [Dragon Q6A (QCS6490)](Development-Boards/Dragon-Q6A-QCS6490/) | • Specifications<br>• Edge AI and security practice<br>• [Comparison with SA8775P, SA8255P and other Qualcomm chips](Development-Boards/Dragon-Q6A-QCS6490/Comparison.md)<br>• [Secure Boot flow](Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Secure-Boot-Flow.md)<br>• [APDP debug policy flow](Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md) | Overview + comparison + security flows |
 | [Hardware Security Module](Hardware-Security-Module/) | [SHE](Hardware-Security-Module/SHE/) | • Key update protocol M1–M5<br>• [Protocol walkthrough](Hardware-Security-Module/SHE/docs/PROTOCOL.md)<br>• Python + C99, emulator, tests | Project |
 |  | [TEE](Hardware-Security-Module/TEE/) | • TrustZone, SGX, SEV<br>• GlobalPlatform APIs, trusted apps, attestation | To do |
 |  | [OP-TEE](Hardware-Security-Module/OP-TEE/) | • Architecture, TF-A boot<br>• QEMU build, hello-world TA | To do |
@@ -58,6 +58,7 @@ Knowledge-Nexus/
 │   └── MAS-Consensus-Attack-Lab/
 ├── Development-Boards/
 │   └── Dragon-Q6A-QCS6490/
+│       └── Secure-Boot-and-APDP/
 ├── Hardware-Security-Module/
 │   ├── SHE/
 │   ├── TEE/
