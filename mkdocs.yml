@@ -1,0 +1,140 @@
+# Website for this repository, built with MkDocs Material and published by
+# .github/workflows/pages.yml. Build locally:
+#   pip install mkdocs-material
+#   python website/prepare.py && mkdocs serve
+site_name: Knowledge Nexus
+site_author: Naveenkumar Balasubramanian
+site_description: Notes and projects on automotive security, hardware security, cryptography and AI agent security.
+site_url: https://naveensec.github.io/Knowledge-Nexus/
+repo_url: https://github.com/NaveenSEC/Knowledge-Nexus
+repo_name: NaveenSEC/Knowledge-Nexus
+edit_uri: edit/main/
+docs_dir: _site_src
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tasklist: {custom_checkbox: true}
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  links:
+    not_found: info
+    unrecognized_links: info
+
+nav:
+  - Home: index.md
+  - Security Architecture: Security-Architecture/README.md
+  - AI Agents:
+      - AI-Agents/README.md
+      - AI Agents From Zero:
+          - AI-Agents/AI-Agents-From-Zero/README.md
+          - 00 Python basics: AI-Agents/AI-Agents-From-Zero/00_python_basics/README.md
+          - 01 LLM basics: AI-Agents/AI-Agents-From-Zero/01_llm_basics/README.md
+          - 02 Fine-tuning: AI-Agents/AI-Agents-From-Zero/02_fine_tuning/README.md
+          - 03 First agent: AI-Agents/AI-Agents-From-Zero/03_first_agent/README.md
+          - 04 Agent memory: AI-Agents/AI-Agents-From-Zero/04_agent_memory/README.md
+          - 05 One attack: AI-Agents/AI-Agents-From-Zero/05_one_attack/README.md
+          - 06 Many attacks: AI-Agents/AI-Agents-From-Zero/06_many_attacks/README.md
+          - 07 Multi-agent system: AI-Agents/AI-Agents-From-Zero/07_multi_agent/README.md
+      - Simple MAS:
+          - AI-Agents/Simple MAS/README.md
+          - How to run: AI-Agents/Simple MAS/HOW_TO_RUN.md
+          - A Demo Mode: AI-Agents/Simple MAS/A_Demo_Mode/README.md
+          - B Claude API: AI-Agents/Simple MAS/B_Claude_API/README.md
+          - C Local Model: AI-Agents/Simple MAS/C_Local_Model/README.md
+      - Tiny LLM Agent: AI-Agents/Tiny_LLM_Agent/README.md
+      - Backprop Detection MAS: AI-Agents/Backprop_Detection_MAS/README.md
+      - MAS Consensus Attack Lab: AI-Agents/MAS-Consensus-Attack-Lab/README.md
+      - Reading list: AI-Agents/Basics.md
+  - Hardware Security Module:
+      - Hardware-Security-Module/README.md
+      - SHE:
+          - Hardware-Security-Module/SHE/README.md
+          - Protocol M1–M5: Hardware-Security-Module/SHE/docs/PROTOCOL.md
+          - C version: Hardware-Security-Module/SHE/c/README.md
+      - TEE: Hardware-Security-Module/TEE/README.md
+      - OP-TEE: Hardware-Security-Module/OP-TEE/README.md
+      - QTEE: Hardware-Security-Module/QTEE/README.md
+      - HSM: Hardware-Security-Module/HSM/README.md
+  - Operating System:
+      - Operating-System/README.md
+      - QNX: Operating-System/QNX/README.md
+      - Linux: Operating-System/Linux/README.md
+      - Android: Operating-System/Android/README.md
+      - AUTOSAR: Operating-System/AUTOSAR/README.md
+  - Core Concepts:
+      - Core-Concepts/README.md
+      - TCP/IP: Core-Concepts/TCP_IP/README.md
+  - Others:
+      - Others/README.md
+      - Cyberattacks: Others/Cyberattacks/README.md
+      - Ethical Hacking Lab:
+          - Others/Ethical-Hacking-Lab/README.md
+          - Exploitation: Others/Ethical-Hacking-Lab/EXPLOITATION.md
+          - IoT Security Research Guide: Others/Ethical-Hacking-Lab/IoT_Security_Research_Guide.md
+      - Cryptography:
+          - Others/Cryptography/README.md
+          - Quick notes: Others/Cryptography/README_QUICK.md
+          - Block ciphers: Others/Cryptography/docs/01-symmetric/block-ciphers.md
+          - Modes of operation: Others/Cryptography/docs/01-symmetric/modes-of-operation.md
+          - Stream ciphers: Others/Cryptography/docs/01-symmetric/stream-ciphers.md
+          - Asymmetric overview: Others/Cryptography/docs/02-asymmetric/overview.md
+          - RSA: Others/Cryptography/docs/02-asymmetric/rsa.md
+          - Diffie-Hellman: Others/Cryptography/docs/02-asymmetric/diffie-hellman.md
+          - ECC: Others/Cryptography/docs/02-asymmetric/ecc.md
+          - ElGamal and DSA: Others/Cryptography/docs/02-asymmetric/elgamal-and-dsa.md
+          - Post-quantum overview: Others/Cryptography/docs/03-post-quantum/overview.md
+          - ML-KEM: Others/Cryptography/docs/03-post-quantum/ml-kem.md
+          - PQ signatures: Others/Cryptography/docs/03-post-quantum/pq-signatures.md
+          - Hybrid PQ: Others/Cryptography/docs/03-post-quantum/hybrid.md
+          - Supporting primitives: Others/Cryptography/docs/04-supporting-primitives.md
+          - TLS: Others/Cryptography/docs/05-tls.md
+          - Comparisons: Others/Cryptography/docs/06-comparisons.md
+      - New Trends: Others/New-Trends/README.md
+  - Development hints: Development-Hints.md

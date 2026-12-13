@@ -1,0 +1,66 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
+# Knowledge Nexus
+
+**Naveenkumar Balasubramanian** · Cybersecurity Researcher
+
+Notes, diagrams and hands-on projects on automotive and embedded security, hardware security, cryptography and the security of AI agents.
+Use the search box (press <kbd>/</kbd>) to find anything across every topic.
+
+<div class="grid cards" markdown>
+
+-   :material-shield-lock-outline: **Security Architecture**
+
+    ---
+
+    UDS 0x29 authentication: ACR and APCE flows, with sequence diagrams.
+
+    [:octicons-arrow-right-24: Open](Security-Architecture/README.md)
+
+-   :material-robot-outline: **AI Agents**
+
+    ---
+
+    LLMs, agents, memory, prompt-injection attacks and multi-agent systems, with runnable projects.
+
+    [:octicons-arrow-right-24: Open](AI-Agents/README.md)
+
+-   :material-chip: **Hardware Security Module**
+
+    ---
+
+    SHE key update protocol (Python and C), TEE, OP-TEE, QTEE and HSM.
+
+    [:octicons-arrow-right-24: Open](Hardware-Security-Module/README.md)
+
+-   :material-monitor-dashboard: **Operating System**
+
+    ---
+
+    Security of QNX, Linux, Android and AUTOSAR.
+
+    [:octicons-arrow-right-24: Open](Operating-System/README.md)
+
+-   :material-lan: **Core Concepts**
+
+    ---
+
+    Networking fundamentals: TCP/IP, automotive Ethernet, DoIP.
+
+    [:octicons-arrow-right-24: Open](Core-Concepts/README.md)
+
+-   :material-key-chain-variant: **Others**
+
+    ---
+
+    Cryptography guide, Ethical Hacking Lab, cyberattacks and new trends.
+
+    [:octicons-arrow-right-24: Open](Others/README.md)
+
+</div>
+
+[:fontawesome-brands-github: Source on GitHub](https://github.com/NaveenSEC/Knowledge-Nexus){ .md-button }
