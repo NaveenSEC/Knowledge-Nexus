@@ -175,6 +175,39 @@ Why do you see both in one ECU? The **SoC** (TrustZone/QTEE) protects Android/QN
 
 ---
 
+## 5a. EVITA full, medium and light
+
+EVITA (an EU research project, 2008–2011) defined three **HSM profiles** for vehicles. They are still the common language for "how strong is this HSM" (e.g. Renesas ICU-S ≈ light, ICU-M = medium).
+
+```mermaid
+flowchart LR
+    F["EVITA FULL<br/>V2X unit, external interfaces<br/>HW ECC-256 + HW hash + AES<br/>own CPU, counters, clock"] --> M["EVITA MEDIUM<br/>in-vehicle ECUs (gateway, domain)<br/>HW AES, ECC + hash in software<br/>own (smaller) CPU"]
+    M --> L["EVITA LIGHT<br/>sensors / actuators<br/>HW AES only, RNG,<br/>tiny memory, no CPU"]
+```
+
+| Feature | **Full** | **Medium** | **Light** |
+|---|---|---|---|
+| Intended use | V2X communication and ECUs connecting **external interfaces** to the in-vehicle network | **In-vehicle** communication between ECUs | **Sensors / actuators** under strict cost limits |
+| Asymmetric crypto (ECC-256, NIST P-256: ECDSA, ECIES) | **Hardware** accelerated | **Software only** (on the HSM CPU) | None |
+| Symmetric crypto (AES-128: ECB, CBC, GCM, CMAC) | Hardware | Hardware | Hardware (its main engine) |
+| Hash (Whirlpool in the EVITA design; SHA-2 in today's products) | **Hardware** | Software | Not part of the profile |
+| Random numbers | Evaluated PRNG seeded from a TRNG | Same as full | Hardware RNG |
+| Secure CPU | Full internal processor | Somewhat weaker processor | **No** CPU, only a minimal set of blocks |
+| Secure memory | Internal volatile + non-volatile (≈ 64 kB NV for security roots mentioned) | Same type | Very small, optional |
+| Monotonic counters | At least 16 × 64-bit | Not specified | Not specified |
+| Clock | Tick counter, optional UTC sync | Not specified | UTC clock |
+| Why it exists | Verify many V2X signatures quickly | Cheaper: drops hardware ECC and hash to save cost, area and power | Cheapest: just enough for symmetric MACs |
+| Today's examples (approximate) | V2X HSMs, AURIX TC3xx/TC4x HSM (has HW ECC + SHA-2), NXP HSE | **RH850 ICU-M**, many MCU HSMs | **RH850 ICU-S**, **SHE** |
+
+**How to remember it:** *full* = everything in hardware (fast signatures for V2X); *medium* = own CPU + hardware AES, signatures slowly in software; *light* = only a hardware AES with protected keys.
+
+> Note: modern HSMs don't map exactly onto the 2011 profiles: many "medium-class" MCU HSMs now add hardware ECC and SHA-2, and newer designs add post-quantum support. Use EVITA levels as a rough class, and check the datasheet for the real feature list.
+
+Prototype numbers from the EVITA paper (FPGA, for scale only): hardware ECDSA ≈ 480 signatures/s generate and ≈ 436/s verify, against ≈ 30 and 15/s in software; AES-128 ≈ 76 Mbit/s in hardware.
+
+
+---
+
 ## 6. Physical attacks and hardware countermeasures
 
 | Attack | How it works | Countermeasure in hardware |
@@ -206,3 +239,4 @@ Why do you see both in one ECU? The **SoC** (TrustZone/QTEE) protects Android/QN
 - Thundercomm / Lantronix Ride SX 4.0 (SA8775P "Flex SoC", SA8255P, ASIL targets): https://thundercomm.com/product/sa8255p-sa8775p-automotive-development-platform
 - Arm TrustZone for Cortex-A: https://www.arm.com/technologies/trustzone-for-cortex-a
 - NIST SP 800-90B (entropy sources): https://csrc.nist.gov/pubs/sp/800/90/b/final
+- Wolf & Gendrullis, *Design, Implementation, and Evaluation of a Vehicular Hardware Security Module* (EVITA HSM full / medium / light): https://evita-project.org/Publications/WG11.pdf
