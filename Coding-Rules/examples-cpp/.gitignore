@@ -1,0 +1,8 @@
+bin/
+obj/
+build/
+out/
+.vs/
+*.user
+*.txt.tmp
+learn_*_demo.*

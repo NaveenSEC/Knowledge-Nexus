@@ -110,6 +110,12 @@ nav:
       - C standards (C89-C23): ProgramC/standards/README.md
       - C++ course: ProgramC++/README.md
       - C++ standards (C++11-C++23): ProgramC++/standards/README.md
+  - Coding Rules:
+      - Coding-Rules/README.md
+      - MISRA C: Coding-Rules/MISRA-C.md
+      - CERT C: Coding-Rules/CERT-C.md
+      - C++ rules: Coding-Rules/CPP-Rules.md
+      - Tools: Coding-Rules/Tools.md
   - Development Boards:
       - Development-Boards/README.md
       - Dragon Q6A (QCS6490):
