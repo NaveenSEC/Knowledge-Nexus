@@ -1,6 +1,6 @@
 # Website for this repository, built with MkDocs Material and published by
 # .github/workflows/pages.yml. Build locally:
-#   pip install mkdocs-material
+#   pip install mkdocs-material mdx_truly_sane_lists
 #   python website/prepare.py && mkdocs serve
 site_name: Knowledge Nexus
 site_author: Naveenkumar Balasubramanian
@@ -42,6 +42,7 @@ plugins:
 
 markdown_extensions:
   - admonition
+  - mdx_truly_sane_lists     # GitHub-style lists: sub-bullets indented by 2 spaces
   - attr_list
   - md_in_html
   - tables
