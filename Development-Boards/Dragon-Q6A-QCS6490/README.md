@@ -4,7 +4,7 @@ A credit-card-sized single board computer for industrial IoT and edge AI, built 
 
 **Compare it with the SA8775P, SA8255P and other Qualcomm chips:** [Comparison.md](Comparison.md)
 
-**Secure boot and APDP (debug policy) flows on this board:** [Secure-Boot-and-APDP/](Secure-Boot-and-APDP/) ([Secure Boot flow](Secure-Boot-and-APDP/Secure-Boot-Flow.md) · [APDP flow](Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md))
+**Secure boot and APDP (debug policy) flows on this board:** [Secure-Boot-and-APDP/](Secure-Boot-and-APDP/) ([Secure Boot flow](Secure-Boot-and-APDP/Secure-Boot-Flow.md) · [APDP flow](Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md) · [What else you can verify](Secure-Boot-and-APDP/Feature-Verification.md))
 
 ## Specifications
 
@@ -47,7 +47,7 @@ The QCS6490 is essentially the QCM6490 (used in the Fairphone 5) without the cel
 - [ ] Your board variant (RAM size) and OS image version
 - [ ] AI benchmarks: tokens/s for a small LLM, FPS for a vision model, NPU vs CPU
 - [ ] Boot chain notes: which Qualcomm boot stages run before Linux
-- [ ] Security state of your board out of the box (secure boot fused or not), from your own checks
+- [ ] Security state of your board out of the box (secure boot fused or not): run [verify_security.sh](Secure-Boot-and-APDP/verify_security.sh) and fill in the results table in [Feature-Verification.md](Secure-Boot-and-APDP/Feature-Verification.md#your-results)
 
 ## Sources
 

@@ -6,6 +6,8 @@ How secure boot and the APDP debug policy work on the Qualcomm QCS6490, the SoC 
 |---|---|
 | [Secure Boot flow](Secure-Boot-Flow.md) | Keys → signing → fuse blower (`sec.elf`) → boot chain checks, with the QCS6490 fuse map and commands |
 | [APDP debug policy flow](APDP-Debug-Policy-Flow.md) | Re-opening JTAG, logs and crash dumps on one secure-boot device with a signed, serial-bound `apdp.mbn` |
+| [What else you can verify](Feature-Verification.md) | QTEE, RPMB, secure PIL, SMMU, hardware crypto and RNG, ICE / fscrypt, SELinux, hardening, debug exposure: how to check each, expected results, risk level |
+| [`verify_security.sh`](verify_security.sh) | Read-only script that runs those checks on the board and prints a PASS / WARN / MISS report |
 
 ![Secure boot flow](Secure_Boot_Flow.png)
 
