@@ -56,7 +56,7 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -101,6 +101,11 @@
     <ClCompile Include="src\19_chrono_random.cpp" />
     <ClCompile Include="src\20_modern_cpp20.cpp" />
     <ClCompile Include="src\21_embedded_secure_cpp.cpp" />
+    <ClCompile Include="src\22_cpp11.cpp" />
+    <ClCompile Include="src\23_cpp14.cpp" />
+    <ClCompile Include="src\24_cpp17.cpp" />
+    <ClCompile Include="src\25_cpp20.cpp" />
+    <ClCompile Include="src\26_cpp23.cpp" />
     <ClCompile Include="src\main.cpp" />
   </ItemGroup>
   <ItemGroup>

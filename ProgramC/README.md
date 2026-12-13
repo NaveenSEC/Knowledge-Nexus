@@ -1,6 +1,6 @@
 # ProgramC: learn C by example
 
-21 topics, from `printf` to secure and embedded C. Each topic is **one source file**. Its header comment is the lesson (concepts plus an ASCII diagram), and its body is a runnable demo that checks itself (`[ok]` / `[FAIL]`). Everything is standard C17, so the same code builds in **Visual Studio**, on **Linux**, and on a **Raspberry Pi**.
+26 topics, from `printf` to secure and embedded C. Each topic is **one source file**. Its header comment is the lesson (concepts plus an ASCII diagram), and its body is a runnable demo that checks itself (`[ok]` / `[FAIL]`). Everything is standard C17, so the same code builds in **Visual Studio**, on **Linux**, and on a **Raspberry Pi**.
 
 ![How a C program is built and where its data lives](docs/C_Build_and_Memory.png)
 
@@ -31,6 +31,7 @@
 | 19 | [19_secure_coding.c](src/19_secure_coding.c) | Overflow, off-by-one, size and signed overflow, format strings, use-after-free, constant-time compare, wiping secrets (CWE / CERT C) | Build with `/fsanitize=address` and add an off-by-one: see it caught |
 | 20 | [20_embedded_c.c](src/20_embedded_c.c) | `volatile` registers, GPIO, state machine, CRC-32 / CRC-8 J1850, Q15 fixed point, const tables | Port `gpio_init_output` to your STM32 Discovery board |
 | 21 | [21_modern_c.c](src/21_modern_c.c) | `_Static_assert`, `_Generic`, `alignas`, anonymous unions, compound literals, C23 preview | Write `PRINT(x)` with `_Generic` for int, double and string |
+| 22–26 | [C standards](standards/README.md) | **C89/C90, C99, C11, C17, C23**: one file per standard, each also compiled alone with exactly that `-std` | `bash standards/check_standards.sh` or `standards\check_standards.bat` |
 
 ## Run it in Visual Studio (Windows)
 
@@ -55,7 +56,7 @@ cmake -S . -B build && cmake --build build
 gcc -std=c17 -Wall -Wextra -g -fsanitize=address,undefined -Iinclude src/*.c -lm -o learnc && ./learnc all
 ```
 
-All 123 checks pass with GCC and Clang, under AddressSanitizer and UBSan.
+All 145 checks pass with GCC and Clang, under AddressSanitizer and UBSan.
 
 ## Where to go next
 

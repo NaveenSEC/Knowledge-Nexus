@@ -1,17 +1,16 @@
-// topics.hpp - shared declarations for the C++ learning project.
+// topics.hpp - shared declarations for the C++ learning project (kept C++11-compatible for topics 22-26).
 // Every topic lives in its own file in src/ and exposes one function: topic_NN_name().
 #pragma once
 
 #include <iostream>
 #include <string>
-#include <string_view>
 
 namespace learn {
 
 // EXPECT(cond) prints [ok] or [FAIL] with the expression text and counts the result.
-void expect_impl(bool ok, std::string_view expr, std::string_view file, int line);
-void title(std::string_view text);
-void sub(std::string_view text);
+void expect_impl(bool ok, const char* expr, const char* file, int line);
+void title(const char* text);
+void sub(const char* text);
 int checks();
 int failures();
 
@@ -40,3 +39,8 @@ void topic_18_design_patterns();
 void topic_19_chrono_random();
 void topic_20_modern_cpp20();
 void topic_21_embedded_secure_cpp();
+void topic_22_cpp11();
+void topic_23_cpp14();
+void topic_24_cpp17();
+void topic_25_cpp20();
+void topic_26_cpp23();

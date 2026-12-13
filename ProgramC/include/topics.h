@@ -43,6 +43,11 @@ void topic_18_error_handling(void);
 void topic_19_secure_coding(void);
 void topic_20_embedded_c(void);
 void topic_21_modern_c(void);
+void topic_22_c89_c90(void);
+void topic_23_c99(void);
+void topic_24_c11(void);
+void topic_25_c17(void);
+void topic_26_c23(void);
 
 /* Used by topic 11 to show linkage across files (defined in 11_scope_helper.c). */
 extern int shared_counter;

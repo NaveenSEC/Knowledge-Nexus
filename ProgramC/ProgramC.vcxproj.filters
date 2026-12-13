@@ -2,10 +2,10 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{3E54C2AF-448C-4067-857D-E74222B6FDD0}</UniqueIdentifier>
+      <UniqueIdentifier>{FCFE08B7-B6B8-4874-8F5D-F8DF76859C84}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
-      <UniqueIdentifier>{85D785B0-A894-4E4C-98C2-2A85D0550289}</UniqueIdentifier>
+      <UniqueIdentifier>{2FB472D6-BCBC-4605-9419-0CB7E6F94DE1}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -73,6 +73,21 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\21_modern_c.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\22_c89_c90.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\23_c99.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\24_c11.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\25_c17.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\26_c23.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\main.c">

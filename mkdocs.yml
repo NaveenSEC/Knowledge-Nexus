@@ -107,7 +107,9 @@ nav:
       - Reading list: AI-Agents/Basics.md
   - Programming:
       - C course: ProgramC/README.md
+      - C standards (C89-C23): ProgramC/standards/README.md
       - C++ course: ProgramC++/README.md
+      - C++ standards (C++11-C++23): ProgramC++/standards/README.md
   - Development Boards:
       - Development-Boards/README.md
       - Dragon Q6A (QCS6490):

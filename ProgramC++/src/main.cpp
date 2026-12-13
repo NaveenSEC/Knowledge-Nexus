@@ -10,12 +10,13 @@
 #include <cstdio>
 #include <cstdlib>
 #include <functional>
+#include <string_view>
 
 namespace learn {
 namespace {
 int g_checks = 0, g_failed = 0;
 }
-void expect_impl(bool ok, std::string_view expr, std::string_view file, int line) {
+void expect_impl(bool ok, const char* expr, const char* file, int line) {
     ++g_checks;
     if (ok) {
         std::cout << "    [ok]   " << expr << '\n';
@@ -24,8 +25,8 @@ void expect_impl(bool ok, std::string_view expr, std::string_view file, int line
         std::cout << "    [FAIL] " << expr << "   (" << file << ':' << line << ")\n";
     }
 }
-void title(std::string_view text) { std::cout << "\n================ " << text << " ================\n"; }
-void sub(std::string_view text) { std::cout << "\n--- " << text << " ---\n"; }
+void title(const char* text) { std::cout << "\n================ " << text << " ================\n"; }
+void sub(const char* text) { std::cout << "\n--- " << text << " ---\n"; }
 int checks() { return g_checks; }
 int failures() { return g_failed; }
 }  // namespace learn
@@ -59,6 +60,11 @@ constexpr std::array kTopics{
     Topic{19, "chrono and random", topic_19_chrono_random},
     Topic{20, "C++20: concepts, ranges, span, <=>, consteval", topic_20_modern_cpp20},
     Topic{21, "Embedded and secure C++", topic_21_embedded_secure_cpp},
+    Topic{22, "Standard C++11", topic_22_cpp11},
+    Topic{23, "Standard C++14", topic_23_cpp14},
+    Topic{24, "Standard C++17", topic_24_cpp17},
+    Topic{25, "Standard C++20 (incl. coroutines)", topic_25_cpp20},
+    Topic{26, "Standard C++23 (feature-tested)", topic_26_cpp23},
 };
 
 void list_topics() {

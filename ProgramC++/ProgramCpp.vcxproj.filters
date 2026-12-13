@@ -2,10 +2,10 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{2B0A2FEC-6A5A-4157-9A8F-6511A938E01D}</UniqueIdentifier>
+      <UniqueIdentifier>{007897B2-F946-41CF-9064-E5BFDB738C9E}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
-      <UniqueIdentifier>{0F167673-3328-4B5F-97AE-125125D401BB}</UniqueIdentifier>
+      <UniqueIdentifier>{1C25BC35-C11B-47A0-BB78-819299420A5F}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -70,6 +70,21 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\21_embedded_secure_cpp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\22_cpp11.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\23_cpp14.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\24_cpp17.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\25_cpp20.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\26_cpp23.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\main.cpp">

@@ -1,6 +1,6 @@
 # ProgramC++: learn modern C++ by example
 
-21 topics, from `std::cout` to C++20 and embedded/secure C++. Each topic is **one source file**. Its header comment is the lesson (concepts plus an ASCII diagram), and its body is a runnable demo that checks itself (`[ok]` / `[FAIL]`). The code is standard **C++20**, building in **Visual Studio 2022**, on **Linux** and on a **Raspberry Pi**.
+26 topics, from `std::cout` to C++20 and embedded/secure C++. Each topic is **one source file**. Its header comment is the lesson (concepts plus an ASCII diagram), and its body is a runnable demo that checks itself (`[ok]` / `[FAIL]`). The code is standard **C++20**, building in **Visual Studio 2022**, on **Linux** and on a **Raspberry Pi**.
 
 ![C++ object model](docs/Cpp_Object_Model.png)
 
@@ -31,6 +31,7 @@
 | 19 | [19_chrono_random.cpp](src/19_chrono_random.cpp) | Typed durations, `steady_clock` timing, seeded `mt19937`, distributions, `random_device` | Benchmark `vector` vs `list` traversal |
 | 20 | [20_modern_cpp20.cpp](src/20_modern_cpp20.cpp) | Designated init, `std::span`, `<bit>`, `[[nodiscard]]`, `using enum`, `constinit`, C++23 preview | Rewrite a pointer+length function with `std::span` |
 | 21 | [21_embedded_secure_cpp.cpp](src/21_embedded_secure_cpp.cpp) | Strong types, constexpr CRC tables, checked arithmetic, `narrow<>`, register wrapper, no-heap strings, secret wiping | Add `Celsius` and `Fahrenheit` strong types with a conversion |
+| 22–26 | [C++ standards](standards/README.md) | **C++11, 14, 17, 20 (coroutines), 23 (feature-tested)**: one file per standard, each also compiled alone | `bash standards/check_standards.sh` or `standards\check_standards.bat` |
 
 ## Run it in Visual Studio (Windows)
 
@@ -51,7 +52,7 @@ g++ -std=c++20 -g -fsanitize=address,undefined -Iinclude src/*.cpp -pthread -o l
 g++ -std=c++20 -g -fsanitize=thread -Iinclude src/*.cpp -pthread -o learncpp_t && ./learncpp_t 15
 ```
 
-Needs GCC 12+ or Clang 16+. With GCC 12 (Raspberry Pi OS Bookworm) topic 10 falls back from `std::format` to `snprintf` automatically. All 121 checks pass under AddressSanitizer, UBSan and ThreadSanitizer.
+Needs GCC 12+ or Clang 16+. With GCC 12 (Raspberry Pi OS Bookworm) topic 10 falls back from `std::format` to `snprintf` automatically. All 145 checks pass under AddressSanitizer, UBSan and ThreadSanitizer.
 
 ## Where to go next
 

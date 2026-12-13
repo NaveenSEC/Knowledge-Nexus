@@ -38,6 +38,11 @@ static const Topic TOPICS[] = {
     {19, "Secure coding: unsafe vs safe patterns",               topic_19_secure_coding },
     {20, "Embedded C: registers, state machine, CRC",            topic_20_embedded_c },
     {21, "Modern C (C11/C17): _Generic, static asserts...",      topic_21_modern_c },
+    {22, "Standard C89 / C90",                                   topic_22_c89_c90 },
+    {23, "Standard C99",                                         topic_23_c99 },
+    {24, "Standard C11",                                         topic_24_c11 },
+    {25, "Standard C17 / C18 (and feature detection)",           topic_25_c17 },
+    {26, "Standard C23",                                         topic_26_c23 },
 };
 #define TOPIC_COUNT ((int)(sizeof TOPICS / sizeof TOPICS[0]))
 

@@ -102,6 +102,11 @@
     <ClCompile Include="src\19_secure_coding.c" />
     <ClCompile Include="src\20_embedded_c.c" />
     <ClCompile Include="src\21_modern_c.c" />
+    <ClCompile Include="src\22_c89_c90.c" />
+    <ClCompile Include="src\23_c99.c" />
+    <ClCompile Include="src\24_c11.c" />
+    <ClCompile Include="src\25_c17.c" />
+    <ClCompile Include="src\26_c23.c" />
     <ClCompile Include="src\main.c" />
   </ItemGroup>
   <ItemGroup>
