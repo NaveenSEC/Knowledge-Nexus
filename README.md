@@ -9,7 +9,7 @@ Every folder has its own README that explains what is inside and how to run it.
 
 ![Embedded security home lab](Development-Boards/Home-Lab/Home_Lab_Setup.png)
 
-Two Raspberry Pi 4 Model B boards (QNX, and hardened Linux + CAN/UDS tester), OP-TEE in QEMU, an STM32 Discovery "ECU", and the Dragon Q6A (QCS6490), connected by an isolated lab network and a CAN bus, all in one 10-inch rack. Step-by-step guides: **[Development-Boards/Home-Lab](Development-Boards/Home-Lab/)** ([rack and shopping list](Development-Boards/Home-Lab/README.md#rack)).
+Two Raspberry Pi 4 Model B boards (QNX, and hardened Linux + CAN/UDS tester), OP-TEE in QEMU, an STM32 Discovery "ECU", and the Dragon Q6A (QCS6490), connected by an isolated lab network and a CAN bus, all in one 10-inch rack. Step-by-step guides: **[Development-Boards/Home-Lab](Development-Boards/Home-Lab/)** ([rack page](Development-Boards/Home-Lab/Rack.md)).
 
 ## Contents
 

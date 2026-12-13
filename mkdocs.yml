@@ -128,6 +128,7 @@ nav:
               - What else you can verify: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md
       - Home Lab:
           - Development-Boards/Home-Lab/README.md
+          - Rack: Development-Boards/Home-Lab/Rack.md
           - 1 Lab setup: Development-Boards/Home-Lab/01-Lab-Setup.md
           - 2 Raspberry Pi Linux: Development-Boards/Home-Lab/02-Raspberry-Pi-Linux.md
           - 3 Raspberry Pi QNX: Development-Boards/Home-Lab/03-Raspberry-Pi-QNX.md
