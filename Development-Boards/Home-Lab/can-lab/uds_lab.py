@@ -3,8 +3,8 @@
 For LEARNING on your own lab bus only.
 
   On Pi-2 (ECU):     python uds_lab.py ecu    --channel can0
-  On Pi-3 (tester):  python uds_lab.py tester --channel can0
-  Attack demo:       python uds_lab.py attack --channel can0    (brute-forces the weak 0x27 key)
+  On Pi-2 (tester):  python uds_lab.py tester --channel can1   (2-channel HAT, same bus)
+  Attack demo:       python uds_lab.py attack --channel can1    (brute-forces the weak 0x27 key)
   No hardware:       python uds_lab.py selftest                 (ECU + tester on a virtual bus)
 
 ECU supports: 0x10 session control, 0x11 ECU reset, 0x22 read DID, 0x2E write DID (needs unlock),

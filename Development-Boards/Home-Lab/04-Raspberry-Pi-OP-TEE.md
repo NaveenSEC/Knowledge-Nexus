@@ -1,8 +1,10 @@
-# 4 · Raspberry Pi: OP-TEE lab (Pi-3)
+# 4 · OP-TEE lab (QEMU v8; a Pi 3 later if you add one)
 
 [← Home Lab](README.md) · Theory: [OP-TEE](../../Hardware-Security-Module/OP-TEE/), [TEE](../../Hardware-Security-Module/TEE/)
 
-OP-TEE's developer builds support **Raspberry Pi 3 Model B and 3B+** (not Pi 4/5). The OP-TEE project states plainly that this port **is not secure**: the Pi 3 has TrustZone states but lacks the hardware to isolate secure memory. It is for **learning and prototyping**, which is exactly what this lab is for.
+**Your setup: two Pi 4 Model B boards.** OP-TEE's developer builds support the **Raspberry Pi 3 Model B and 3B+, but not the Pi 4**, so this lab uses **QEMU v8**: an emulated Armv8 machine with real TF-A, OP-TEE OS, Linux, `xtest` and the examples. Everything you learn transfers to a real board. Jump to **[Run it in QEMU](#no-pi-3-use-qemu)**; the Pi 3 steps below are kept for when you add a Pi 3.
+
+About the Pi 3 port: OP-TEE's developer builds support the Raspberry Pi 3 Model B and 3B+. The OP-TEE project states plainly that this port **is not secure**: the Pi 3 has TrustZone states but lacks the hardware to isolate secure memory. It is for **learning and prototyping**, which is exactly what this lab is for.
 
 ## Build (on a Linux PC, WSL2 Ubuntu, or Pi-2; needs ~20 GB and a few hours the first time)
 
@@ -53,11 +55,15 @@ host app --TEEC_InvokeCommand--> tee driver --SMC--> OP-TEE OS --> your TA (keys
 
 ## No Pi 3? Use QEMU
 
+**This is the path for your two Pi 4s.** Build on the laptop in **WSL2 (Ubuntu)** with about 30 GB free (fastest), or on Pi-2 (works, but the first build takes hours).
+
 ```bash
 repo init -u https://github.com/OP-TEE/manifest.git -m qemu_v8.xml && repo sync -j4
 cd build && make -j2 toolchains && make -j$(nproc) run
 ```
-Two terminals open (normal world and secure world consoles). Type `c` in QEMU to boot, then run the same `xtest` and examples.
+Two terminals open (normal world and secure world consoles). Type `c` in QEMU to boot, log in as `root`, then run `xtest -l 0`, `optee_example_hello_world` and your own TA exactly as above.
+
+In WSL2 the two consoles need a terminal program: install `gnome-terminal` or `xterm` in WSL (WSLg shows the windows), or run `make run-only` and attach to the console ports the Makefile prints.
 
 ## Results
 

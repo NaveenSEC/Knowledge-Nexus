@@ -6,7 +6,7 @@
 
 1. **U1** keystone panel: Ethernet and USB passthroughs, so you can plug the laptop in at the front.
 2. **U2** gigabit switch. **U3** lab router (WAN → home router, LAN → switch).
-3. **U4–U5** Pi mount: Pi-1, Pi-2, Pi-3, each with a short Ethernet cable and its USB-UART adapter.
+3. **U4–U5** Pi mount: Pi-1 and Pi-2 (Pi 4 Model B, each in a heatsink or fan case), each with a short Ethernet cable, its USB-UART adapter and a **5 V / 3 A USB-C** supply. Leave the third slot free.
 4. **U6** Dragon Q6A on a shelf, heatsink fitted. **U7** STM32 Discovery, CAN transceiver, ST-LINK, logic analyser.
 5. **U8** power: strip + multi-port USB-C PD charger. Label every cable at both ends (`PI1-PWR`, `PI1-UART`, ...).
 
@@ -17,7 +17,7 @@
 | Lab router | `labgw` | 10.10.0.1 | Web UI, SSH |
 | Pi-1 (QNX) | `qnx-pi` | 10.10.0.11 | SSH (root/qnxuser per QSTI docs) |
 | Pi-2 (Linux) | `lin-pi` | 10.10.0.12 | SSH key only |
-| Pi-3 (OP-TEE / tester) | `tee-pi` | 10.10.0.13 | UART (OP-TEE build), SSH |
+| (spare: third Pi later) | `spare-pi` | 10.10.0.13 | reserved |
 | Dragon Q6A | `q6a` | 10.10.0.20 | SSH |
 | Laptop | `lab-laptop` | 10.10.0.100 | — |
 
@@ -36,7 +36,7 @@ Test-NetConnection 192.168.1.1 -Port 80   # from a lab device this should FAIL (
 
 | Board | Pins | Settings |
 |---|---|---|
-| Raspberry Pi | GPIO14 (TX, pin 8), GPIO15 (RX, pin 10), GND (pin 6) | 115200 8N1, 3.3 V adapter only |
+| Raspberry Pi 4 | GPIO14 (TX, pin 8), GPIO15 (RX, pin 10), GND (pin 6) | 115200 8N1, 3.3 V adapter only. Add `enable_uart=1` to `/boot/firmware/config.txt` |
 | Dragon Q6A | debug UART header (see Radxa pinout) | 115200 8N1 |
 | STM32 Discovery | ST-LINK virtual COM port over USB | 115200 8N1 |
 

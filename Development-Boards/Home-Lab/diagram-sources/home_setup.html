@@ -14,7 +14,7 @@ body{width:1180px}
 .dn{text-align:center;color:#666;font-size:20px}
 </style></head><body>
 <h1>Embedded security home lab</h1>
-<div class="sub">3× Raspberry Pi · STM32 Discovery · Radxa Dragon Q6A (QCS6490) · isolated lab network, CAN bus and serial consoles</div>
+<div class="sub">2× Raspberry Pi 4 Model B · STM32 Discovery · Radxa Dragon Q6A (QCS6490) · isolated lab network, CAN bus and serial consoles</div>
 <div class="top">
  <div class="box wht"><b>Internet / home router</b><span>family Wi-Fi stays separate</span></div>
  <div class="box lav"><b>Lab router / firewall</b><span>e.g. GL.iNet or OpenWrt · own subnet 10.10.0.0/24 · blocks lab → home</span></div>
@@ -23,17 +23,17 @@ body{width:1180px}
 <div class="lane">home LAN ⟶ WAN port of lab router ⟶ LAN port ⟶ 8-port gigabit switch</div>
 <div class="zone"><h3>Lab network 10.10.0.0/24 (Ethernet switch)</h3>
 <div class="mid">
- <div class="box lav"><b>Pi-1 · QNX</b><span>Pi 4/5 · QNX 8.0 QSTI · 10.10.0.11<br>message passing, secpol, hypervisor</span><span class="tag">QNX</span><span class="tag">CAN node</span></div>
- <div class="box grn"><b>Pi-2 · Linux security</b><span>Pi 4/5 · Raspberry Pi OS 64-bit · 10.10.0.12<br>hardening, SELinux/AppArmor, IDS, tools</span><span class="tag">Linux</span><span class="tag">CAN gateway</span></div>
- <div class="box red"><b>Pi-3 · TEE / attacker</b><span>Pi 3B/3B+ → OP-TEE · 10.10.0.13<br>(Pi 4/5 → attacker box: nmap, scapy)</span><span class="tag">OP-TEE</span><span class="tag">CAN tester</span></div>
- <div class="box lav"><b>Dragon Q6A</b><span>QCS6490 · 10.10.0.20<br>Linux / Android 15, QTEE checks, NPU edge AI, secure-boot study</span><span class="tag">Edge AI</span><span class="tag">QTEE</span></div>
+ <div class="box lav"><b>Pi-1 · QNX</b><span>Pi 4 Model B · QNX 8.0 QSTI · 10.10.0.11<br>message passing, secpol, hypervisor</span><span class="tag">QNX</span><span class="tag">CAN node</span></div>
+ <div class="box grn"><b>Pi-2 · Linux + tester</b><span>Pi 4 Model B · Raspberry Pi OS 64-bit · 10.10.0.12<br>hardening, AppArmor, IDS, CAN/UDS tester, attack tools, OP-TEE in QEMU</span><span class="tag">Linux</span><span class="tag">CAN gateway</span></div>
+ <div class="box bei"><b>Spare slot (optional)</b><span>10.10.0.13 · a third Pi later:<br>Pi 3B/3B+ → real OP-TEE board; Pi 4 → separate attacker box</span><span class="tag">optional</span></div>
+ <div class="box lav"><b>Dragon Q6A</b><span>QCS6490 · 10.10.0.20<br>Linux / Android, QTEE checks, NPU edge AI, secure-boot study</span><span class="tag">Edge AI</span><span class="tag">QTEE</span></div>
  <div class="box bei"><b>Lab services</b><span>Pi-2 also runs: DHCP reservations, NTP, log server (rsyslog), Git mirror</span><span class="tag">10.10.0.12</span></div>
 </div>
-<div class="bus">CAN bus (twisted pair, 120 Ω at both ends) ── Pi-1 (CAN HAT) ── Pi-2 (2-ch CAN HAT) ── Pi-3 (CAN HAT) ── STM32 Discovery (CAN transceiver) ── USB-CAN on laptop</div>
+<div class="bus">CAN bus (twisted pair, 120 Ω at both ends) ── Pi-1 (CAN HAT) ── Pi-2 (2-ch CAN HAT: ECU sim + tester) ── STM32 Discovery (CAN transceiver) ── USB-CAN on laptop</div>
 <div class="mid" style="grid-template-columns:1fr 1fr 1fr">
  <div class="box red"><b>STM32 Discovery / IoT board</b><span>bare-metal C (ProgramC topic 20), FreeRTOS, CAN ECU simulator, readout protection, crypto/RNG</span></div>
- <div class="box wht"><b>Debug and serial</b><span>USB-UART adapters (3.3 V) on every Pi and the Q6A · ST-LINK on the Discovery · logic analyser</span></div>
- <div class="box wht"><b>Power</b><span>multi-port USB-C PD charger (Pi 5: 5 V/5 A, Pi 4: 5 V/3 A, Q6A: per Radxa spec) · switched power strip</span></div>
+ <div class="box wht"><b>Debug and serial</b><span>USB-UART adapters (3.3 V) on both Pis and the Q6A · micro-HDMI cable for the Pi 4s · ST-LINK on the Discovery · logic analyser</span></div>
+ <div class="box wht"><b>Power</b><span>multi-port USB-C PD charger (2 × Pi 4: 5 V/3 A USB-C each, Q6A: per Radxa spec) · switched power strip</span></div>
 </div></div>
 <div class="legend">
  <div><b>Isolation:</b> attacks and scans only inside 10.10.0.0/24; lab router blocks traffic to home devices</div>

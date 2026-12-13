@@ -4,7 +4,7 @@
 
 ## Install
 
-1. On the laptop, open **Raspberry Pi Imager** → device: your Pi → OS: **Raspberry Pi OS Lite (64-bit)**.
+1. On the laptop, open **Raspberry Pi Imager** → device: **Raspberry Pi 4** → OS: **Raspberry Pi OS Lite (64-bit)**.
 2. In the settings (gear), set hostname `lin-pi`, user `pi`, **enable SSH with public-key authentication only**, paste your `id_ed25519.pub`, set locale/time zone (Asia/Kolkata).
 3. Write the card, boot, and log in: `ssh lin-pi`. Update: `sudo apt update && sudo apt full-upgrade -y && sudo reboot`.
 
@@ -14,7 +14,7 @@
 sudo apt install -y lynis nmap auditd apparmor-utils libseccomp-dev build-essential cmake git
 sudo lynis audit system --quick | tee ~/lynis-before.txt   # note the "Hardening index"
 ss -tulpn                       # what is listening?
-sudo nmap -sS -p- 10.10.0.12    # run from Pi-3 or the laptop: what does an attacker see?
+nmap -p- 10.10.0.12             # run from the laptop (Nmap for Windows) or Pi-1: what does an attacker see?
 ```
 
 ## Harden, then check each item
@@ -22,7 +22,7 @@ sudo nmap -sS -p- 10.10.0.12    # run from Pi-3 or the laptop: what does an atta
 | # | Control | Do | Check |
 |---|---|---|---|
 | 1 | SSH | `/etc/ssh/sshd_config.d/lab.conf`: `PasswordAuthentication no`, `PermitRootLogin no`, `AllowUsers pi` → `sudo systemctl reload ssh` | `ssh -o PreferredAuthentications=password lin-pi` is refused |
-| 2 | Firewall | `sudo apt install nftables`; allow only SSH (22) from 10.10.0.0/24; default drop | `sudo nft list ruleset`; nmap from Pi-3 shows only 22 |
+| 2 | Firewall | `sudo apt install nftables`; allow only SSH (22) from 10.10.0.0/24; default drop | `sudo nft list ruleset`; nmap from the laptop shows only 22 |
 | 3 | Updates | `sudo apt install unattended-upgrades` | `systemctl status unattended-upgrades` |
 | 4 | Users and sudo | remove unused users, `sudo` needs password | `sudo -l`, `getent group sudo` |
 | 5 | MAC (AppArmor) | add `apparmor=1 security=apparmor` to `/boot/firmware/cmdline.txt` if not enabled, reboot | `sudo aa-status` shows profiles loaded |
@@ -30,7 +30,7 @@ sudo nmap -sS -p- 10.10.0.12    # run from Pi-3 or the laptop: what does an atta
 | 7 | Audit | `sudo systemctl enable --now auditd`; rule `-w /etc/passwd -p wa -k passwd` | edit a user → `sudo ausearch -k passwd` |
 | 8 | Services | disable what you don't use: `bluetooth`, `avahi-daemon`, `triggerhappy` | `systemctl list-unit-files --state=enabled` |
 | 9 | seccomp | build the sample below | the blocked syscall is killed |
-| 10 | Logs off-box | Pi-2 runs rsyslog server; other boards forward to it | `logger test` on Pi-3 appears on Pi-2 |
+| 10 | Logs off-box | Pi-2 runs rsyslog server; other boards forward to it | `logger test` on the Q6A appears on Pi-2 |
 
 Re-run `sudo lynis audit system --quick` and compare the hardening index with `lynis-before.txt`.
 
@@ -65,7 +65,7 @@ Compare topic 02's output (sizes, `long` is 8 bytes on 64-bit Linux, 4 on Window
 
 ## Optional, advanced
 
-- **Raspberry Pi secure boot** (Pi 4/5): the boot EEPROM can be locked to your own signing key. ⛔ This programs OTP and **cannot be undone**; read the official `usbboot` secure-boot docs before trying, and only on a spare Pi.
+- **Raspberry Pi secure boot** (Pi 4): the boot EEPROM can be locked to your own signing key. ⛔ This programs OTP and **cannot be undone**; read the official `usbboot` secure-boot docs before trying, and only on a spare Pi.
 - **dm-verity / read-only root** with an overlay filesystem: `sudo raspi-config` → Performance → Overlay File System.
 
 ## Results

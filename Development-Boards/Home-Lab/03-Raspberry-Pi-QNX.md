@@ -1,4 +1,4 @@
-# 3 · Raspberry Pi: QNX 8.0 lab (Pi-1)
+# 3 · Raspberry Pi 4: QNX 8.0 lab (Pi-1)
 
 [← Home Lab](README.md) · Theory: [QNX](../../Operating-System/QNX/)
 
@@ -9,12 +9,11 @@ QNX offers a **free non-commercial licence** for QNX SDP 8.0 ("QNX Everywhere"),
 1. Create a myQNX account and request the **non-commercial licence** at qnx.com/getqnx (it can take up to an hour to appear).
 2. Install the **QNX Software Center** on the laptop, deploy the licence, and install **QNX SDP 8.0** (`com.qnx.qnx800`).
 3. In the Software Center, install the image package for your Pi:
-   - Pi 4: `com.qnx.qnx800.quickstart.rpi4`
-   - Pi 5: `com.qnx.qnx800.quickstart.rpi5`
+   - **Pi 4: `com.qnx.qnx800.quickstart.rpi4`** (your boards)
 
    The `.img` lands in `C:\Users\<you>\qnx800\images` (or `qnx80x`, depending on version).
-4. **Raspberry Pi Imager** → device: Pi 4/5 → OS: **Use custom** → pick the `qnx_sdp8.0_rpi*_quickstart_*.img` → write.
-5. Boot Pi-1 with Ethernet, HDMI and a **USB** keyboard (Bluetooth keyboards aren't supported). Note the IP shown on screen, then reserve it as `10.10.0.11` on the lab router.
+4. **Raspberry Pi Imager** → device: **Raspberry Pi 4** → OS: **Use custom** → pick the `qnx_sdp8.0_rpi*_quickstart_*.img` → write.
+5. Boot Pi-1 with Ethernet, a **micro-HDMI** cable (use the port next to the USB-C power) and a **USB** keyboard (Bluetooth keyboards aren't supported). Note the IP shown on screen, then reserve it as `10.10.0.11` on the lab router.
 6. Log in over SSH with the user/password given in the QSTI guide for your image version.
 
 ## Explore the microkernel (and check what you see)
@@ -93,6 +92,8 @@ client  <--MsgReply()-- server                                      client READY
 | Abilities (`procmgr_ability`) | `use procnto`, docs | Drop all abilities in the server after start-up, then show a privileged call failing |
 | Path-space permissions | `ls -l /dev`, resource manager `iofunc` checks | Make your resource manager reject non-root opens |
 | Hypervisor | QNX Hypervisor 8.0 (free licence) | Build the Pi 4 image with a QNX guest and a Linux guest; ping between them |
+
+**Swap roles any time:** keep one SD card with QNX and one with Raspberry Pi OS. Either Pi 4 can be the QNX board.
 
 ## Results
 

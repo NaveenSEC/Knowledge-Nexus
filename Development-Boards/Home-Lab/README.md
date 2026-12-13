@@ -1,6 +1,6 @@
 # Embedded Security Home Lab
 
-One desk-sized lab built from **3 Raspberry Pis, an STM32 Discovery board and a Radxa Dragon Q6A (QCS6490)**, for practising everything in this repo on real hardware: QNX, Linux hardening, TEEs, CAN/UDS, secure boot and edge AI.
+One desk-sized lab built from **2 Raspberry Pi 4 Model B boards, an STM32 Discovery board and a Radxa Dragon Q6A (QCS6490)**, for practising everything in this repo on real hardware: QNX, Linux hardening, TEEs, CAN/UDS, secure boot and edge AI.
 
 ![Home lab setup](Home_Lab_Setup.png)
 
@@ -8,14 +8,16 @@ One desk-sized lab built from **3 Raspberry Pis, an STM32 Discovery board and a 
 
 | Board | Suggested role | OS / firmware | Topics it lets you practise |
 |---|---|---|---|
-| **Pi-1** (Pi 4 or 5, 8 GB best) | QNX target | QNX 8.0 Quick Start Target Image (free, non-commercial) | [QNX](../../Operating-System/QNX/): microkernel, message passing, `secpol`, hypervisor |
-| **Pi-2** (Pi 4 or 5) | Linux security + CAN gateway + lab services | Raspberry Pi OS Lite 64-bit | [Linux](../../Operating-System/Linux/): hardening, AppArmor/SELinux, nftables, IDS; [TCP/IP](../../Core-Concepts/TCP_IP/) |
-| **Pi-3** (Pi 3B/3B+ ideal) | OP-TEE target, or attacker box | OP-TEE + TF-A build (Pi 3 only) / Kali or Pi OS | [OP-TEE](../../Hardware-Security-Module/OP-TEE/), [TEE](../../Hardware-Security-Module/TEE/), [Cyberattacks](../../Others/Cyberattacks/) |
+| **Pi-1** (Pi 4 Model B) | QNX target | QNX 8.0 Quick Start Target Image (free, non-commercial) | [QNX](../../Operating-System/QNX/): microkernel, message passing, `secpol`, hypervisor |
+| **Pi-2** (Pi 4 Model B) | Linux security + CAN/UDS tester + lab services + attacker tools | Raspberry Pi OS Lite 64-bit | [Linux](../../Operating-System/Linux/): hardening, AppArmor, nftables, IDS; [TCP/IP](../../Core-Concepts/TCP_IP/), [Cyberattacks](../../Others/Cyberattacks/) |
+| **OP-TEE** | Runs in **QEMU** (on the laptop with WSL2, or on Pi-2) | OP-TEE + TF-A, QEMU v8 target | [OP-TEE](../../Hardware-Security-Module/OP-TEE/), [TEE](../../Hardware-Security-Module/TEE/). The Pi 4 is not an OP-TEE platform |
 | **Dragon Q6A** | Qualcomm platform + edge AI | Radxa OS / Qualcomm Linux / Android 15 | [QTEE](../../Hardware-Security-Module/QTEE/), [Secure Boot & APDP](../Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/), [Android](../../Operating-System/Android/), NPU |
 | **STM32 Discovery / IoT board** | Bare-metal "ECU" | STM32Cube HAL / FreeRTOS | [ProgramC](../../ProgramC/) topic 20, [AUTOSAR](../../Operating-System/AUTOSAR/) concepts, SecOC, readout protection |
 | **Laptop** | Development + analysis | Windows | Visual Studio, VS Code, Wireshark, STM32CubeIDE, QNX Momentics |
 
-If none of your Pis is a Pi 3, run OP-TEE in QEMU on Pi-2 or the laptop instead ([guide](04-Raspberry-Pi-OP-TEE.md#no-pi-3-use-qemu)) and use Pi-3 as the attacker/tester.
+**Why two Pi 4s work well:** both can run QNX 8.0 or 64-bit Linux, and you can swap their roles by swapping SD cards. **Later, a third board:** a **Pi 3B/3B+** adds a *physical* OP-TEE board; another Pi 4 gives you a separate attacker box so Pi-2 stays a clean "victim". The rack and network already have a free slot (10.10.0.13).
+
+**Pi 4 RAM:** QNX recommends an **8 GB** Pi for its quick-start image. With 4 GB, try it first; if the desktop/demo apps are slow, use the console only.
 
 ## Step-by-step labs
 
@@ -24,8 +26,8 @@ If none of your Pis is a Pi 3, run OP-TEE in QEMU on Pi-2 or the laptop instead 
 | 1 | [Lab setup: rack, network, serial, SSH](01-Lab-Setup.md) | Assemble the rack, build an isolated lab network, get serial consoles and SSH keys on every board |
 | 2 | [Raspberry Pi: Linux security](02-Raspberry-Pi-Linux.md) | Install, harden and *check* a Linux system; run the C/C++ courses natively |
 | 3 | [Raspberry Pi: QNX 8.0](03-Raspberry-Pi-QNX.md) | Boot QNX, explore the microkernel, write a message-passing server/client, look at security policies |
-| 4 | [Raspberry Pi: OP-TEE](04-Raspberry-Pi-OP-TEE.md) | Build TF-A + OP-TEE + Linux, run `xtest`, write a trusted application |
-| 5 | [CAN, UDS and automotive networking](05-CAN-and-Automotive-Network.md) | Wire a CAN bus, sniff/replay frames, run a UDS ECU simulator with 0x10/0x22/0x27, try and defend attacks |
+| 4 | [OP-TEE in QEMU](04-Raspberry-Pi-OP-TEE.md) | Build TF-A + OP-TEE + Linux for QEMU v8, run `xtest`, write a trusted application |
+| 5 | [CAN, UDS and automotive networking](05-CAN-and-Automotive-Network.md) | Wire Pi-1, Pi-2 and the STM32 on one CAN bus, sniff/replay frames, run the UDS ECU simulator (0x10/0x22/0x27), attack and defend |
 | 6 | [Dragon Q6A](06-Dragon-Q6A.md) | Run Linux and Android, check the Qualcomm security state, use the NPU |
 | 7 | [STM32 Discovery](07-STM32-Discovery.md) | Register-level GPIO, UART, CAN node, hardware RNG/crypto, readout protection, TrustZone-M (on L5/U5 boards) |
 

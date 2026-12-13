@@ -9,6 +9,6 @@ Hardware for hands-on experiments: running AI models at the edge, and practising
 
 ## Home lab
 
-[Home-Lab](Home-Lab/): how the Dragon Q6A, three Raspberry Pis and an STM32 Discovery board fit together in one rack, with step-by-step labs.
+[Home-Lab](Home-Lab/): how the Dragon Q6A, two Raspberry Pi 4s and an STM32 Discovery board fit together in one rack, with step-by-step labs.
 
 ![Home lab](Home-Lab/Home_Lab_Setup.png)

@@ -22,7 +22,7 @@ h2{font-size:18px;margin:0 0 8px}
  <div class="u"><div class="n">U1</div><div class="slot bei h1"><b>Keystone patch panel</b> · Ethernet + USB-A passthroughs to the front</div></div>
  <div class="u"><div class="n">U2</div><div class="slot lav h1"><b>8-port gigabit switch</b> (lab network) on a 1U shelf</div></div>
  <div class="u"><div class="n">U3</div><div class="slot lav h1"><b>Lab router / firewall</b> (GL.iNet / OpenWrt) + USB-CAN adapter</div></div>
- <div class="u"><div class="n">U4<br>U5</div><div class="slot grn h2"><b>2U Raspberry Pi mount</b><br>Pi-1 QNX · Pi-2 Linux · Pi-3 OP-TEE/attacker<br>each with CAN HAT + USB-UART, front LEDs visible</div></div>
+ <div class="u"><div class="n">U4<br>U5</div><div class="slot grn h2"><b>2U Raspberry Pi mount</b><br>Pi-1 QNX · Pi-2 Linux + tester · one free slot<br>each Pi 4 with CAN HAT, USB-UART, heatsink/fan case</div></div>
  <div class="u"><div class="n">U6</div><div class="slot red h1"><b>Shelf: Dragon Q6A</b> + heatsink/fan · NVMe or UFS module</div></div>
  <div class="u"><div class="n">U7</div><div class="slot red h1"><b>Shelf: STM32 Discovery</b> + CAN transceiver, ST-LINK, logic analyser</div></div>
  <div class="u"><div class="n">U8</div><div class="slot bei h1"><b>Power</b>: 10" PDU / power strip + USB-C PD charging station</div></div>
@@ -32,13 +32,13 @@ h2{font-size:18px;margin:0 0 8px}
  <table>
  <tr><th>Item</th><th>Why</th><th>Options</th></tr>
  <tr><td>10" mini rack, 8U</td><td>Holds everything in one place</td><td>DeskPi RackMate T1 (8U); T0 (4U) if space is tight; T2 (12U) to grow</td></tr>
- <tr><td>2U Pi mount</td><td>3–4 Pis, front access</td><td>Rack-specific Pi 4/5 bracket, or a shelf + acrylic cluster case</td></tr>
+ <tr><td>2U Pi mount</td><td>2 Pi 4s now, room for more</td><td>Rack-specific Pi 4/5 bracket, or a shelf + acrylic cluster case</td></tr>
  <tr><td>1U shelves × 3</td><td>Q6A, Discovery, router</td><td>Vented 10" shelves</td></tr>
  <tr><td>Gigabit switch (5–8 port)</td><td>Lab network</td><td>Any unmanaged; a managed one (VLANs, port mirroring) helps sniffing</td></tr>
  <tr><td>Travel router</td><td>Separate lab subnet + firewall</td><td>GL.iNet or any OpenWrt router</td></tr>
  <tr><td>CAN HATs + USB-CAN</td><td>Automotive bus lab</td><td>MCP2515 / 2-channel CAN HAT for Pi; CANable / PCAN-USB for laptop</td></tr>
- <tr><td>USB-UART (3.3 V) × 4</td><td>Serial consoles</td><td>CP2102 / FT232 / CH340 adapters</td></tr>
- <tr><td>USB-C PD charger, multi-port</td><td>Tidy power</td><td>Must give 5 V/5 A for Pi 5; check Radxa’s power spec for the Q6A</td></tr>
+ <tr><td>USB-UART (3.3 V) × 3</td><td>Serial consoles</td><td>CP2102 / FT232 / CH340 adapters</td></tr>
+ <tr><td>USB-C PD charger, multi-port</td><td>Tidy power</td><td>5 V/3 A USB-C per Pi 4; check Radxa’s power spec for the Q6A</td></tr>
  <tr><td>Short patch + USB cables</td><td>Clean front</td><td>15–30 cm, colour-coded</td></tr>
  </table>
  <div class="tip"><b>Budget version:</b> wooden board or pegboard + DIN rail, an acrylic Pi cluster case, a power strip and cable ties. Same layout, about a fifth of the cost.<br>
