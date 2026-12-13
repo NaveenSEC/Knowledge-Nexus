@@ -20,9 +20,6 @@
 - **ISO 14229-2:** Session layer services and configuration.
 - **ISO 14229-3 to -8:** Specialized implementation requirements for CAN (DoCAN), FlexRay, LIN, and Internet Protocol (DoIP)
 
-<img width="1127" height="894" alt="image" src="https://github.com/user-attachments/assets/3fd24895-2531-4e82-a11a-19dcb3a55f9e" />
-<img width="424" height="441" alt="image" src="https://github.com/user-attachments/assets/acd35abb-f35d-4b2a-9ea6-9f96dc6c6b23" />
-
 ### Motivation for 0x29
 - Formely, diagnostics security was depended on Service 27 “Security Access”
 - **Service 27 is breachable and it weakans the ECU**, and the vehicle eventually. But it came to an end, with Service 29 “Authentication”
@@ -67,10 +64,9 @@
    - Utilizes a **challenge-response procedure without PKI certificates**, either through **asymmetric cryptography with software authentication tokens** or **symmetric cryptography**.
 
 #### High-Level Concept - Service 29 security concepts
-  <img width="720" height="394" alt="image" src="https://github.com/user-attachments/assets/fa618a3d-93a4-4805-82f1-1cb2990272a1" />
+![UDS 0x29 variants compared](UDS_0x29_Variants_Comparison.png)
 
 #### Low-Level Concept - Service 29 security concepts - Big picture: why Service 0x29 replaced 0x27
-  <img width="712" height="597" alt="image" src="https://github.com/user-attachments/assets/7a5653fd-ec68-41c0-826a-1e0b18d2fdcc" />
 
 ### PKI Certificate Exchange
 #### Authentication with PKI Certificate Exchange (APCE)
@@ -83,7 +79,7 @@
 - **Key prerequisites:** Client and server having respective certificates and private keys.
 - **Key Response = Proof of Ownership**
 
-<img width="720" height="846" alt="image" src="https://github.com/user-attachments/assets/c202ed14-5052-4d80-9d5f-8a41ffae1ae9" />
+![APCE bidirectional with session keys](APCE_BI_Session_Keys.png)
 
 ![uds_0x29_acr_ecdsa_p256_sequence](uds_0x29_acr_ecdsa_p256_sequence.png)
 
@@ -94,9 +90,7 @@ The authentication process, depending on unidirectional or bidirectional needs, 
 
 ##### Bidirectional ACR exchange
 
-<img width="662" height="475" alt="image" src="https://github.com/user-attachments/assets/6ee6ba24-eea9-4545-8722-56edf7b91d76" />
-
-
+![ACR bidirectional asymmetric](ACR_BI_Asymmetric.png)
 
 ####### Symmetric cryptography
 
@@ -134,8 +128,6 @@ The authentication process, depending on unidirectional or bidirectional needs, 
 
 ### Reference
 https://medium.com/@mkklyci/implementing-advanced-secure-diagnostics-with-uds-authentication-service-29h-9b1b9ec762ec
-
-
 
    
 
