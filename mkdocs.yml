@@ -119,6 +119,7 @@ nav:
           - 05_Operating-System/QNX/README.md
           - Build a QNX image for Raspberry Pi 4: 05_Operating-System/QNX/Build-QNX-Image-Raspberry-Pi-4.md
           - 'Lab: split the IFS, measure boot time': 05_Operating-System/QNX/IFS-Split-Boot-Time-Lab.md
+          - Boot sequence in 20 steps: 05_Operating-System/QNX/QNX-Boot-Sequence.md
       - Linux:
           - 05_Operating-System/Linux/README.md
           - Build a Linux image for Raspberry Pi 4: 05_Operating-System/Linux/Build-Linux-Image-Raspberry-Pi-4.md

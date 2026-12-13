@@ -295,6 +295,8 @@ The file you just built, `ifs-rpi4.bin`, is an **image filesystem (IFS)**: one r
 | ⑤ **Buildfile** | The script starts drivers and processes in order. The system counts as booted when every command has finished | The `.script` block of `rpi4.build`: serial console, SD card, network, shell |
 | ⑥ **SLM** | System Launch and Monitor starts large multi-process applications in a set order, without editing the buildfile | Optional; not in the basic BSP image |
 
+For the same flow broken into **20 detailed steps**, with how to verify each one on the Pi 4 and the Dragon Q6A, see **[QNX boot sequence in 20 steps](QNX-Boot-Sequence.md)**.
+
 **What to know about the IFS:**
 
 - **Runtime access:** `/proc/boot` behaves like any POSIX directory: `ls /proc/boot`, `cat /proc/boot/.script`. A small directory table inside the image tells the process manager where each file is in memory.
