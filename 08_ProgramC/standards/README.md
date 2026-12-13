@@ -19,7 +19,7 @@ Each standard has its own topic file that uses **only that standard's features**
 |---|---|---|---|---|---|
 | GCC | `-std=c89` | `-std=c99` | `-std=c11` | `-std=c17` | `-std=c2x` (GCC 9–13, partial) / `-std=c23` (GCC 14+) |
 | Clang | `-std=c89` | `-std=c99` | `-std=c11` | `-std=c17` | `-std=c23` (Clang 18+, partial; more in 19+) |
-| MSVC (Visual Studio 2022) | default C mode | default C mode (no VLAs) | `/std:c11` | `/std:c17` | `/std:clatest` (partial) |
+| MSVC (Visual Studio 2026, v145) | default C mode | default C mode (no VLAs) | `/std:c11` | `/std:c17` | `/std:clatest` (partial) |
 | Embedded (IAR, Arm Compiler 6, TI, Green Hills, Tasking) | yes | yes | mostly | mostly | check vendor notes |
 
 ## Run and check
@@ -32,7 +32,7 @@ Each standard has its own topic file that uses **only that standard's features**
 bash standards/check_standards.sh
 ```
 ```bat
-:: Windows: "Developer Command Prompt for VS 2022", from 08_ProgramC\
+:: Windows: "Developer Command Prompt for VS 2026", from 08_ProgramC\
 standards\check_standards.bat
 ```
 ```bash

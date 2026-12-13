@@ -61,6 +61,8 @@ Two Raspberry Pi 4 Model B boards (QNX, and hardened Linux + CAN/UDS tester), OP
 | Per-folder `.sln` (`08_ProgramC/ProgramC.sln`, `09_ProgramC++/ProgramCpp.sln`, `10_Coding-Rules/examples-c/CodingRulesC.sln`, `10_Coding-Rules/examples-cpp/CodingRulesCpp.sln`, `06_Cryptography/C-Programs/CryptoC.sln`, `06_Cryptography/CPP-Programs/CryptoCpp.sln`) | One project | Sharing or studying a single course |
 | **`CMakeLists.txt`** (repo root) | Same projects via CMake | VS "Open Folder", VS Code, **Raspberry Pi / Linux** (`cmake -S . -B build && cmake --build build && ctest --test-dir build`) |
 
+**Toolchain:** all projects target **Visual Studio 2026** (version 18.x, tested target 18.13) with platform toolset **v145** (MSVC Build Tools 14.5x), Windows SDK 10.0 (latest installed). To check everything builds, run **`build_all_vs2026.bat`** from the repo root: it finds VS 2026 with `vswhere`, then rebuilds `Knowledge-Nexus.sln` for Debug/Release × x86/x64 and prints OK/FAIL per configuration. On an older Visual Studio, accept the *Retarget projects* prompt or install the v145 toolset.
+
 Each project writes its output to its own `bin\<Platform>\<Configuration>\` folder, so every solution builds the same files.
 
 ## Folder layout

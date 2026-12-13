@@ -30,7 +30,7 @@ bash standards/check_standards.sh                       # Linux / Pi / WSL, from
 cmake -S . -B build && cmake --build build --target cpp_standards && ctest --test-dir build -R std_
 ```
 ```bat
-standards\check_standards.bat                           :: Developer Command Prompt for VS 2022
+standards\check_standards.bat                           :: Developer Command Prompt for VS 2026
 ```
 
 Results on the test machine (GCC 13, Clang 18):

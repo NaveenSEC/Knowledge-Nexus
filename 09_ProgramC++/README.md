@@ -38,7 +38,7 @@
 
 ## Run it in Visual Studio (Windows)
 
-1. Visual Studio 2022 with **Desktop development with C++**.
+1. Visual Studio 2026 (18.x, v145 toolset) with **Desktop development with C++**.
 2. Open **`ProgramCpp.sln`** (the project is set to **C++20**).
 3. Select **x64 / Debug** and press **Ctrl+F5**. Pick a topic from the menu, or set Command Arguments to `all`.
 

@@ -23,10 +23,10 @@ Every check uses an official known-answer test vector (FIPS, RFC) or a pass/fail
 
 ## Build and run in Visual Studio
 
-Requirements: Visual Studio 2022 (Community is fine) with the **Desktop development with C++** workload, on Windows 10 or 11.
+Requirements: Visual Studio 2026 (version 18.x, Community is fine; projects use the **v145** toolset) with the **Desktop development with C++** workload, on Windows 10 or 11.
 
 1. In VS Code or Explorer, open `Knowledge-Nexus\06_Cryptography\C-Programs`.
-2. Double-click **`CryptoC.sln`**. Visual Studio opens the solution. If it asks to retarget the SDK or toolset (for example on VS 2019), click **OK**.
+2. Double-click **`CryptoC.sln`**. Visual Studio opens the solution. If it asks to retarget the SDK or toolset (for example on an older Visual Studio), click **OK**.
 3. Choose **Debug** or **Release** and **x64** in the toolbar.
 4. **Build → Build Solution** (`Ctrl+Shift+B`).
 5. **Debug → Start Without Debugging** (`Ctrl+F5`). You should see:

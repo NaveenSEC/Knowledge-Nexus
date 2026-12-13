@@ -1,6 +1,6 @@
 @echo off
 rem Compile each standard's topic with the matching MSVC switch.
-rem Run from "Developer Command Prompt for VS 2022", inside the ProgramC folder:  standards\check_standards.bat
+rem Run from "Developer Command Prompt for VS 2026", inside the ProgramC folder:  standards\check_standards.bat
 rem MSVC has no C89/C99 switch: those files are compiled with its default C mode (they are valid C11/C17 too).
 setlocal
 set COMMON=/nologo /W4 /utf-8 /D_CRT_SECURE_NO_WARNINGS /Iinclude standards\standalone_main.c

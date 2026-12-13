@@ -12,7 +12,7 @@
  *   aligned_alloc, quick_exit, timespec_get
  *   VLAs became OPTIONAL; gets() REMOVED
  *   __STDC_VERSION__ == 201112L
- * Visual Studio: /std:c11 (VS 2019 16.8+). <threads.h> and <stdatomic.h> need newer VS 2022 versions.
+ * Visual Studio: /std:c11 (VS 2019 16.8+). <threads.h> and <stdatomic.h> need VS 2022 17.8+ (VS 2026 / v145 has both).
  */
 #include "topics.h"
 #include <stdalign.h>

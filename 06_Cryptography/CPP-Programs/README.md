@@ -21,7 +21,7 @@ The same eight categories as the [C version](../C-Programs/), written in **moder
 
 ## Build and run in Visual Studio
 
-1. Open `Knowledge-Nexus\06_Cryptography\CPP-Programs\CryptoCpp.sln` (Visual Studio 2022, **Desktop development with C++** workload).
+1. Open `Knowledge-Nexus\06_Cryptography\CPP-Programs\CryptoCpp.sln` (Visual Studio 2026, v145 toolset, **Desktop development with C++** workload).
 2. Choose **x64** and **Debug** or **Release**, then **Build → Build Solution** (`Ctrl+Shift+B`).
 3. **Ctrl+F5** to run. The summary line at the end should read `0 failed`.
 4. To run one category: **Project → Properties → Debugging → Command Arguments**, for example `symmetric`. Use `list` to see all names.

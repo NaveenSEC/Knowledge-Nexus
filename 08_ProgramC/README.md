@@ -38,7 +38,7 @@
 
 ## Run it in Visual Studio (Windows)
 
-1. Install **Visual Studio 2022** with the **Desktop development with C++** workload.
+1. Install **Visual Studio 2026** (18.x, v145 toolset) with the **Desktop development with C++** workload.
 2. Open **`ProgramC.sln`**. If asked to retarget, click OK.
 3. Select **x64** and **Debug**, then press **Ctrl+F5**.
 4. A menu appears: type a topic number, `a` for all, or `q` to quit.

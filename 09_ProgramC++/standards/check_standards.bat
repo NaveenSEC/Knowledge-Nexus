@@ -1,6 +1,6 @@
 @echo off
 rem Compile each C++ standard's topic with the matching MSVC switch.
-rem Run from "Developer Command Prompt for VS 2022", inside the ProgramC++ folder:  standards\check_standards.bat
+rem Run from "Developer Command Prompt for VS 2026", inside the ProgramC++ folder:  standards\check_standards.bat
 rem MSVC has no C++11 switch: it uses /std:c++14 (its oldest) for the C++11 file.
 setlocal
 set COMMON=/nologo /EHsc /W4 /utf-8 /Zc:__cplusplus /Iinclude standards\standalone_main.cpp
