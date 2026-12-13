@@ -1,0 +1,22 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+.row{display:grid;grid-template-columns:200px 1fr;gap:14px;margin-bottom:12px;align-items:stretch}
+.layer{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+</style></head><body>
+<h1>ISO 14229 · the UDS family of standards</h1>
+<div class="sub">One diagnostic application layer, carried over many in-vehicle networks</div>
+<div class="row"><div class="box bei layer">Application layer<br>(OSI 7)</div>
+ <div class="box lav"><b>ISO 14229-1 · UDS application layer</b><span>Services and their requests/responses: sessions (0x10), security (0x27, 0x29), DTCs (0x19, 0x14), data by identifier (0x22, 0x2E), routines (0x31), download/upload (0x34–0x37)</span></div></div>
+<div class="row"><div class="box bei layer">Session layer<br>(OSI 5)</div>
+ <div class="box lav"><b>ISO 14229-2 · session layer services</b><span>Timing parameters (P2, P2*, S3), keeping non-default sessions alive with TesterPresent (0x3E)</span></div></div>
+<div class="row"><div class="box bei layer">Network-specific<br>implementation</div>
+ <div class="parts">
+  <div class="box grn"><b>CAN</b><span>UDS on CAN (DoCAN)</span></div>
+  <div class="box grn"><b>Ethernet / IP</b><span>UDS on IP (DoIP)</span></div>
+  <div class="box grn"><b>FlexRay</b><span>UDS on FlexRay</span></div>
+  <div class="box grn"><b>LIN</b><span>UDS on LIN</span></div>
+  <div class="box grn"><b>K-Line</b><span>UDS on K-Line</span></div>
+  <div class="box grn"><b>CXPI</b><span>UDS on CXPI</span></div>
+ </div></div>
+<div class="box wht note"><span>Parts 14229-3 to -8 define how UDS runs on each network. The services in part 1 stay the same everywhere, so a tester speaks one diagnostic language to every ECU.</span></div>
+</body></html>

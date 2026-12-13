@@ -1,0 +1,31 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+.top{display:grid;grid-template-columns:1fr 1fr;gap:300px;margin-bottom:6px}
+.lane{position:relative;height:275px}
+.lane:before,.lane:after{content:"";position:absolute;top:0;bottom:0;border-left:1.6px dashed #aaa}
+.lane:before{left:22%}.lane:after{left:78%}
+.msg{position:absolute;left:22%;width:56%;text-align:center}
+.msg .t{font-size:17px}.msg .d{font-size:14px;color:#666;margin-top:2px}
+.arrow{height:0;border-top:2px solid #666;position:relative;margin-top:6px}
+.r:after{content:"";position:absolute;right:-1px;top:-7px;border:6px solid transparent;border-left:10px solid #666;border-right:0}
+.l:after{content:"";position:absolute;left:-1px;top:-7px;border:6px solid transparent;border-right:10px solid #666;border-left:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+</style></head><body>
+<h1>UDS · client–server diagnostics</h1>
+<div class="sub">ISO 14229-1 · the tester asks, the ECU answers</div>
+<div class="top"><div class="box lav"><b>Diagnostic tool (client)</b><span>Workshop tester, flashing tool, OEM tool</span></div>
+<div class="box grn"><b>ECU (server)</b><span>Executes or refuses each request</span></div></div>
+<div class="lane">
+ <div class="msg" style="top:20px"><div class="t">Request · SID + parameters</div><div class="d">e.g. 22 F1 90 · read VIN</div><div class="arrow r"></div></div>
+ <div class="msg" style="top:110px"><div class="t">Positive response · SID + 0x40</div><div class="d">e.g. 62 F1 90 + VIN bytes</div><div class="arrow l"></div></div>
+ <div class="msg" style="top:200px"><div class="t">Negative response · 7F + SID + NRC</div><div class="d">e.g. 7F 22 33 · security access denied</div><div class="arrow l"></div></div>
+</div>
+<div class="grid">
+ <div class="box wht"><b>0x10 · Sessions</b><span>Default, programming, extended</span></div>
+ <div class="box red"><b>0x27 / 0x29 · Security</b><span>Unlock protected functions</span></div>
+ <div class="box wht"><b>0x19 / 0x14 · DTCs</b><span>Read and clear fault memory</span></div>
+ <div class="box wht"><b>0x22 / 0x2E · Data</b><span>Read and write data identifiers</span></div>
+ <div class="box wht"><b>0x31 · Routines</b><span>Start, stop, get results</span></div>
+ <div class="box wht"><b>0x34–0x37 · Transfer</b><span>Download and upload, e.g. flashing</span></div>
+</div>
+<div class="box bei note"><span>Sensitive services (flashing, writing calibration, key programming) are only allowed after the security service succeeds.</span></div>
+</body></html>

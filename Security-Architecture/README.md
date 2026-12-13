@@ -20,6 +20,10 @@
 - **ISO 14229-2:** Session layer services and configuration.
 - **ISO 14229-3 to -8:** Specialized implementation requirements for CAN (DoCAN), FlexRay, LIN, and Internet Protocol (DoIP)
 
+![ISO 14229 family](ISO14229_Family.png)
+
+![UDS client-server diagnostics](UDS_Client_Server.png)
+
 ### Motivation for 0x29
 - Formely, diagnostics security was depended on Service 27 “Security Access”
 - **Service 27 is breachable and it weakans the ECU**, and the vehicle eventually. But it came to an end, with Service 29 “Authentication”
@@ -67,6 +71,7 @@
 ![UDS 0x29 variants compared](UDS_0x29_Variants_Comparison.png)
 
 #### Low-Level Concept - Service 29 security concepts - Big picture: why Service 0x29 replaced 0x27
+![Why Service 0x29 replaced 0x27](Why_0x29_Replaced_0x27.png)
 
 ### PKI Certificate Exchange
 #### Authentication with PKI Certificate Exchange (APCE)

@@ -1,0 +1,24 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+table{width:100%;border-collapse:separate;border-spacing:8px}
+td{border:1.6px solid;border-radius:10px;padding:11px 14px;font-size:15.5px;line-height:1.4;vertical-align:middle}
+td.k{background:#F2EFE9;border-color:#C8C4BC;font-weight:700;width:190px;font-size:16px}
+td.o{background:#FBEAE7;border-color:#B5523B;color:#7A2E1E}
+td.n{background:#E3F4EE;border-color:#1F7A55;color:#145A3E}
+th{font-size:19px;padding:12px;border-radius:10px;border:1.6px solid}
+th.o{background:#FBEAE7;border-color:#B5523B;color:#7A2E1E}
+th.n{background:#E3F4EE;border-color:#1F7A55;color:#145A3E}
+</style></head><body>
+<h1>Why Service 0x29 replaced 0x27</h1>
+<div class="sub">Security Access (seed and key) vs Authentication (certificates or challenge-response)</div>
+<table>
+<tr><th style="border:none"></th><th class="o">0x27 · Security Access</th><th class="n">0x29 · Authentication</th></tr>
+<tr><td class="k">How it works</td><td class="o">ECU sends a seed; tool returns key = f(seed) with a secret algorithm</td><td class="n">Tool proves it owns a private key or secret: signature over a fresh challenge (or a MAC)</td></tr>
+<tr><td class="k">Secret</td><td class="o">One algorithm or key often shared across a whole ECU family</td><td class="n">Private key per tool; certificate signed by a CA (APCE), or per-ECU keys (ACR)</td></tr>
+<tr><td class="k">If one ECU or tool leaks</td><td class="o">Every vehicle with that ECU type is open</td><td class="n">Leaked ECU reveals only public data (APCE, asymmetric ACR)</td></tr>
+<tr><td class="k">Who is the tester?</td><td class="o">Unknown: anyone with the algorithm passes</td><td class="n">Identified by its certificate (APCE) or its own key (ACR)</td></tr>
+<tr><td class="k">Roles and rights</td><td class="o">None: unlocked means fully unlocked</td><td class="n">Role in the certificate decides which services are allowed</td></tr>
+<tr><td class="k">Expiry and revocation</td><td class="o">None</td><td class="n">Validity dates and revocation in the certificate</td></tr>
+<tr><td class="k">Session keys</td><td class="o">None: traffic after unlock is unprotected</td><td class="n">Optional ECDH session keys protect the traffic that follows</td></tr>
+<tr><td class="k">Algorithms</td><td class="o">Proprietary, often weak and reverse-engineered</td><td class="n">Standard cryptography: ECDSA, RSA, AES-CMAC</td></tr>
+</table>
+</body></html>
