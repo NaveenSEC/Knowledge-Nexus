@@ -13,7 +13,7 @@ Simple MAS comes as three separate projects. Pick one:
 ## 1. Get the code (all projects)
 
 ```bash
-git clone https://github.com/NaveenSEC/Knowledge-Nexus.git
+git clone https://github.com/naveenkumar-balasubramanian/Knowledge-Nexus.git
 cd "Knowledge-Nexus/AI-Agents/Simple MAS"
 ```
 
