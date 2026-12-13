@@ -5,9 +5,9 @@
 site_name: Knowledge Nexus
 site_author: Naveenkumar Balasubramanian
 site_description: Notes and projects on automotive security, hardware security, cryptography and AI agent security.
-site_url: https://naveensec.github.io/Knowledge-Nexus/
-repo_url: https://github.com/NaveenSEC/Knowledge-Nexus
-repo_name: NaveenSEC/Knowledge-Nexus
+site_url: https://naveenkumar-balasubramanian.github.io/Knowledge-Nexus/
+repo_url: https://github.com/naveenkumar-balasubramanian/Knowledge-Nexus
+repo_name: naveenkumar-balasubramanian/Knowledge-Nexus
 edit_uri: edit/main/
 docs_dir: _site_src
 

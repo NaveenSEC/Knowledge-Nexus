@@ -1,7 +1,7 @@
 # Website
 
 The repository is published as a searchable website at
-**https://naveensec.github.io/Knowledge-Nexus/** using [MkDocs Material](https://squidfunk.github.io/mkdocs-material/).
+**https://naveenkumar-balasubramanian.github.io/Knowledge-Nexus/** using [MkDocs Material](https://squidfunk.github.io/mkdocs-material/).
 
 - `pages/index.md`: the home page (edit your intro and topic cards here).
 - `prepare.py`: copies the notes into `_site_src/` for MkDocs.

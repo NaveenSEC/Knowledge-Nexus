@@ -1,6 +1,6 @@
 # Knowledge Nexus
 
-**Website:** https://naveensec.github.io/Knowledge-Nexus/ (searchable, organised by topic)
+**Website:** https://naveenkumar-balasubramanian.github.io/Knowledge-Nexus/ (searchable, organised by topic)
 
 My knowledge base for security engineering and research: notes, diagrams, and hands-on projects, organised by topic.
 Every folder has its own README that explains what is inside and how to run it.
@@ -54,7 +54,7 @@ Knowledge-Nexus/
 
 ## Finding things
 
-- On the [website](https://naveensec.github.io/Knowledge-Nexus/), use the search box at the top (press `/`).
+- On the [website](https://naveenkumar-balasubramanian.github.io/Knowledge-Nexus/), use the search box at the top (press `/`).
 - On GitHub, press `/` (or use the search box) and choose **In this repository** to search all notes and code.
 - Each area's README lists everything in it with a one-line description.
 

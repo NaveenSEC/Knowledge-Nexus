@@ -63,4 +63,4 @@ Use the search box (press <kbd>/</kbd>) to find anything across every topic.
 
 </div>
 
-[:fontawesome-brands-github: Source on GitHub](https://github.com/NaveenSEC/Knowledge-Nexus){ .md-button }
+[:fontawesome-brands-github: Source on GitHub](https://github.com/naveenkumar-balasubramanian/Knowledge-Nexus){ .md-button }
