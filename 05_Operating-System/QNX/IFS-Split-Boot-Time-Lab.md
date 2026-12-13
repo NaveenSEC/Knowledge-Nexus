@@ -2,6 +2,9 @@
 
 [← Build a QNX image](Build-QNX-Image-Raspberry-Pi-4.md#c7-how-the-ifs-works) · [← QNX](README.md)
 
+> [!WARNING]
+> **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 **Goal:** split one big boot image into a small **primary IFS** (kernel + the critical function) and a **secondary IFS** (everything else), then measure how much earlier the critical function is ready.
 
 **Before you start:** Route C of [Build a QNX image](Build-QNX-Image-Raspberry-Pi-4.md#route-c-build-the-boot-image-yourself-with-the-bsp) works on your Pi 4, and you understand [how the IFS works](Build-QNX-Image-Raspberry-Pi-4.md#c7-how-the-ifs-works).

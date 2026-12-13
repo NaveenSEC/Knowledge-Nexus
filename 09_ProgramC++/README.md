@@ -1,5 +1,8 @@
 # ProgramC++: learn modern C++ by example
 
+> [!WARNING]
+> **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 26 topics, from `std::cout` to C++20 and embedded/secure C++. Each topic is **one source file**. Its header comment is the lesson (concepts plus an ASCII diagram), and its body is a runnable demo that checks itself (`[ok]` / `[FAIL]`). The code is standard **C++20**, building in **Visual Studio 2022**, on **Linux** and on a **Raspberry Pi**.
 
 ![C++ object model](docs/Cpp_Object_Model.png)

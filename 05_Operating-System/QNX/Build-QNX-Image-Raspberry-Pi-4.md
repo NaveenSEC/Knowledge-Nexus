@@ -2,6 +2,9 @@
 
 [← QNX](README.md) · Hands-on with the result: [Home Lab guide 3](../../01_Home-Lab/03-Raspberry-Pi-QNX.md)
 
+> [!WARNING]
+> **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 This page builds a bootable QNX 8.0 system for a **Raspberry Pi 4 Model B**, writes it to a microSD card and boots it. Everything here uses QNX's **free non-commercial licence** ("QNX Everywhere").
 
 ![QNX on Raspberry Pi 4: build, SD card and boot flow](QNX_RPi4_Build_and_Boot.png)

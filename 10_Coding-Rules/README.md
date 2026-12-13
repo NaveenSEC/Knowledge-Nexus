@@ -1,5 +1,8 @@
 # Coding Rules: MISRA and CERT for C and C++
 
+> [!WARNING]
+> **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 Secure and safety-critical embedded code (automotive ECUs, HSM firmware, bootloaders, QNX/Linux services) is written against **coding standards**. They ban the parts of C/C++ that cause undefined behaviour, hidden bugs and vulnerabilities. This section explains the main standards, shows **compliant vs non-compliant code you can build**, and runs **real analysis tools** on it.
 
 | Page | Contents |

@@ -11,6 +11,10 @@ hide:
 Notes, diagrams and hands-on projects on automotive and embedded security, hardware security, cryptography and the security of AI agents.
 Use the search box (press <kbd>/</kbd>) to find anything across every topic.
 
+!!! warning "Heads-up: how this content was made"
+
+    The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 <div class="grid cards" markdown>
 
 -   :material-home-city-outline: **Home Lab**

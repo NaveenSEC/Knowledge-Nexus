@@ -1,5 +1,8 @@
 # ProgramC: learn C by example
 
+> [!WARNING]
+> **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 26 topics, from `printf` to secure and embedded C. Each topic is **one source file**. Its header comment is the lesson (concepts plus an ASCII diagram), and its body is a runnable demo that checks itself (`[ok]` / `[FAIL]`). Everything is standard C17, so the same code builds in **Visual Studio**, on **Linux**, and on a **Raspberry Pi**.
 
 ![How a C program is built and where its data lives](docs/C_Build_and_Memory.png)

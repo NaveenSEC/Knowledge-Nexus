@@ -2,6 +2,9 @@
 
 [← Linux](README.md) · Same structure as the [QNX page](../QNX/Build-QNX-Image-Raspberry-Pi-4.md) · Hands-on hardening: [Home Lab guide 2](../../01_Home-Lab/02-Raspberry-Pi-Linux.md)
 
+> [!WARNING]
+> **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 This page builds a small Linux system for a **Raspberry Pi 4 Model B** with **Buildroot**, writes it to a microSD card and boots it. It then explains the boot flow step by step and finishes with a **boot-time lab**. The lab's variant C is the Linux version of the QNX split-IFS experiment: a tiny early **initramfs** starts the critical function before the full root filesystem is mounted.
 
 ![Linux on Raspberry Pi 4: build, boot flow and measuring points](Linux_Pi4_Boot_Flow.png)

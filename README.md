@@ -2,6 +2,9 @@
 
 **Website:** https://naveenkumar-balasubramanian.github.io/Knowledge-Nexus/ (searchable, organised by topic)
 
+> [!WARNING]
+> **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 My knowledge base for security engineering and research: notes, diagrams, and hands-on projects, organised by topic.
 Every folder has its own README that explains what is inside and how to run it.
 

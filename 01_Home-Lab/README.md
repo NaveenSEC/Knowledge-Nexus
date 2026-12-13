@@ -1,5 +1,8 @@
 # Embedded Security Home Lab
 
+> [!WARNING]
+> **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 One desk-sized lab built from **2 Raspberry Pi 4 Model B boards, an STM32 Discovery board and a Radxa Dragon Q6A (QCS6490)**, for practising everything in this repo on real hardware: QNX, Linux hardening, TEEs, CAN/UDS, secure boot and edge AI.
 
 ![Home lab setup](Home_Lab_Setup.png)

@@ -1,5 +1,8 @@
 # 🔐 Cryptography Algorithms: A Visual Guide
 
+> [!WARNING]
+> **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 > How the major symmetric, asymmetric and post-quantum algorithms work, how they differ, and why the strong ones are strong.
 
 **Status legend:** ✅ Recommended  ·  ⚠️ Legacy / use with care  ·  ❌ Broken / do not use

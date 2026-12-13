@@ -2,6 +2,9 @@
 
 [← Android](README.md) · Same structure as the [QNX](../QNX/Build-QNX-Image-Raspberry-Pi-4.md) and [Linux](../Linux/Build-Linux-Image-Raspberry-Pi-4.md) pages
 
+> [!WARNING]
+> **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 Google doesn't support the Raspberry Pi 4 as an AOSP device. The community project **Raspberry Vanilla** (by KonstaKANG) keeps a device configuration for the Pi 4 and Pi 5 that builds on top of plain AOSP. This page uses it to build a tablet, TV or **Android Automotive** image, explains the Android boot flow, and measures each boot stage.
 
 ![Android on Raspberry Pi 4: build and boot flow](Android_Pi4_Boot_Flow.png)

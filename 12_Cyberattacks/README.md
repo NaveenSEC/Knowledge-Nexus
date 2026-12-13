@@ -1,5 +1,8 @@
 # Cyberattacks
 
+> [!WARNING]
+> **Heads-up: how this content was made.** The information here is gathered from **publicly available documents**: vendor and standards documentation, open-source projects and papers, linked in each page's references. It was researched and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date, so check the linked original sources before you rely on it, especially for hardware steps marked ⛔ and for security decisions.
+
 A map of attack types, how they are described (frameworks and scoring), and how they apply to **vehicles and embedded systems**, with the controls that stop each step. Hands-on practice lives in the [Ethical Hacking Lab](../13_Ethical-Hacking-Lab/) and the [Home Lab](../01_Home-Lab/).
 
 ![Vehicle attack surface](Vehicle_Attack_Surface.png)
