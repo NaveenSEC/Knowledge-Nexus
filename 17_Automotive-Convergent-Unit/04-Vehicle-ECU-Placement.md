@@ -1,6 +1,6 @@
 # 4. Where ECUs sit in a vehicle, and how they are protected
 
-[← Automotive Convergent Unit](README.md)
+[← Automotive IVI Unit](README.md)
 
 > [!WARNING]
 > **Heads-up: how this content was made.** Gathered from **publicly available documents** (supplier white papers, trade press, teardown reports, UNECE R155) **with the help of Claude**. ECU lists and locations are **typical**; every model differs.
@@ -45,7 +45,7 @@ flowchart TB
 | Software updates | Rare, workshop | OTA for some domains | OTA for almost everything |
 | Security challenge | Flat buses, little authentication | Gateway between domains | Few, powerful, highly connected computers: **high-value targets** |
 
-## 4.2 Typical ECU placement (domain-style car with a convergent unit)
+## 4.2 Typical ECU placement (domain-style car with a IVI unit)
 
 ```mermaid
 flowchart LR
@@ -59,7 +59,7 @@ flowchart LR
     end
     subgraph CABIN["Dashboard / cabin"]
         direction TB
-        C1["⭐ Convergent unit<br/>(IVI + cluster + HUD + ADAS)"]
+        C1["⭐ IVI unit<br/>(IVI + cluster + HUD + ADAS)"]
         C2["Central gateway (or inside the unit)"]
         C3["Airbag control unit (centre tunnel)"]
         C4["HVAC, seats, steering-column module"]
@@ -88,7 +88,7 @@ flowchart LR
 | **Chassis** | ABS/ESC, brake-by-wire, EPS (steering), suspension, parking brake | CAN-FD, FlexRay (older) | ASIL D |
 | **ADAS** | Front camera, radars, lidar, ADAS domain controller, park assist, driver monitoring | Ethernet, SerDes, CAN-FD | ASIL B–D |
 | **Body / comfort** | Body controller, door/seat modules, lights, HVAC, keyless entry, wipers | CAN, LIN | QM–ASIL B |
-| **Cockpit / infotainment** | **Convergent unit** (IVI, cluster, HUD), amplifier, rear-seat displays | Ethernet, SerDes, A2B audio | QM–ASIL B |
+| **Cockpit / infotainment** | **IVI unit** (IVI, cluster, HUD), amplifier, rear-seat displays | Ethernet, SerDes, A2B audio | QM–ASIL B |
 | **Connectivity** | TCU (4G/5G, eCall), V2X, Wi-Fi/BT (often inside IVI), OBD/DoIP | Ethernet, CAN | QM (eCall safety relevant) |
 | **Passive safety** | Airbag control, seat-belt pretensioners, pedestrian protection | CAN, dedicated lines | ASIL D |
 
@@ -98,8 +98,8 @@ flowchart LR
 flowchart LR
     CLOUD["Cloud / OEM backend"] -- "4G / 5G" --> TCU["TCU"]
     PHONE["Phone (BT, Wi-Fi, USB)"] --> IVI
-    TCU -- "Ethernet (VLAN)" --> GW["Central gateway / firewall<br/>(or inside convergent unit)"]
-    IVI["Convergent unit<br/>(IVI + cluster)"] -- "Ethernet (VLAN, SOME/IP)" --> GW
+    TCU -- "Ethernet (VLAN)" --> GW["Central gateway / firewall<br/>(or inside IVI unit)"]
+    IVI["IVI unit<br/>(IVI + cluster)"] -- "Ethernet (VLAN, SOME/IP)" --> GW
     GW -- "CAN-FD + SecOC" --> CHS["Chassis / brakes / steering"]
     GW -- "CAN-FD / Ethernet" --> PWT["Powertrain / BMS"]
     GW -- "CAN / LIN" --> BODY["Body / doors / HVAC"]

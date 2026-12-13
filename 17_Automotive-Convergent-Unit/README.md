@@ -1,9 +1,9 @@
-# Automotive Convergent Unit: infotainment + cluster + ADAS in one box
+# Automotive IVI Unit: Infotainment + Cluster + ADAS in one box
 
 > [!WARNING]
 > **Heads-up: how this content was made.** This folder was put together from **publicly available documents** (OEM and supplier press releases, QNX/Qualcomm/AUTOSAR public documentation, UNECE regulations, trade press) **with the help of Claude (Anthropic's AI assistant)**. OEM details are what each company or the press has published, labelled as such. No confidential or NDA information is used. Architectures change from model to model, so verify before you rely on a detail.
 
-A **convergent unit** (also called *cockpit domain controller*, *central compute unit* or *cockpit + ADAS fusion box*) is one ECU that replaces several older boxes: the **head unit / infotainment (IVI)**, the **digital instrument cluster**, often the **head-up display**, and increasingly **ADAS** (driver assistance) and the **gateway**. One big SoC runs a **hypervisor** with several operating systems, and a small **safety MCU** runs **AUTOSAR Classic** next to it.
+An **automotive IVI unit** in this sense (also called *convergent unit*, *cockpit domain controller*, *central compute unit* or *cockpit + ADAS fusion box*) is one ECU that replaces several older boxes: the **head unit / infotainment (IVI)**, the **digital instrument cluster**, often the **head-up display**, and increasingly **ADAS** (driver assistance) and the **gateway**. One big SoC runs a **hypervisor** with several operating systems, and a small **safety MCU** runs **AUTOSAR Classic** next to it.
 
 ```mermaid
 flowchart LR
@@ -15,7 +15,7 @@ flowchart LR
         G["Gateway<br/>(AUTOSAR)"]
         HU["HUD"]
     end
-    subgraph NEW["Now: one convergent unit"]
+    subgraph NEW["Now: one IVI unit"]
         direction TB
         SOC["Big SoC (e.g. Snapdragon Ride Flex)<br/>QNX Hypervisor host:<br/>cluster + safety on QNX,<br/>Android Automotive guest for IVI,<br/>ADAS partition"]
         MCU["Safety MCU<br/>AUTOSAR Classic:<br/>CAN, power, SecOC, watchdog"]
@@ -30,7 +30,7 @@ flowchart LR
 |---|---|---|
 | 1 | [Architecture](01-Architecture.md) | Hardware blocks, **QNX Hypervisor with Android on top**, **AUTOSAR on the MCU**, boot order, inter-VM communication, networks |
 | 2 | [OTA updates](02-OTA.md) | End-to-end OTA: backend, Uptane, TCU, update master, A/B partitions, MCU flashing via UDS, rollback, UN R156 / ISO 24089 / AIS-190 |
-| 3 | [Security of the convergent unit](03-Security.md) | Threats (TARA), security measures layer by layer: secure boot, hypervisor isolation, Android and QNX hardening, MCU HSM, firewall, IDS, keys |
+| 3 | [Security of the IVI unit](03-Security.md) | Threats (TARA), security measures layer by layer: secure boot, hypervisor isolation, Android and QNX hardening, MCU HSM, firewall, IDS, keys |
 | 4 | [Vehicle ECU placement and security](04-Vehicle-ECU-Placement.md) | Where ECUs sit in a car, distributed → domain → zonal, networks, gateway, security measures per layer |
 | 5 | [Five OEMs compared](05-OEM-Comparison.md) | Mercedes-Benz, BYD (China), Toyota (Japan), Tesla (US), Mahindra (India): architecture, ECU count, how infotainment is connected, published security measures |
 | 6 | [Best practices](06-Best-Practices.md) | Checklist across concept, development, production and operation, mapped to UN R155/R156, ISO/SAE 21434, ISO 24089, AIS-189/190 |

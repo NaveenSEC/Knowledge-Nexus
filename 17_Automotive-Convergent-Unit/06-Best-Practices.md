@@ -1,6 +1,6 @@
-# 6. Best practices for convergent units and vehicle cybersecurity
+# 6. Best practices for IVI units and vehicle cybersecurity
 
-[← Automotive Convergent Unit](README.md)
+[← Automotive IVI Unit](README.md)
 
 > [!WARNING]
 > **Heads-up: how this content was made.** Compiled from **publicly available documents** (UN R155/R156, ISO/SAE 21434, ISO 24089, Uptane, AUTOSAR, NHTSA cybersecurity best practices, Android and QNX security documentation) **with the help of Claude**. Use it as a starting checklist, not as a compliance argument.

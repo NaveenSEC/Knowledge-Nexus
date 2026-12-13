@@ -145,7 +145,7 @@ Use the search box (press <kbd>/</kbd>) to find anything across every topic.
 
     [:octicons-arrow-right-24: Open](16_NIST-Cybersecurity/README.md)
 
--   :material-car-connected: **Automotive Convergent Unit**
+-   :material-car-connected: **Automotive IVI Unit**
 
     ---
 

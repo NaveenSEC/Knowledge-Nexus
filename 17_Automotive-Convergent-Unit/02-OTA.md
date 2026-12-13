@@ -1,11 +1,11 @@
 # 2. OTA updates end to end
 
-[← Automotive Convergent Unit](README.md)
+[← Automotive IVI Unit](README.md)
 
 > [!WARNING]
 > **Heads-up: how this content was made.** Gathered from **publicly available documents** (UN R156, ISO 24089 overviews, the Uptane standard, AUTOSAR UCM, Android A/B update documentation, MoRTH draft rules) **with the help of Claude**. The flow is a generic reference design.
 
-OTA (over-the-air) update = deliver signed software from the OEM backend to **every ECU that needs it**, install it safely, prove what is installed, and roll back if something fails. The convergent unit is usually the **update master** for itself *and* for other ECUs.
+OTA (over-the-air) update = deliver signed software from the OEM backend to **every ECU that needs it**, install it safely, prove what is installed, and roll back if something fails. The IVI unit is usually the **update master** for itself *and* for other ECUs.
 
 ## 2.1 The big picture
 
@@ -20,8 +20,8 @@ flowchart LR
     subgraph CAR["Vehicle"]
         direction TB
         TCU["TCU / modem<br/>(4G/5G, mutual TLS)"]
-        UM["Update master<br/>(in the convergent unit):<br/>Uptane full verification"]
-        SOC["Convergent unit SoC<br/>A/B slots"]
+        UM["Update master<br/>(in the IVI unit):<br/>Uptane full verification"]
+        SOC["IVI unit SoC<br/>A/B slots"]
         MCU["Unit's own MCU<br/>dual-bank flash"]
         ECU["Other ECUs<br/>(zonal, ADAS, body, BMS…)"]
         TCU --> UM
@@ -40,7 +40,7 @@ flowchart LR
 sequenceDiagram
     participant B as OEM backend
     participant T as TCU
-    participant M as Update master (convergent unit)
+    participant M as Update master (IVI unit)
     participant D as Driver / HMI
     participant E as Target ECU
     B->>T: Campaign available (Director metadata, signed)

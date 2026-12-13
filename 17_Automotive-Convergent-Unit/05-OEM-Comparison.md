@@ -1,6 +1,6 @@
 # 5. Five OEMs compared: Mercedes-Benz, BYD, Toyota, Tesla, Mahindra
 
-[← Automotive Convergent Unit](README.md)
+[← Automotive IVI Unit](README.md)
 
 > [!WARNING]
 > **Heads-up: how this content was made.** Everything here comes from **public sources** (OEM press releases, supplier announcements, teardown and trade-press reports, checked 13 Dec 2026) and was compiled **with the help of Claude**. OEMs rarely publish exact ECU counts or internal security designs. Where a value is **not published**, the page says so and gives the **typical** practice instead. ✅ = stated by the OEM or a partner, 📰 = press/teardown report, ⚙ = typical industry practice (not confirmed for that OEM).

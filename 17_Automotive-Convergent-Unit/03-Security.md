@@ -1,11 +1,11 @@
-# 3. Security of the convergent unit
+# 3. Security of the IVI unit
 
-[← Automotive Convergent Unit](README.md)
+[← Automotive IVI Unit](README.md)
 
 > [!WARNING]
 > **Heads-up: how this content was made.** Gathered from **publicly available documents** (UN R155 Annex 5, ISO/SAE 21434 overviews, QNX, Android and AUTOSAR public security documentation) **with the help of Claude**. It is a generic reference, not any OEM's design. Run your own TARA for a real product.
 
-The convergent unit is the most **exposed** ECU in the car: it has Bluetooth, Wi-Fi, USB, apps, a browser, voice assistant and a path to the cloud, and at the same time it draws safety-relevant telltales and may run ADAS. The design goal is: **a full compromise of Android must not affect the cluster, ADAS or the vehicle buses.**
+The IVI unit is the most **exposed** ECU in the car: it has Bluetooth, Wi-Fi, USB, apps, a browser, voice assistant and a path to the cloud, and at the same time it draws safety-relevant telltales and may run ADAS. The design goal is: **a full compromise of Android must not affect the cluster, ADAS or the vehicle buses.**
 
 ## 3.1 Trust boundaries
 

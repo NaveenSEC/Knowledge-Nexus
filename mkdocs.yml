@@ -207,7 +207,7 @@ nav:
       - 15_Arm-Profiles/README.md
       - Arm core internals: 15_Arm-Profiles/Arm-Core-Internals.md
   - NIST Cybersecurity: 16_NIST-Cybersecurity/README.md
-  - Automotive Convergent Unit:
+  - Automotive IVI Unit:
       - 17_Automotive-Convergent-Unit/README.md
       - Architecture (QNX + Android + AUTOSAR): 17_Automotive-Convergent-Unit/01-Architecture.md
       - OTA updates: 17_Automotive-Convergent-Unit/02-OTA.md

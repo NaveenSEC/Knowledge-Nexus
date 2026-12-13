@@ -1,6 +1,6 @@
-# 1. Convergent unit architecture: QNX host, Android on top, AUTOSAR on the MCU
+# 1. IVI unit architecture: QNX host, Android on top, AUTOSAR on the MCU
 
-[← Automotive Convergent Unit](README.md)
+[← Automotive IVI Unit](README.md)
 
 > [!WARNING]
 > **Heads-up: how this content was made.** Gathered from **publicly available documents** (QNX Hypervisor product briefs and documentation, Qualcomm Snapdragon Ride Flex material, AUTOSAR public specifications) **with the help of Claude**. The layout below is a **typical reference design**, not any specific OEM's product.
@@ -9,7 +9,7 @@
 
 ```mermaid
 flowchart TB
-    subgraph BOX["Convergent unit (one housing, one PCB or two)"]
+    subgraph BOX["IVI unit (one housing, one PCB or two)"]
         direction TB
         subgraph SOC["High-performance SoC (Arm Cortex-A + GPU + NPU + DSP)"]
             direction LR
