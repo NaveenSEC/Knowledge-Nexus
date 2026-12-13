@@ -115,7 +115,9 @@ nav:
       - HSM: 04_Hardware-Security-Module/HSM/README.md
   - Operating System:
       - 05_Operating-System/README.md
-      - QNX: 05_Operating-System/QNX/README.md
+      - QNX:
+          - 05_Operating-System/QNX/README.md
+          - Build a QNX image for Raspberry Pi 4: 05_Operating-System/QNX/Build-QNX-Image-Raspberry-Pi-4.md
       - Linux: 05_Operating-System/Linux/README.md
       - Android: 05_Operating-System/Android/README.md
       - AUTOSAR: 05_Operating-System/AUTOSAR/README.md

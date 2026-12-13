@@ -28,7 +28,7 @@ Two Raspberry Pi 4 Model B boards (QNX, and hardened Linux + CAN/UDS tester), OP
 |  | [OP-TEE](04_Hardware-Security-Module/OP-TEE/) | • Architecture, TF-A boot<br>• QEMU build, hello-world TA | Notes + diagram |
 |  | [QTEE](04_Hardware-Security-Module/QTEE/) | • Snapdragon boot chain<br>• Trusted apps, comparison with OP-TEE | Notes + diagram |
 |  | [HSM](04_Hardware-Security-Module/HSM/) | • Automotive and data-centre HSMs<br>• Key lifecycle, FIPS 140-3 | Notes + diagram |
-| [Operating System](05_Operating-System/) | [QNX](05_Operating-System/QNX/) | • Microkernel, message passing<br>• secpol, hypervisor | Notes + diagram |
+| [Operating System](05_Operating-System/) | [QNX](05_Operating-System/QNX/) | • Microkernel, message passing<br>• [Build a QNX image for Raspberry Pi 4](05_Operating-System/QNX/Build-QNX-Image-Raspberry-Pi-4.md)<br>• secpol, hypervisor | Notes + diagram |
 |  | [Linux](05_Operating-System/Linux/) | • Permissions, SELinux/AppArmor<br>• Namespaces, seccomp, dm-verity, IMA | Notes + diagram |
 |  | [Android](05_Operating-System/Android/) | • App sandbox, SELinux, AVB<br>• Keystore/KeyMint, Android Automotive | Notes + diagram |
 |  | [AUTOSAR](05_Operating-System/AUTOSAR/) | • Classic vs Adaptive<br>• Crypto stack, SecOC, KeyM, IdsM | Notes + diagram |

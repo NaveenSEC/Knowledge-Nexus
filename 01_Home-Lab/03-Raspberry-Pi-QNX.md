@@ -6,6 +6,8 @@ QNX offers a **free non-commercial licence** for QNX SDP 8.0 ("QNX Everywhere"),
 
 ## Install
 
+Want to **build the image yourself** instead of using the ready-made one? Follow [Build a QNX image from scratch for Raspberry Pi 4](../05_Operating-System/QNX/Build-QNX-Image-Raspberry-Pi-4.md).
+
 1. Create a myQNX account and request the **non-commercial licence** at qnx.com/getqnx (it can take up to an hour to appear).
 2. Install the **QNX Software Center** on the laptop, deploy the licence, and install **QNX SDP 8.0** (`com.qnx.qnx800`).
 3. In the Software Center, install the image package for your Pi:

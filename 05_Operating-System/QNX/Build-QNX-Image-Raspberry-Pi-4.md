@@ -1,0 +1,303 @@
+# How to build a QNX 8.0 image from scratch for Raspberry Pi 4 Model B
+
+[← QNX](README.md) · Hands-on with the result: [Home Lab guide 3](../../01_Home-Lab/03-Raspberry-Pi-QNX.md)
+
+This page builds a bootable QNX 8.0 system for a **Raspberry Pi 4 Model B**, writes it to a microSD card and boots it. Everything here uses QNX's **free non-commercial licence** ("QNX Everywhere").
+
+![QNX on Raspberry Pi 4: build, SD card and boot flow](QNX_RPi4_Build_and_Boot.png)
+
+## Three ways to get QNX onto a Pi 4
+
+| Route | What you build | Effort | Use it when |
+|---|---|---|---|
+| **A. Quick Start Target Image (QSTI)** | Nothing: QNX's ready-made `.img` | 15 min | You just want QNX running today |
+| **B. Custom Target Image (CTI)**: *recommended "from scratch"* | The **complete SD-card image**: boot + system + data partitions, drivers, network, SSH, graphics | 1–2 h (first build ~30 min+) | You want your own image you can change and rebuild |
+| **C. Board Support Package (BSP)** | Only the **boot image (IFS)**: kernel, startup code and drivers listed in a buildfile | 1–2 h | You want to understand how a QNX image is put together, step by step |
+
+Do **B** to get a full working system, then **C** to learn what's inside. Route A is in [Home Lab guide 3](../../01_Home-Lab/03-Raspberry-Pi-QNX.md#install).
+
+## What you need
+
+| Item | Notes |
+|---|---|
+| Raspberry Pi 4 Model B, **2 GB or more** | The QNX BSP does **not** support the 1 GB Pi 4. QNX recommends 8 GB for the quick-start image with graphics |
+| microSD card, **32 GB**, Class 10 / UHS-1 | A good brand; you'll rewrite it many times |
+| 5 V / 3 A USB-C power supply | |
+| micro-HDMI cable + monitor + **USB** keyboard | For the first boot (Bluetooth keyboards are not supported). Use the **HDMI 0** port next to USB-C |
+| Ethernet cable | SSH and package downloads |
+| Optional: 3.3 V USB-UART adapter | Serial console on GPIO pins 8/10/6 (see [Connections](../../01_Home-Lab/Connections.md#usb-uart--raspberry-pi-4-c10-c11)) |
+| **Build host: x86-64 Linux** | The CTI can **only** be built on Linux. Ubuntu works well; on Windows use **WSL2 with Ubuntu** (see the note below) |
+| Free myQNX account + **non-commercial licence** | From qnx.com/getqnx; accept and deploy it |
+| **QNX Software Center (QSC)** for Linux | Installs licences, the SDP and BSP packages; the CTI uses its command-line tool |
+| About **10 GB** free disk space | For the CTI build |
+
+**Windows users:** QNX's docs state Linux as the host. **WSL2 + Ubuntu 22.04/24.04** gives you that Linux on your Windows laptop, but QNX doesn't list it explicitly, so I haven't confirmed it. If anything fails in WSL, use a Linux PC or a Linux VM. Keep the build inside the WSL home folder (`~/`), not under `/mnt/c`, because it's much faster.
+
+---
+
+## Route B: build the full image with the Custom Target Image (CTI)
+
+### B1. Prepare the Linux host (once)
+
+```bash
+sudo apt update
+sudo apt install -y automake bridge-utils cmake curl g++ git imagemagick libglib2.0-bin libglib2.0-dev \
+    libssl-dev libtool libwayland-bin libzstd-dev lua-zlib lua-zlib-dev make ncat ninja-build \
+    pax-utils pkg-config python3-pip sassc scdoc texinfo unzip wget
+pip3 install gi-docgen markdown packaging pygments strenum toml tomli typogrify
+# Ubuntu 24.04 blocks system-wide pip: use  pip3 install --user ...  or a venv if it complains
+```
+
+### B2. Licence and QNX Software Center (once)
+
+1. Create a myQNX account, request the **free non-commercial licence** (qnx.com/getqnx), then **accept and deploy** it in your myQNX licence page (it can take up to an hour to appear).
+2. Download and install the **QNX Software Center for Linux**, log in, and check that your licence is listed.
+3. Note where the command-line tool `qnxsoftwarecenter_clt` was installed (default `~/qnx/qnxsoftwarecenter/`).
+
+### B3. Get the build system
+
+```bash
+cd ~
+git clone https://gitlab.com/qnx/custom-target-image-builds/repo.git qnx-cti
+cd qnx-cti
+export QSC_CLT_PATH=$HOME/qnx/qnxsoftwarecenter/qnxsoftwarecenter_clt     # adjust to your install
+```
+
+> The older `raspberry-pi-4-qnx-8.0` repository is **archived**. Use `custom-target-image-builds/repo`, which supports `rpi4`, `rpi5` and `qemu`.
+
+### B4. Give the build your myQNX login
+
+Create a file named **`options_file`** in the repo folder:
+
+```
+-myqnx.user
+your.email@example.com
+-myqnx.password
+your-password
+```
+
+⚠ This file holds your password. **Never commit it**:
+```bash
+chmod 600 options_file
+echo options_file >> .git/info/exclude
+```
+
+### B5. Choose the partition sizes (optional)
+
+Edit `targets/rpi4/mkqnximage.config`. The line `OPT_PART_SIZES` sets **boot:system:data** sizes in units of 2048 × 512-byte sectors (1 MB). QNX's example `'800:10240:32000'` is sized for a 32 GB card; for 64 GB use about `'800:10240:64000'`.
+
+### B6. Build
+
+```bash
+make TARGET=rpi4
+```
+
+- The first build downloads its own private copy of QNX SDP 8.0 into the project (using your licence), the Raspberry Pi firmware from GitHub and some open-source components. It takes **30 minutes or more**.
+- Later builds reuse what was downloaded and are much faster.
+- Result: **`build/rpi4/rpi4.img`**
+
+```bash
+ls -lh build/rpi4/rpi4.img
+```
+
+If it fails while installing packages ("Failed to synchronize repositories ..."), check `options_file`, your licence deployment and `QSC_CLT_PATH`. The CTI guide has a troubleshooting page.
+
+### B7. Write the image to the microSD card
+
+**Easiest (Windows or Linux): Raspberry Pi Imager**
+1. From WSL, copy the image to Windows: `cp build/rpi4/rpi4.img /mnt/c/Users/<you>/Downloads/`
+2. Raspberry Pi Imager → **Device:** Raspberry Pi 4 → **OS:** *Use custom* → pick `rpi4.img` → **Storage:** your SD card → *Next*.
+3. When it asks about OS customisation, choose **No**. Those settings are for Raspberry Pi OS, not QNX.
+
+**Linux command line (dd)**
+```bash
+lsblk                                   # find the card, e.g. /dev/sdb  (check the size!)
+sudo umount /dev/sdb?*                  # unmount its partitions
+sudo dd if=build/rpi4/rpi4.img of=/dev/sdb bs=4M status=progress conv=fsync
+sync
+```
+⚠ `dd` to the wrong device erases that disk. Double-check the device name.
+
+After writing, re-insert the card: you should see a FAT **boot** partition with `config.txt`, the `start4*.elf` / `fixup4*.dat` firmware files and the QNX boot image.
+
+### B8. First boot
+
+1. Insert the card into the Pi 4. Connect **HDMI 0**, a USB keyboard and Ethernet, then power on.
+2. A colourful **splash screen** means QNX booted. (If you only see the Raspberry Pi firmware's boot message, the image didn't start; see [Troubleshooting](#troubleshooting).)
+3. Log in at the terminal with **`qnxuser` / `qnxuser`**.
+4. Change the password straight away: `passwd`
+5. Check the system:
+   ```bash
+   uname -a              # QNX ... 8.0 ... aarch64le
+   pidin info            # CPU, RAM, boot time
+   df                    # /boot (FAT) and the QNX6 partitions
+   ifconfig              # IP address
+   ```
+6. From the laptop: `ssh qnxuser@qnxpi.local`. On Windows OpenSSH use `ssh -m hmac-sha2-256 qnxuser@qnxpi.local`, or put `MACs hmac-sha2-256` in `C:\Users\<you>\.ssh\config`.
+7. Reserve the Pi's address as **10.10.0.11** on your lab router ([Home Lab network plan](../../01_Home-Lab/01-Lab-Setup.md#2-network-plan)).
+
+`root` / `root` also exists for admin work (use `su`). Root login over SSH is disabled by default.
+
+### B9. Change the image and rebuild
+
+| You want to | Change | Then |
+|---|---|---|
+| Bigger data partition | `OPT_PART_SIZES` in `targets/rpi4/mkqnximage.config` | `make TARGET=rpi4` |
+| More QNX packages (tools, libraries) | add package IDs to `qsc_install_packages.list`, then include their files via the **snippets** buildfiles | `make clean_qnx800 && make qnx800 && make TARGET=rpi4` |
+| Your own program or config files | put pre-built binaries/config under **`system/`** (and reference them in the snippets if needed) | `make TARGET=rpi4` |
+| Open-source software built into the image | the **`src/`** Makefile | `make TARGET=rpi4` |
+| Boot files (firmware, `config.txt`) | **`boot/`** | `make TARGET=rpi4` |
+
+Folder map of the CTI repo:
+
+| Folder | Role |
+|---|---|
+| `targets/rpi4/` | Everything specific to the Pi 4, including `mkqnximage.config` |
+| `boot/` | Files for the FAT boot partition; downloads the Pi firmware |
+| `snippets/` | Pieces of **buildfiles** that are combined into the boot, system and data partition builds |
+| `system/` | Pre-built binaries, configuration files and assets for the system partition |
+| `src/` | Open-source projects downloaded and built for the image |
+| `assets/` | Fonts, icons and other assets |
+
+---
+
+## Route C: build the boot image yourself with the BSP
+
+This shows what a QNX image **is**: one **IFS** (image filesystem) file that holds the startup code, the microkernel, the drivers and a start-up script, all described in a text **buildfile** and packed by **`mkifs`**.
+
+### C1. Install the SDP and the Pi 4 BSP
+
+1. In the **QNX Software Center**: install **QNX SDP 8.0** (`com.qnx.qnx800`), then search for "Raspberry Pi" and install **QNX SDP 8.0 BSP for Raspberry Pi BCM2711 R-PI4** (`com.qnx.qnx800.bsp.hw.raspberrypi_bcm2711_rpi4`).
+2. Extract the BSP archive into a working directory. The Software Center shows where it installed the `.zip`; the path below is an example:
+   ```bash
+   mkdir -p ~/qnx/bsp/rpi4 && cd ~/qnx/bsp/rpi4
+   unzip ~/qnx800/bsp/BSP_raspberrypi-bcm2711-rpi4*.zip     # file name varies by version
+   export BSP_ROOT_DIR=$PWD
+   ```
+3. Load the QNX build environment in every new terminal:
+   ```bash
+   source ~/qnx800/qnxsdp-env.sh            # Windows: run qnxsdp-env.bat, then 'bash'
+   ```
+
+### C2. Build the IFS
+
+```bash
+cd $BSP_ROOT_DIR/images && make clean
+cd $BSP_ROOT_DIR && make
+ls -l $BSP_ROOT_DIR/images/ifs-rpi4.bin
+```
+
+`make` builds the BSP's drivers and startup code from source, installs them under `$BSP_ROOT_DIR/install`, then runs (in `images/`):
+```bash
+mkifs -v -r../install rpi4.build ifs-rpi4.bin
+```
+
+### C3. Understand the buildfile (`images/rpi4.build`)
+
+The real file is in your BSP. Its **structure** looks like this (shortened and **illustrative**: driver names, options and the file list differ between BSP versions, so always start from your BSP's own `rpi4.build`):
+
+```text
+[image=0x80000]
+[virtual=aarch64le,raw] .bootstrap = {
+    startup-bcm2711-rpi4 -v              # board startup: CPU, memory map, timers, system page
+    PATH=/proc/boot procnto-smp-instr    # the QNX microkernel + process manager
+}
+[+script] .script = {
+    procmgr_symlink ../../proc/boot/libc.so /usr/lib/ldqnx-64.so.2
+    <serial driver> -b115200 ... &       # serial console driver (name from your rpi4.build)
+    waitfor /dev/ser1
+    reopen /dev/ser1
+    ...                                  # SD card, USB, network drivers
+    [+session] ksh &                     # a shell on the console
+}
+# files copied into the image (looked up on the -r path and $QNX_TARGET):
+libc.so
+<serial driver>
+ksh
+ls
+pidin
+...
+```
+
+| Part | Meaning |
+|---|---|
+| `[virtual=aarch64le,raw] .bootstrap` | Start-up program + kernel, for 64-bit little-endian Arm, as a raw binary the Pi firmware can jump to |
+| `[+script] .script` | Commands run by the kernel at boot, in order: start drivers, wait for their devices, start a shell |
+| plain file names | Binaries and libraries packed into `/proc/boot` inside the image |
+
+### C4. Prepare the SD card
+
+1. Format the card as **one FAT32 partition** (MBR). The easiest way is Raspberry Pi Imager → *Erase*, or Windows Disk Management.
+2. Copy the **Raspberry Pi firmware** files from the `boot` folder of github.com/raspberrypi/firmware (use the revision named in the BSP release notes):
+   `bcm2711-rpi-4-b.dtb`, `start4.elf`, `start4x.elf`, `start4cd.elf`, `start4db.elf`, `fixup4.dat`, `fixup4x.dat`, `fixup4cd.dat`, `fixup4db.dat`
+3. Create **`config.txt`** on the card:
+   ```ini
+   [rpi4]
+   arm_64bit=1
+   force_turbo=1
+   enable_uart=1
+   gpu_mem=16
+   max_framebuffers=2
+   kernel=ifs-rpi4.bin
+   ```
+4. Copy the image:
+   ```bash
+   cp $BSP_ROOT_DIR/images/ifs-rpi4.bin /media/$USER/<card>/      # name must be exactly ifs-rpi4.bin
+   ```
+
+The card now holds only firmware + `config.txt` + `ifs-rpi4.bin`. There is no QNX6 partition: everything runs from the IFS in RAM.
+
+### C5. Boot and check (serial console)
+
+Connect a USB-UART (TX→pin 10, RX→pin 8, GND→pin 6), open it at **115200 8N1**, power on. You should see the startup messages and a shell prompt:
+```bash
+uname -a
+pidin            # procnto, the drivers from the script, your shell
+ls /proc/boot    # exactly the files you listed in the buildfile
+```
+
+### C6. Add your own program to the IFS
+
+```bash
+cat > hello.c <<'EOF'
+#include <stdio.h>
+int main(void) { printf("Hello from my own QNX image!\n"); return 0; }
+EOF
+qcc -Vgcc_ntoaarch64le -o hello hello.c
+cp hello $BSP_ROOT_DIR/install/aarch64le/usr/bin/
+```
+Add a line `hello` to the file list in `rpi4.build` (and, to run it automatically, `hello` near the end of the `.script` block). Then rebuild with `make` in `$BSP_ROOT_DIR/images`, copy the new `ifs-rpi4.bin` to the card, and boot. Your message appears on the console.
+
+---
+
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Rainbow screen or Raspberry Pi firmware message, no QNX | `config.txt` wrong, or `kernel=` name doesn't match the file | Check `arm_64bit=1` and `kernel=ifs-rpi4.bin`, the file name, and that all `start4*/fixup4*` files are present |
+| Nothing on HDMI | Monitor on HDMI 1 | Use **HDMI 0** (next to USB-C), or watch the serial console |
+| Nothing on the serial console | TX/RX swapped, no GND, `enable_uart=1` missing | See [Connections](../../01_Home-Lab/Connections.md) |
+| CTI build fails at package install | Credentials, licence not deployed, wrong `QSC_CLT_PATH` | Fix `options_file` / licence; `make clean_qnx800 && make qnx800` |
+| `ssh` from Windows refuses the connection (MAC error) | OpenSSH MAC negotiation | `ssh -m hmac-sha2-256 qnxuser@qnxpi.local` |
+| Board resets under load | Power supply | Official 5 V / 3 A supply |
+| Pi 4 with 1 GB RAM won't boot QNX | Not supported by the BSP | Use a 2/4/8 GB Pi 4 |
+
+## Security checklist for your image
+
+- [ ] Change the default `qnxuser` and `root` passwords on first boot (or in the image build).
+- [ ] The quick-start image enables **`qconn`** (remote debug agent) by default for development. Turn it off for anything beyond your isolated lab network.
+- [ ] Keep root login over SSH disabled; use key-based SSH.
+- [ ] Remove tools you don't need from the image (smaller attack surface, faster boot).
+- [ ] Next steps toward production hardening: security policies (`secpol`), process abilities and pathtrust; see the [QNX security page](README.md#security-features-qnx-71--80).
+- [ ] The Pi 4 is a **development board**: there's no verified boot chain here, unlike secure-boot SoCs (see [Secure Boot](../../03_Security-Architecture/Security-Concepts/Secure-Boot.md)).
+
+## References
+
+- QNX Everywhere documentation: https://www.qnx.com/developers/docs/qnxeverywhere/
+  - Custom Target Image guide (prerequisites, getting started, customisation, troubleshooting)
+  - Quick Start Target Image guide (flashing, first boot, interacting with the system)
+- CTI repository: https://gitlab.com/qnx/custom-target-image-builds/repo
+- QNX SDP 8.0 BSP User's Guide: Raspberry Pi 4 (build, SD card, transfer): https://www.qnx.com/developers/docs/BSP8.0/
+- `mkifs` and buildfile reference: https://www.qnx.com/developers/docs/8.0/ (Utilities Reference → mkifs; Building Embedded Systems)
+- Raspberry Pi firmware: https://github.com/raspberrypi/firmware
+- QNX developer blog (headless Pi, Pi 400 custom image): https://devblog.qnx.com/
