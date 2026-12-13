@@ -118,6 +118,15 @@ nav:
               - Secure Boot flow: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Secure-Boot-Flow.md
               - APDP debug policy flow: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md
               - What else you can verify: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md
+      - Home Lab:
+          - Development-Boards/Home-Lab/README.md
+          - 1 Lab setup: Development-Boards/Home-Lab/01-Lab-Setup.md
+          - 2 Raspberry Pi Linux: Development-Boards/Home-Lab/02-Raspberry-Pi-Linux.md
+          - 3 Raspberry Pi QNX: Development-Boards/Home-Lab/03-Raspberry-Pi-QNX.md
+          - 4 Raspberry Pi OP-TEE: Development-Boards/Home-Lab/04-Raspberry-Pi-OP-TEE.md
+          - 5 CAN and UDS: Development-Boards/Home-Lab/05-CAN-and-Automotive-Network.md
+          - 6 Dragon Q6A: Development-Boards/Home-Lab/06-Dragon-Q6A.md
+          - 7 STM32 Discovery: Development-Boards/Home-Lab/07-STM32-Discovery.md
   - Cryptography:
       - Cryptography/README.md
       - Quick notes: Cryptography/README_QUICK.md

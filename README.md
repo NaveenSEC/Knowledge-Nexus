@@ -5,6 +5,12 @@
 My knowledge base for security engineering and research: notes, diagrams, and hands-on projects, organised by topic.
 Every folder has its own README that explains what is inside and how to run it.
 
+## Home lab
+
+![Embedded security home lab](Development-Boards/Home-Lab/Home_Lab_Setup.png)
+
+Three Raspberry Pis (QNX, hardened Linux, OP-TEE/attacker), an STM32 Discovery "ECU", and the Dragon Q6A (QCS6490), connected by an isolated lab network and a CAN bus, all in one 10-inch rack. Step-by-step guides: **[Development-Boards/Home-Lab](Development-Boards/Home-Lab/)** ([rack and shopping list](Development-Boards/Home-Lab/README.md#rack)).
+
 ## Contents
 
 | Area | Topic | Topics inside | Status |
@@ -25,6 +31,7 @@ Every folder has its own README that explains what is inside and how to run it.
 | [Programming](ProgramC/) | [ProgramC](ProgramC/) | • 21 topics: basics, types, operators, control flow, functions, arrays, pointers, strings<br>• Structs/unions, dynamic memory, scope/linkage, preprocessor, file I/O<br>• Linked list, stack/queue, sorting/searching, bit manipulation<br>• Error handling, secure coding (CWE/CERT), embedded C, C11/C17<br>• Visual Studio solution + CMake; 123 self-checks | Course |
 |  | [ProgramC++](ProgramC++/) | • 21 topics: basics, lambdas, classes, rule of 0/3/5, operators, polymorphism, templates/concepts<br>• STL containers, algorithms/ranges, strings/std::format, smart pointers/RAII, exceptions<br>• Move semantics, optional/variant, concurrency, filesystem, casts/constexpr, design patterns<br>• chrono/random, C++20, embedded and secure C++<br>• Visual Studio solution + CMake; 121 self-checks | Course |
 | [Development Boards](Development-Boards/) | [Dragon Q6A (QCS6490)](Development-Boards/Dragon-Q6A-QCS6490/) | • Specifications<br>• Edge AI and security practice<br>• [Comparison with SA8775P, SA8255P and other Qualcomm chips](Development-Boards/Dragon-Q6A-QCS6490/Comparison.md)<br>• [Secure Boot flow](Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Secure-Boot-Flow.md)<br>• [APDP debug policy flow](Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md)<br>• [Security feature verification checklist + script](Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md) | Overview + comparison + security flows |
+|  | [Home Lab](Development-Boards/Home-Lab/) | • Home setup picture + 10-inch rack plan<br>• Lab setup: network, serial, SSH<br>• Pi: Linux hardening, QNX 8.0, OP-TEE<br>• CAN bus + UDS ECU simulator (0x10/0x22/0x27)<br>• Dragon Q6A: Linux, Android, NPU · STM32 Discovery | Guides |
 | [Hardware Security Module](Hardware-Security-Module/) | [SHE](Hardware-Security-Module/SHE/) | • Key update protocol M1–M5<br>• [Protocol walkthrough](Hardware-Security-Module/SHE/docs/PROTOCOL.md)<br>• Python + C99, emulator, tests | Project |
 |  | [TEE](Hardware-Security-Module/TEE/) | • TrustZone, SGX, SEV<br>• GlobalPlatform APIs, trusted apps, attestation | To do |
 |  | [OP-TEE](Hardware-Security-Module/OP-TEE/) | • Architecture, TF-A boot<br>• QEMU build, hello-world TA | To do |
@@ -70,7 +77,7 @@ Knowledge-Nexus/
 │   └── MAS-Consensus-Attack-Lab/
 ├── ProgramC/
 ├── ProgramC++/
-├── Development-Boards/
+├── Development-Boards/   (Dragon-Q6A-QCS6490, Home-Lab)
 │   └── Dragon-Q6A-QCS6490/
 │       └── Secure-Boot-and-APDP/
 ├── Cryptography/

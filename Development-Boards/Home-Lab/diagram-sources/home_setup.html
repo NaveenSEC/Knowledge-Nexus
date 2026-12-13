@@ -1,0 +1,44 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+body{width:1180px}
+.box{padding:9px 12px}.box b{font-size:16px}.box span{font-size:13px;line-height:1.35}
+.top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:center}
+.mid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+.bus{margin:14px 0 6px;border:2px dashed #B5523B;border-radius:10px;padding:8px 12px;color:#7A2E1E;font-size:14px;text-align:center;background:#FFF8F6}
+.lane{display:flex;justify-content:center;font-size:13px;color:#555;margin:4px 0}
+.ar{font-size:22px;color:#666;text-align:center;line-height:22px}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;font-size:13px}
+.legend div{border:1px solid #ddd;border-radius:8px;padding:6px 8px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 6px;border-radius:8px;background:#fff;border:1px solid currentColor;margin:3px 2px 0}
+.zone{border:2px solid #5B4FC7;border-radius:14px;padding:12px 14px 10px;margin-top:10px;position:relative}
+.zone h3{position:absolute;top:-12px;left:16px;background:#fff;padding:0 8px;font-size:14px;color:#3B2F8F}
+.dn{text-align:center;color:#666;font-size:20px}
+</style></head><body>
+<h1>Embedded security home lab</h1>
+<div class="sub">3× Raspberry Pi · STM32 Discovery · Radxa Dragon Q6A (QCS6490) · isolated lab network, CAN bus and serial consoles</div>
+<div class="top">
+ <div class="box wht"><b>Internet / home router</b><span>family Wi-Fi stays separate</span></div>
+ <div class="box lav"><b>Lab router / firewall</b><span>e.g. GL.iNet or OpenWrt · own subnet 10.10.0.0/24 · blocks lab → home</span></div>
+ <div class="box grn"><b>Laptop (Windows)</b><span>VS Code, Visual Studio, Wireshark, STM32CubeIDE, QNX Momentics · SSH to everything</span></div>
+</div>
+<div class="lane">home LAN ⟶ WAN port of lab router ⟶ LAN port ⟶ 8-port gigabit switch</div>
+<div class="zone"><h3>Lab network 10.10.0.0/24 (Ethernet switch)</h3>
+<div class="mid">
+ <div class="box lav"><b>Pi-1 · QNX</b><span>Pi 4/5 · QNX 8.0 QSTI · 10.10.0.11<br>message passing, secpol, hypervisor</span><span class="tag">QNX</span><span class="tag">CAN node</span></div>
+ <div class="box grn"><b>Pi-2 · Linux security</b><span>Pi 4/5 · Raspberry Pi OS 64-bit · 10.10.0.12<br>hardening, SELinux/AppArmor, IDS, tools</span><span class="tag">Linux</span><span class="tag">CAN gateway</span></div>
+ <div class="box red"><b>Pi-3 · TEE / attacker</b><span>Pi 3B/3B+ → OP-TEE · 10.10.0.13<br>(Pi 4/5 → attacker box: nmap, scapy)</span><span class="tag">OP-TEE</span><span class="tag">CAN tester</span></div>
+ <div class="box lav"><b>Dragon Q6A</b><span>QCS6490 · 10.10.0.20<br>Linux / Android 15, QTEE checks, NPU edge AI, secure-boot study</span><span class="tag">Edge AI</span><span class="tag">QTEE</span></div>
+ <div class="box bei"><b>Lab services</b><span>Pi-2 also runs: DHCP reservations, NTP, log server (rsyslog), Git mirror</span><span class="tag">10.10.0.12</span></div>
+</div>
+<div class="bus">CAN bus (twisted pair, 120 Ω at both ends) ── Pi-1 (CAN HAT) ── Pi-2 (2-ch CAN HAT) ── Pi-3 (CAN HAT) ── STM32 Discovery (CAN transceiver) ── USB-CAN on laptop</div>
+<div class="mid" style="grid-template-columns:1fr 1fr 1fr">
+ <div class="box red"><b>STM32 Discovery / IoT board</b><span>bare-metal C (ProgramC topic 20), FreeRTOS, CAN ECU simulator, readout protection, crypto/RNG</span></div>
+ <div class="box wht"><b>Debug and serial</b><span>USB-UART adapters (3.3 V) on every Pi and the Q6A · ST-LINK on the Discovery · logic analyser</span></div>
+ <div class="box wht"><b>Power</b><span>multi-port USB-C PD charger (Pi 5: 5 V/5 A, Pi 4: 5 V/3 A, Q6A: per Radxa spec) · switched power strip</span></div>
+</div></div>
+<div class="legend">
+ <div><b>Isolation:</b> attacks and scans only inside 10.10.0.0/24; lab router blocks traffic to home devices</div>
+ <div><b>Consoles:</b> serial first. If SSH breaks, the UART still works</div>
+ <div><b>Images:</b> keep known-good SD images; re-flash instead of "fixing"</div>
+ <div><b>Labs:</b> see Development-Boards/Home-Lab for step-by-step guides</div>
+</div>
+</body></html>
