@@ -3,7 +3,7 @@
 > [!WARNING]
 > **Heads-up: how this content was made.** The information in this repository is gathered from **publicly available documents** and written **with the help of Claude**, Anthropic's AI assistant. It can contain mistakes or be out of date: check the linked sources in each page before relying on it, especially for steps marked ⛔ and for security decisions.
 
-A one-page brief of everything in this repository: what each folder is for, the most important pages, and where to start. Full details are in the [main README](README.md) and on the [website](https://naveenkumar-balasubramanian.github.io/Knowledge-Nexus/).
+A one-page brief of everything in this repository: what each folder is for, the most important pages, and where to start. Full details are in the [main README](https://github.com/Naveenkumar-Balasubramanian/Knowledge-Nexus#readme) and on the [website](https://naveenkumar-balasubramanian.github.io/Knowledge-Nexus/).
 
 ## In one paragraph
 
@@ -13,24 +13,24 @@ Knowledge Nexus is a learning and research base for **embedded and automotive se
 
 | # | Folder | Brief | Start here |
 |---|---|---|---|
-| 01 | [Home Lab](01_Home-Lab/) | 2× Raspberry Pi 4 (QNX; hardened Linux + CAN/UDS tester), STM32 B-U585I-IOT02A (Cortex-M33 + TrustZone), Dragon Q6A, isolated network and CAN bus in one rack | [Lab setup](01_Home-Lab/01-Lab-Setup.md) · [Connections](01_Home-Lab/Connections.md) |
-| 02 | [Development Boards](02_Development-Boards/) | Radxa Dragon Q6A (QCS6490): edge AI, public Qualcomm secure boot and debug policy | [Secure Boot and APDP](02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/) |
-| 03 | [Security Architecture](03_Security-Architecture/) | Secure boot, secure JTAG, root of trust; UDS 0x27/0x29; HSM concept; **one secure-boot folder per chip** (Qualcomm, Renesas, Infineon AURIX, NXP, TI, NVIDIA) | [Secure boot across chips](03_Security-Architecture/README.md#secure-boot-across-chips) |
-| 04 | [Hardware Security Module](04_Hardware-Security-Module/) | SHE (M1–M5 key update in Python and C), TEE, OP-TEE, QTEE, HSMs | [SHE](04_Hardware-Security-Module/SHE/) |
-| 05 | [Operating System](05_Operating-System/) | QNX (IFS, 20-step boot, 90 commands, internals), Linux (Buildroot, Yocto and other build methods), Android, AUTOSAR; Pi 4 builds with boot-time labs | [QNX boot sequence](05_Operating-System/QNX/QNX-Boot-Sequence.md) · [Ways to build Linux](05_Operating-System/Linux/Ways-to-Build-Linux.md) |
-| 06 | [Cryptography](06_Cryptography/) | Symmetric, asymmetric, post-quantum, hashes/MACs/KDFs, TLS; **flow diagram for every concept**; 10 Python labs; C and C++ Visual Studio projects | [Flow diagrams](06_Cryptography/docs/08-flow-diagrams.md) |
-| 07 | [Core Concepts](07_Core-Concepts/) | TCP/IP and automotive Ethernet fundamentals | [TCP/IP](07_Core-Concepts/TCP_IP/) |
-| 08 | [ProgramC](08_ProgramC/) | 26-topic C course incl. secure and embedded C; C89–C23 standards | [README](08_ProgramC/README.md) |
-| 09 | [ProgramC++](09_ProgramC++/) | 26-topic C++ course up to C++20 and secure C++; C++11–23 standards | [README](09_ProgramC++/README.md) |
-| 10 | [Coding Rules](10_Coding-Rules/) | MISRA C/C++, CERT C, tools; **secure coding guidelines**; MISRA vs CERT vs secure coding | [Secure coding guidelines](10_Coding-Rules/Secure-Coding-Guidelines.md) |
-| 11 | [AI Agents](11_AI-Agents/) | AI agents course, LLM engineering path, multi-agent systems, CAN-bus attack detectors, MAS consensus attack lab (PhD topic) | [README](11_AI-Agents/README.md) |
-| 12 | [Cyberattacks](12_Cyberattacks/) | Attack types, frameworks and scoring, vehicle attack surface and controls | [README](12_Cyberattacks/README.md) |
-| 13 | [Ethical Hacking Lab](13_Ethical-Hacking-Lab/) | Method for testing your own devices safely: recon, firmware, exploitation, findings log | [README](13_Ethical-Hacking-Lab/README.md) |
-| 14 | [New Trends](14_New-Trends/) | PQC migration, SDV, regulation, AI security; **case study: Danfoss refrigeration attacks (Oct 2026)** | [Danfoss case study](14_New-Trends/Danfoss-Refrigeration-Controller-Attack-2026.md) |
-| 15 | [Arm Profiles](15_Arm-Profiles/) | Arm A/R/M profiles, suppliers, core internals; what to check on Pi 4, QCS6490 and STM32 | [Arm core internals](15_Arm-Profiles/Arm-Core-Internals.md) |
-| 16 | [NIST Cybersecurity](16_NIST-Cybersecurity/) | 63 NIST publications with status (Dec 2026) and key takeaways: PQC, RNG (SP 800-90B), crypto modes, firmware, CSF, AI | [README](16_NIST-Cybersecurity/README.md) |
-| 17 | [Automotive IVI Unit](17_Automotive-IVI-Unit/) | Infotainment + cluster + ADAS in one box: QNX hypervisor with Android on top, AUTOSAR MCU, hardware blocks, OTA, security, ECU placement, five OEMs compared, best practices | [Architecture](17_Automotive-IVI-Unit/01-Architecture.md) |
-| 99 | [Website](99_website/) | Builds the MkDocs website from the repository | [README](99_website/README.md) |
+| 01 | [Home Lab](01_Home-Lab/README.md) | 2× Raspberry Pi 4 (QNX; hardened Linux + CAN/UDS tester), STM32 B-U585I-IOT02A (Cortex-M33 + TrustZone), Dragon Q6A, isolated network and CAN bus in one rack | [Lab setup](01_Home-Lab/01-Lab-Setup.md) · [Connections](01_Home-Lab/Connections.md) |
+| 02 | [Development Boards](02_Development-Boards/README.md) | Radxa Dragon Q6A (QCS6490): edge AI, public Qualcomm secure boot and debug policy | [Secure Boot and APDP](02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/README.md) |
+| 03 | [Security Architecture](03_Security-Architecture/README.md) | Secure boot, secure JTAG, root of trust; UDS 0x27/0x29; HSM concept; **one secure-boot folder per chip** (Qualcomm, Renesas, Infineon AURIX, NXP, TI, NVIDIA) | [Secure boot across chips](03_Security-Architecture/README.md#secure-boot-across-chips) |
+| 04 | [Hardware Security Module](04_Hardware-Security-Module/README.md) | SHE (M1–M5 key update in Python and C), TEE, OP-TEE, QTEE, HSMs | [SHE](04_Hardware-Security-Module/SHE/README.md) |
+| 05 | [Operating System](05_Operating-System/README.md) | QNX (IFS, 20-step boot, 90 commands, internals), Linux (Buildroot, Yocto and other build methods), Android, AUTOSAR; Pi 4 builds with boot-time labs | [QNX boot sequence](05_Operating-System/QNX/QNX-Boot-Sequence.md) · [Ways to build Linux](05_Operating-System/Linux/Ways-to-Build-Linux.md) |
+| 06 | [Cryptography](06_Cryptography/README.md) | Symmetric, asymmetric, post-quantum, hashes/MACs/KDFs, TLS; **flow diagram for every concept**; 10 Python labs; C and C++ Visual Studio projects | [Flow diagrams](06_Cryptography/docs/08-flow-diagrams.md) |
+| 07 | [Core Concepts](07_Core-Concepts/README.md) | TCP/IP and automotive Ethernet fundamentals | [TCP/IP](07_Core-Concepts/TCP_IP/README.md) |
+| 08 | [ProgramC](08_ProgramC/README.md) | 26-topic C course incl. secure and embedded C; C89–C23 standards | [README](08_ProgramC/README.md) |
+| 09 | [ProgramC++](09_ProgramC++/README.md) | 26-topic C++ course up to C++20 and secure C++; C++11–23 standards | [README](09_ProgramC++/README.md) |
+| 10 | [Coding Rules](10_Coding-Rules/README.md) | MISRA C/C++, CERT C, tools; **secure coding guidelines**; MISRA vs CERT vs secure coding | [Secure coding guidelines](10_Coding-Rules/Secure-Coding-Guidelines.md) |
+| 11 | [AI Agents](11_AI-Agents/README.md) | AI agents course, LLM engineering path, multi-agent systems, CAN-bus attack detectors, MAS consensus attack lab (PhD topic) | [README](11_AI-Agents/README.md) |
+| 12 | [Cyberattacks](12_Cyberattacks/README.md) | Attack types, frameworks and scoring, vehicle attack surface and controls | [README](12_Cyberattacks/README.md) |
+| 13 | [Ethical Hacking Lab](13_Ethical-Hacking-Lab/README.md) | Method for testing your own devices safely: recon, firmware, exploitation, findings log | [README](13_Ethical-Hacking-Lab/README.md) |
+| 14 | [New Trends](14_New-Trends/README.md) | PQC migration, SDV, regulation, AI security; **case study: Danfoss refrigeration attacks (Oct 2026)** | [Danfoss case study](14_New-Trends/Danfoss-Refrigeration-Controller-Attack-2026.md) |
+| 15 | [Arm Profiles](15_Arm-Profiles/README.md) | Arm A/R/M profiles, suppliers, core internals; what to check on Pi 4, QCS6490 and STM32 | [Arm core internals](15_Arm-Profiles/Arm-Core-Internals.md) |
+| 16 | [NIST Cybersecurity](16_NIST-Cybersecurity/README.md) | 63 NIST publications with status (Dec 2026) and key takeaways: PQC, RNG (SP 800-90B), crypto modes, firmware, CSF, AI | [README](16_NIST-Cybersecurity/README.md) |
+| 17 | [Automotive IVI Unit](17_Automotive-IVI-Unit/README.md) | Infotainment + cluster + ADAS in one box: QNX hypervisor with Android on top, AUTOSAR MCU, hardware blocks, OTA, security, ECU placement, five OEMs compared, best practices | [Architecture](17_Automotive-IVI-Unit/01-Architecture.md) |
+| 99 | [Website](99_website/README.md) | Builds the MkDocs website from the repository | [README](99_website/README.md) |
 
 ## Brief: secure boot across chips (folder 03)
 
