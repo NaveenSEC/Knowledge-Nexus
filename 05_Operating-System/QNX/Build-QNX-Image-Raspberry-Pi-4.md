@@ -17,7 +17,26 @@ This page builds a bootable QNX 8.0 system for a **Raspberry Pi 4 Model B**, wri
 | **B. Custom Target Image (CTI)**: *recommended "from scratch"* | The **complete SD-card image**: boot + system + data partitions, drivers, network, SSH, graphics | 1–2 h (first build ~30 min+) | You want your own image you can change and rebuild |
 | **C. Board Support Package (BSP)** | Only the **boot image (IFS)**: kernel, startup code and drivers listed in a buildfile | 1–2 h | You want to understand how a QNX image is put together, step by step ([how the IFS works](#c7-how-the-ifs-works), [split-IFS boot-time lab](IFS-Split-Boot-Time-Lab.md)) |
 
-Do **B** to get a full working system, then **C** to learn what's inside. Route A is in [Home Lab guide 3](../../01_Home-Lab/03-Raspberry-Pi-QNX.md#install).
+Do **B** to get a full working system, then **C** to learn what's inside.
+
+### Compare the three routes in detail
+
+| | **A. QSTI** (Quick Start Target Image) | **B. CTI** (Custom Target Image) | **C. BSP** (Board Support Package) |
+|---|---|---|---|
+| **What you build** | Nothing: download QNX's ready-made image | The **whole SD-card image** | The **BSP source** (startup code + drivers), then the **IFS** |
+| **Output file** | QNX's `.img` | `build/rpi4/rpi4.img` | `images/ifs-rpi4.bin` |
+| **Main command** | none (flash only) | `make TARGET=rpi4` | `make` (compiles the BSP, then runs `mkifs`) |
+| **Contains an IFS?** | Yes, ready-made | Yes: the QNX boot image on the FAT boot partition | The IFS **is** the output |
+| **What else is on the card** | System + data partitions, network, SSH, graphics | System + data partitions (QNX6 filesystem), network, SSH, tools and libraries you choose | Only the Pi firmware, `config.txt` and the IFS (you copy them onto a FAT card) |
+| **Do you compile BSP source?** | No | No: assembled from QNX packages downloaded with your licence | **Yes** |
+| **Can you customise it?** | No | Yes: packages, partition sizes, your own programs | Yes, at the lowest level: startup, drivers, boot script, file list |
+| **Build host** | None (Windows is fine for flashing) | **Linux only**: Ubuntu PC, WSL2 or Ubuntu in VirtualBox ([B0](#b0-set-up-ubuntu-in-oracle-virtualbox-if-you-have-no-linux-pc)) | Linux or Windows with QNX SDP 8.0 + the Pi 4 BSP |
+| **Time** | ~15 min | 1–2 h (first build ~30 min+) | 1–2 h |
+| **Result on the Pi** | Full system: HDMI login, SSH | Full system: SSH, files persist across reboots | Minimal system running from RAM; shell on the serial console |
+| **What you learn** | How QNX feels to use | How a complete product image is assembled | How the boot image is made: startup, system page, drivers, buildfile |
+| **Used by these pages** | [Home Lab guide 3](../../01_Home-Lab/03-Raspberry-Pi-QNX.md) | [Command reference](QNX-Commands.md) and its security checks | [IFS split lab](IFS-Split-Boot-Time-Lab.md), [Learn internals, Track A](Learn-QNX-Internals.md#track-a-study-and-change-the-bsp-code-for-your-board-only) |
+
+**In one line:** the **BSP** is the board code, the **IFS** is the boot image made from it (Route C stops here), and the **CTI** wraps an IFS into a full disk image with real filesystems (Route B). Route A is in [Home Lab guide 3](../../01_Home-Lab/03-Raspberry-Pi-QNX.md#install).
 
 ## What you need
 
