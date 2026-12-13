@@ -30,7 +30,7 @@ Knowledge Nexus is a learning and research base for **embedded and automotive se
 | 15 | [Arm Profiles](15_Arm-Profiles/README.md) | Arm A/R/M profiles, suppliers, core internals; what to check on Pi 4, QCS6490 and STM32 | [Arm core internals](15_Arm-Profiles/Arm-Core-Internals.md) |
 | 16 | [NIST Cybersecurity](16_NIST-Cybersecurity/README.md) | 63 NIST publications with status (Dec 2026) and key takeaways: PQC, RNG (SP 800-90B), crypto modes, firmware, CSF, AI | [README](16_NIST-Cybersecurity/README.md) |
 | 17 | [Automotive IVI Unit](17_Automotive-IVI-Unit/README.md) | Infotainment + cluster + ADAS in one box: QNX hypervisor with Android on top, AUTOSAR MCU, hardware blocks, OTA, security, ECU placement, five OEMs compared, best practices | [Architecture](17_Automotive-IVI-Unit/01-Architecture.md) |
-| 99 | [Website](99_website/README.md) | Builds the MkDocs website from the repository | [README](99_website/README.md) |
+| 99 | [Website](https://github.com/Naveenkumar-Balasubramanian/Knowledge-Nexus/tree/main/99_website) | Builds the MkDocs website from the repository | [README](https://github.com/Naveenkumar-Balasubramanian/Knowledge-Nexus/blob/main/99_website/README.md) |
 
 ## Brief: secure boot across chips (folder 03)
 
