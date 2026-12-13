@@ -41,6 +41,8 @@
 | 20 | **Sample apps and demos** | 🟢 Public repos | gitlab.com/qnx, github.com/Qnx | Licence per repository |
 | 21 | **Old QNX Neutrino 6.x source** (2007–2010) | ⚠ Was "source available" (not open source), then withdrawn | Not offered any more | Copies circulate unofficially. **Don't use them**: old version, licence risk |
 
+**How to learn both kinds step by step:** [Learn QNX internals](Learn-QNX-Internals.md).
+
 ## Rules of thumb
 
 - **"Ships as source with a QNX product" is not "open source".** BSP code is 🟡: fine to study and change for your board, but you can't publish it as your own open-source project.

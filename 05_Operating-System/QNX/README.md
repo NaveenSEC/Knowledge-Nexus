@@ -47,6 +47,7 @@ Security design rules: keep the safety guest's interface to the infotainment gue
 - **[QNX boot sequence in 20 steps](QNX-Boot-Sequence.md)**: reset vector to HMI, with a table showing how to verify each step on the Raspberry Pi 4 and the equivalent stage on the Dragon Q6A.
 - **[QNX in 2026: latest status (PDF)](QNX-Latest-2026.pdf)**: SDP 8.0.5, OS for Safety 8.0, Hypervisor for Safety 8.0, Alloy Kore, security features, Rust, 2026 timeline, with sources.
 - **[QNX source: open vs closed](QNX-Source-Availability.md)**: table of 21 components marked open source, source available (BSP) or closed, with where to get each.
+- **[Learn QNX internals step by step](Learn-QNX-Internals.md)**: Track A studies and changes the BSP (startup, drivers, your own resource manager); Track B learns the closed parts from docs, headers, experiments (message passing, priority inheritance) and kernel tracing.
 - **[QNX command reference](QNX-Commands.md)**: 90 commands with expected output: system, processes, scheduling, IFS, logs/tracing, devices, network, expert tools and a security audit (secpol, abilities, pathtrust, QTD).
 - **[Lab: split the IFS and measure the boot time](IFS-Split-Boot-Time-Lab.md)**: primary + secondary IFS with `mount_ifs`, boot markers, laptop timing script, results table.
 

@@ -122,6 +122,7 @@ nav:
           - Boot sequence in 20 steps: 05_Operating-System/QNX/QNX-Boot-Sequence.md
           - 'Commands (90) + security checks': 05_Operating-System/QNX/QNX-Commands.md
           - 'Source: open vs closed': 05_Operating-System/QNX/QNX-Source-Availability.md
+          - Learn QNX internals step by step: 05_Operating-System/QNX/Learn-QNX-Internals.md
       - Linux:
           - 05_Operating-System/Linux/README.md
           - Build a Linux image for Raspberry Pi 4: 05_Operating-System/Linux/Build-Linux-Image-Raspberry-Pi-4.md
