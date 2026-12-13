@@ -65,4 +65,4 @@ All 145 checks pass with GCC and Clang, under AddressSanitizer and UBSan.
 - [ProgramC++](../ProgramC++/): the same style for modern C++.
 - [Cryptography C projects](../Cryptography/C-Programs/): C with real Windows crypto APIs.
 - [SHE project](../Hardware-Security-Module/SHE/): a complete C99 security module emulator with tests.
-- [Home Lab](../Development-Boards/Home-Lab/): run this code on your Raspberry Pis and the Discovery board.
+- [Home Lab](../Home-Lab/): run this code on your Raspberry Pis and the Discovery board.

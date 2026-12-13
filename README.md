@@ -7,9 +7,9 @@ Every folder has its own README that explains what is inside and how to run it.
 
 ## Home lab
 
-![Embedded security home lab](Development-Boards/Home-Lab/Home_Lab_Setup.png)
+![Embedded security home lab](Home-Lab/Home_Lab_Setup.png)
 
-Two Raspberry Pi 4 Model B boards (QNX, and hardened Linux + CAN/UDS tester), OP-TEE in QEMU, an STM32 Discovery "ECU", and the Dragon Q6A (QCS6490), connected by an isolated lab network and a CAN bus, all in one 10-inch rack. Step-by-step guides: **[Development-Boards/Home-Lab](Development-Boards/Home-Lab/)** ([rack page](Development-Boards/Home-Lab/Rack.md)).
+Two Raspberry Pi 4 Model B boards (QNX, and hardened Linux + CAN/UDS tester), OP-TEE in QEMU, an STM32 Discovery "ECU", and the Dragon Q6A (QCS6490), connected by an isolated lab network and a CAN bus, all in one 10-inch rack. Step-by-step guides: **[Home-Lab](Home-Lab/)** ([rack page](Home-Lab/Rack.md)).
 
 ## Contents
 
@@ -31,8 +31,8 @@ Two Raspberry Pi 4 Model B boards (QNX, and hardened Linux + CAN/UDS tester), OP
 | [Programming](ProgramC/) | [ProgramC](ProgramC/) | • 26 topics: basics, types, operators, control flow, functions, arrays, pointers, strings<br>• Structs/unions, dynamic memory, scope/linkage, preprocessor, file I/O<br>• Linked list, stack/queue, sorting/searching, bit manipulation<br>• Error handling, secure coding (CWE/CERT), embedded C, C11/C17<br>• Standards: C89, C99, C11, C17, C23 (each buildable alone)<br>• Visual Studio solution + CMake; 145 self-checks | Course |
 |  | [ProgramC++](ProgramC++/) | • 26 topics: basics, lambdas, classes, rule of 0/3/5, operators, polymorphism, templates/concepts<br>• STL containers, algorithms/ranges, strings/std::format, smart pointers/RAII, exceptions<br>• Move semantics, optional/variant, concurrency, filesystem, casts/constexpr, design patterns<br>• chrono/random, C++20, embedded and secure C++<br>• Standards: C++11, 14, 17, 20, 23 (each buildable alone)<br>• Visual Studio solution + CMake; 145 self-checks | Course |
 | [Coding Rules](Coding-Rules/) | [MISRA and CERT](Coding-Rules/) | • [MISRA C:2012/2023](Coding-Rules/MISRA-C.md): rule groups, deviations<br>• [CERT C](Coding-Rules/CERT-C.md): top security rules with fixes<br>• [C++ rules](Coding-Rules/CPP-Rules.md): MISRA C++:2023, AUTOSAR C++14, CERT C++<br>• [Tools](Coding-Rules/Tools.md): cppcheck MISRA add-on, clang-tidy CERT, VS Code Analysis<br>• Compliant vs non-compliant code + real tool output | Guide + code |
+| [Home Lab](Home-Lab/) | [Home Lab](Home-Lab/) | • Home setup picture + 10-inch rack plan<br>• Lab setup: network, serial, SSH<br>• 2× Pi 4: QNX 8.0, Linux hardening; OP-TEE in QEMU<br>• CAN bus + UDS ECU simulator (0x10/0x22/0x27)<br>• Dragon Q6A: Linux, Android, NPU · STM32 Discovery | Guides |
 | [Development Boards](Development-Boards/) | [Dragon Q6A (QCS6490)](Development-Boards/Dragon-Q6A-QCS6490/) | • Specifications<br>• Edge AI and security practice<br>• [Comparison with SA8775P, SA8255P and other Qualcomm chips](Development-Boards/Dragon-Q6A-QCS6490/Comparison.md)<br>• [Secure Boot flow](Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Secure-Boot-Flow.md)<br>• [APDP debug policy flow](Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md)<br>• [Security feature verification checklist + script](Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md) | Overview + comparison + security flows |
-|  | [Home Lab](Development-Boards/Home-Lab/) | • Home setup picture + 10-inch rack plan<br>• Lab setup: network, serial, SSH<br>• 2× Pi 4: QNX 8.0, Linux hardening; OP-TEE in QEMU<br>• CAN bus + UDS ECU simulator (0x10/0x22/0x27)<br>• Dragon Q6A: Linux, Android, NPU · STM32 Discovery | Guides |
 | [Hardware Security Module](Hardware-Security-Module/) | [SHE](Hardware-Security-Module/SHE/) | • Key update protocol M1–M5<br>• [Protocol walkthrough](Hardware-Security-Module/SHE/docs/PROTOCOL.md)<br>• Python + C99, emulator, tests | Project |
 |  | [TEE](Hardware-Security-Module/TEE/) | • TrustZone, SGX, SEV<br>• GlobalPlatform APIs, trusted apps, attestation | Notes + diagram |
 |  | [OP-TEE](Hardware-Security-Module/OP-TEE/) | • Architecture, TF-A boot<br>• QEMU build, hello-world TA | Notes + diagram |
@@ -79,7 +79,8 @@ Knowledge-Nexus/
 ├── ProgramC/
 ├── ProgramC++/
 ├── Coding-Rules/
-├── Development-Boards/   (Dragon-Q6A-QCS6490, Home-Lab)
+├── Home-Lab/
+├── Development-Boards/   (Dragon-Q6A-QCS6490)
 │   └── Dragon-Q6A-QCS6490/
 │       └── Secure-Boot-and-APDP/
 ├── Cryptography/

@@ -1,6 +1,6 @@
 # 3 · Raspberry Pi 4: QNX 8.0 lab (Pi-1)
 
-[← Home Lab](README.md) · Theory: [QNX](../../Operating-System/QNX/)
+[← Home Lab](README.md) · Theory: [QNX](../Operating-System/QNX/)
 
 QNX offers a **free non-commercial licence** for QNX SDP 8.0 ("QNX Everywhere"), with a ready-made **Quick Start Target Image (QSTI)** for the Raspberry Pi 4 and Pi 5. QNX recommends a model with **8 GB RAM** and a good **32 GB+ microSD** card. The QNX Hypervisor 8.0 is included in the same free licence.
 
@@ -39,7 +39,7 @@ scp hello qnxuser@10.10.0.11:/tmp/
 ssh qnxuser@10.10.0.11 /tmp/hello
 ```
 
-The whole [ProgramC](../../ProgramC/) course is portable C17. Build it for QNX with
+The whole [ProgramC](../ProgramC/) course is portable C17. Build it for QNX with
 `qcc -Vgcc_ntoaarch64le -std=c17 -IProgramC/include ProgramC/src/*.c -o learnc` and run `./learnc all` on the Pi.
 
 ## Message passing: the heart of QNX

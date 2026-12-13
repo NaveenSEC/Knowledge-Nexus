@@ -60,4 +60,4 @@ Needs GCC 12+ or Clang 16+. With GCC 12 (Raspberry Pi OS Bookworm) topic 10 fall
 
 - [ProgramC](../ProgramC/): the C foundations used here.
 - [Cryptography C++ project](../Cryptography/CPP-Programs/): RAII wrappers over real Windows crypto APIs.
-- [AI Agents: Tiny LLM Agent](../AI-Agents/Tiny_LLM_Agent/) and [Home Lab](../Development-Boards/Home-Lab/) for projects to apply it to.
+- [AI Agents: Tiny LLM Agent](../AI-Agents/Tiny_LLM_Agent/) and [Home Lab](../Home-Lab/) for projects to apply it to.

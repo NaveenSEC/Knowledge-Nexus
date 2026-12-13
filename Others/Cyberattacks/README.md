@@ -1,6 +1,6 @@
 # Cyberattacks
 
-A map of attack types, how they are described (frameworks and scoring), and how they apply to **vehicles and embedded systems**, with the controls that stop each step. Hands-on practice lives in the [Ethical Hacking Lab](../Ethical-Hacking-Lab/) and the [Home Lab](../../Development-Boards/Home-Lab/).
+A map of attack types, how they are described (frameworks and scoring), and how they apply to **vehicles and embedded systems**, with the controls that stop each step. Hands-on practice lives in the [Ethical Hacking Lab](../Ethical-Hacking-Lab/) and the [Home Lab](../../Home-Lab/).
 
 ![Vehicle attack surface](Vehicle_Attack_Surface.png)
 
@@ -53,7 +53,7 @@ A map of attack types, how they are described (frameworks and scoring), and how 
 ## Hands-on
 
 - [Ethical Hacking Lab](../Ethical-Hacking-Lab/): exploitation and IoT research guides.
-- [Home Lab guide 5](../../Development-Boards/Home-Lab/05-CAN-and-Automotive-Network.md): CAN replay/flooding, the weak 0x27 bypass and its fixes, network attacks on the lab subnet.
+- [Home Lab guide 5](../../Home-Lab/05-CAN-and-Automotive-Network.md): CAN replay/flooding, the weak 0x27 bypass and its fixes, network attacks on the lab subnet.
 - [Cryptography labs](../../Cryptography/labs/): padding oracle, nonce reuse, length extension, ECDSA key recovery.
 - [MAS Consensus Attack Lab](../../AI-Agents/MAS-Consensus-Attack-Lab/): Byzantine attacks on multi-agent systems.
 

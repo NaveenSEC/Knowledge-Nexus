@@ -1,6 +1,6 @@
 # 4 · OP-TEE lab (QEMU v8; a Pi 3 later if you add one)
 
-[← Home Lab](README.md) · Theory: [OP-TEE](../../Hardware-Security-Module/OP-TEE/), [TEE](../../Hardware-Security-Module/TEE/)
+[← Home Lab](README.md) · Theory: [OP-TEE](../Hardware-Security-Module/OP-TEE/), [TEE](../Hardware-Security-Module/TEE/)
 
 **Your setup: two Pi 4 Model B boards.** OP-TEE's developer builds support the **Raspberry Pi 3 Model B and 3B+, but not the Pi 4**, so this lab uses **QEMU v8**: an emulated Armv8 machine with real TF-A, OP-TEE OS, Linux, `xtest` and the examples. Everything you learn transfers to a real board. Jump to **[Run it in QEMU](#no-pi-3-use-qemu)**; the Pi 3 steps below are kept for when you add a Pi 3.
 

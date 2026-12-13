@@ -56,7 +56,7 @@ Yocto image, A/B partitions, both dm-verity protected, signed with the OEM key
 
 ## Hands-on
 
-- **[Home Lab guide 2](../../Development-Boards/Home-Lab/02-Raspberry-Pi-Linux.md)**: install, measure with Lynis, harden 10 controls, check each one, seccomp example.
+- **[Home Lab guide 2](../../Home-Lab/02-Raspberry-Pi-Linux.md)**: install, measure with Lynis, harden 10 controls, check each one, seccomp example.
 - [Dragon Q6A feature verification](../../Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md): `verify_security.sh` checks many of these settings automatically.
 - [Coding Rules](../../Coding-Rules/) for the C code that runs on top.
 

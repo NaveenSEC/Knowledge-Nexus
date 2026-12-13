@@ -1,6 +1,6 @@
 # 2 · Raspberry Pi: Linux security lab (Pi-2)
 
-[← Home Lab](README.md) · Theory: [Linux security](../../Operating-System/Linux/)
+[← Home Lab](README.md) · Theory: [Linux security](../Operating-System/Linux/)
 
 ## Install
 

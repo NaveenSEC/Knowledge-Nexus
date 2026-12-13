@@ -48,7 +48,7 @@ How data moves between systems, layer by layer, and where it is attacked and pro
 
 ## Hands-on
 
-- **[Home Lab guide 5](../../Development-Boards/Home-Lab/05-CAN-and-Automotive-Network.md)**: CAN sniff/replay/flood, the UDS ECU simulator, DoIP, SOME/IP and network attacks on your isolated lab subnet.
+- **[Home Lab guide 5](../../Home-Lab/05-CAN-and-Automotive-Network.md)**: CAN sniff/replay/flood, the UDS ECU simulator, DoIP, SOME/IP and network attacks on your isolated lab subnet.
 - [Crypto lab 04: SecOC](../../Cryptography/labs/04_cmac_secoc.py) and [lab 07: man-in-the-middle](../../Cryptography/labs/07_key_exchange.py).
 - Wireshark has dissectors for DoIP, SOME/IP, UDS and SocketCAN captures.
 

@@ -1,6 +1,6 @@
 # 5 · CAN, UDS and automotive networking lab (two Pi 4s + Discovery + laptop)
 
-[← Home Lab](README.md) · Theory: [TCP/IP & automotive networks](../../Core-Concepts/TCP_IP/), [Diagnostic Sessions (0x27/0x29)](../../Security-Architecture/Diagnostic-Sessions/), [AUTOSAR SecOC](../../Operating-System/AUTOSAR/)
+[← Home Lab](README.md) · Theory: [TCP/IP & automotive networks](../Core-Concepts/TCP_IP/), [Diagnostic Sessions (0x27/0x29)](../Security-Architecture/Diagnostic-Sessions/), [AUTOSAR SecOC](../Operating-System/AUTOSAR/)
 
 ## Part A: the CAN bus
 
@@ -42,7 +42,7 @@ No HAT yet? Practise with a virtual bus: `sudo modprobe vcan && sudo ip link add
 | 3 | `candump -l can0` (record), then `canplayer -I candump-*.log` (replay) | **Replay attack**: CAN has no authentication |
 | 4 | Send ID `0x000` in a tight loop from `can1` | **Bus-flooding DoS**: lowest ID always wins arbitration |
 | 5 | Pull CANH off one node, then put it back; watch `ip -s link` error counters | Error states: active → passive → bus-off |
-| 6 | Add a SecOC-style MAC + counter to your frames ([Crypto lab 04](../../Cryptography/labs/04_cmac_secoc.py)) and reject replays on the receiver | The **defence** for exercise 3 |
+| 6 | Add a SecOC-style MAC + counter to your frames ([Crypto lab 04](../Cryptography/labs/04_cmac_secoc.py)) and reject replays on the receiver | The **defence** for exercise 3 |
 | 7 | Write a tiny IDS on Pi-2 in Python: alert when a known ID's period changes or an unknown ID appears | Detection instead of prevention |
 
 ## Part B: UDS diagnostics over CAN
@@ -50,7 +50,7 @@ No HAT yet? Practise with a virtual bus: `sudo modprobe vcan && sudo ip link add
 [`can-lab/uds_lab.py`](can-lab/uds_lab.py) is a small **ECU simulator and tester** (ISO 14229 over ISO-TP, IDs 0x7E0/0x7E8). It supports sessions (0x10), reset (0x11), read/write DID (0x22/0x2E), tester present (0x3E) and a **deliberately weak** security access (0x27) with an attempt lockout.
 
 ```bash
-cd Knowledge-Nexus/Development-Boards/Home-Lab/can-lab
+cd Knowledge-Nexus/Home-Lab/can-lab
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 python uds_lab.py selftest                 # no hardware: everything on a virtual bus
 python uds_lab.py ecu    --channel can0    # Pi-2, terminal 1 (or the STM32 later)
@@ -72,8 +72,8 @@ attack: ECU reset clears the counter, leaked algorithm -> 67 02  <- why 0x27 is 
 Things to try:
 1. Watch the raw ISO-TP frames with `candump can0` while the tester runs: single frames vs first frame + flow control + consecutive frames for the 16-byte VIN.
 2. Make the lockout survive an ECU reset (store the counter "in NVM"). Re-run `attack`.
-3. Replace `weak_key` with an HMAC over the seed using a per-ECU key (see [lab 05](../../Cryptography/labs/05_hash_hmac_kdf.py)). What happens to the "leaked algorithm" attack?
-4. Read [why 0x29 replaced 0x27](../../Security-Architecture/Diagnostic-Sessions/), then sketch a certificate-based unlock using [lab 08](../../Cryptography/labs/08_signatures.py) and [lab 10](../../Cryptography/labs/10_certificate_chain.py).
+3. Replace `weak_key` with an HMAC over the seed using a per-ECU key (see [lab 05](../Cryptography/labs/05_hash_hmac_kdf.py)). What happens to the "leaked algorithm" attack?
+4. Read [why 0x29 replaced 0x27](../Security-Architecture/Diagnostic-Sessions/), then sketch a certificate-based unlock using [lab 08](../Cryptography/labs/08_signatures.py) and [lab 10](../Cryptography/labs/10_certificate_chain.py).
 
 ## Part C: automotive Ethernet on the lab switch
 

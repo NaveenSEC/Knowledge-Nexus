@@ -20,7 +20,7 @@ What is changing in the field now, why it matters, and where in this repo to sta
 ## 2. Software-defined vehicles (SDV) and zonal architectures
 
 Fewer, more powerful computers (central compute + zone controllers), Ethernet backbones, frequent OTA updates and third-party apps. More software means a bigger attack surface, so isolation (hypervisors, containers), signed updates (UN R156) and runtime monitoring (IdsM, VSOC) become central.
-→ [AUTOSAR](../../Operating-System/AUTOSAR/), [QNX](../../Operating-System/QNX/), [Home Lab](../../Development-Boards/Home-Lab/) (the Pis can act as zone controllers)
+→ [AUTOSAR](../../Operating-System/AUTOSAR/), [QNX](../../Operating-System/QNX/), [Home Lab](../../Home-Lab/) (the Pis can act as zone controllers)
 
 ## 3. Regulation becomes engineering work
 

@@ -1,6 +1,6 @@
 # 7 · STM32 Discovery / IoT board lab
 
-[← Home Lab](README.md) · Code: [ProgramC topic 20 (embedded C)](../../ProgramC/src/20_embedded_c.c), [topic 17 (bits)](../../ProgramC/src/17_bit_manipulation.c)
+[← Home Lab](README.md) · Code: [ProgramC topic 20 (embedded C)](../ProgramC/src/20_embedded_c.c), [topic 17 (bits)](../ProgramC/src/17_bit_manipulation.c)
 
 "Discovery" kits differ a lot. Check yours on the label and use the table below to see which exercises apply. Tell me the exact model to get pin-exact steps.
 

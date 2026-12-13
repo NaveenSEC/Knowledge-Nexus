@@ -43,7 +43,7 @@ Security design rules: keep the safety guest's interface to the infotainment gue
 
 ## Hands-on
 
-- **[Home Lab guide 3: QNX 8.0 on a Raspberry Pi](../../Development-Boards/Home-Lab/03-Raspberry-Pi-QNX.md)**: boot, explore `pidin`, kill and restart drivers, message-passing server/client.
+- **[Home Lab guide 3: QNX 8.0 on a Raspberry Pi](../../Home-Lab/03-Raspberry-Pi-QNX.md)**: boot, explore `pidin`, kill and restart drivers, message-passing server/client.
 - Build [ProgramC](../../ProgramC/) for QNX with `qcc -Vgcc_ntoaarch64le`: it's portable C17.
 
 ## Checklist for a QNX security review
@@ -57,7 +57,7 @@ Security design rules: keep the safety guest's interface to the infotainment gue
 
 ## Related
 
-[Linux](../Linux/) (compare monolithic vs microkernel) · [AUTOSAR](../AUTOSAR/) · [TEE](../../Hardware-Security-Module/TEE/) · [Home Lab](../../Development-Boards/Home-Lab/)
+[Linux](../Linux/) (compare monolithic vs microkernel) · [AUTOSAR](../AUTOSAR/) · [TEE](../../Hardware-Security-Module/TEE/) · [Home Lab](../../Home-Lab/)
 
 ## References
 

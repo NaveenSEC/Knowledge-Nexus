@@ -47,7 +47,7 @@ Detailed flow for one chip: [Dragon Q6A Secure Boot](../../Development-Boards/Dr
 
 - [Feature verification](../../Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md): `/dev/tee0`, `qteesupplicant`, RPMB status, `verify_security.sh`.
 - [APDP debug policy flow](../../Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md).
-- [Home Lab guide 6](../../Development-Boards/Home-Lab/06-Dragon-Q6A.md): Radxa OS vs Qualcomm Linux.
+- [Home Lab guide 6](../../Home-Lab/06-Dragon-Q6A.md): Radxa OS vs Qualcomm Linux.
 
 ## References
 

@@ -53,7 +53,7 @@ Keys come from the **hardware unique key (HUK)**: Secure Storage Key → per-TA 
 
 ## Hands-on
 
-**[Home Lab guide 4](../../Development-Boards/Home-Lab/04-Raspberry-Pi-OP-TEE.md)**: build for Raspberry Pi 3 or QEMU v8, run `xtest`, then write a TA that keeps an HMAC key in secure storage.
+**[Home Lab guide 4](../../Home-Lab/04-Raspberry-Pi-OP-TEE.md)**: build for Raspberry Pi 3 or QEMU v8, run `xtest`, then write a TA that keeps an HMAC key in secure storage.
 
 ## References
 

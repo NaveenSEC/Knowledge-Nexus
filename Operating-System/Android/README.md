@@ -49,7 +49,7 @@ adb shell getprop ro.build.version.security_patch      # patch level
 
 ## Hands-on
 
-- **[Home Lab guide 6, part C](../../Development-Boards/Home-Lab/06-Dragon-Q6A.md#part-c-android)**: Android on the Dragon Q6A.
+- **[Home Lab guide 6, part C](../../Home-Lab/06-Dragon-Q6A.md#part-c-android)**: Android on the Dragon Q6A.
 - [QTEE](../../Hardware-Security-Module/QTEE/): the TEE that backs Keystore/KeyMint on Snapdragon.
 - [AI-Agents](../../AI-Agents/) mobile and agent security topics.
 

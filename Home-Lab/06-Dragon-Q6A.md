@@ -1,6 +1,6 @@
 # 6 · Dragon Q6A (QCS6490) lab
 
-[← Home Lab](README.md) · Board pages: [overview](../Dragon-Q6A-QCS6490/README.md) · [comparison](../Dragon-Q6A-QCS6490/Comparison.md) · [secure boot & APDP](../Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/)
+[← Home Lab](README.md) · Board pages: [overview](../Development-Boards/Dragon-Q6A-QCS6490/README.md) · [comparison](../Development-Boards/Dragon-Q6A-QCS6490/Comparison.md) · [secure boot & APDP](../Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/)
 
 ## Part A: Linux
 
@@ -18,7 +18,7 @@
 
 ## Part B: Qualcomm Linux (security features)
 
-Most Qualcomm security features (QTEE driver, storage encryption with ICE, SELinux policy) ship in the **Qualcomm Linux (Yocto)** image, not in Ubuntu-based images. Flash it to a **UFS** module, then re-run `verify_security.sh` and fill in the comparison table in [Feature-Verification.md](../Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md#your-results).
+Most Qualcomm security features (QTEE driver, storage encryption with ICE, SELinux policy) ship in the **Qualcomm Linux (Yocto)** image, not in Ubuntu-based images. Flash it to a **UFS** module, then re-run `verify_security.sh` and fill in the comparison table in [Feature-Verification.md](../Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md#your-results).
 
 | Check | Command | Expected on Qualcomm Linux |
 |---|---|---|
@@ -33,13 +33,13 @@ Most Qualcomm security features (QTEE driver, storage encryption with ICE, SELin
 Radxa lists Android among the OS images for the Dragon Q6A (check its download page for the current version). Flash it to a separate drive, then:
 1. `adb devices` from the laptop (USB or `adb connect 10.10.0.20:5555`).
 2. Check the platform security: `adb shell getenforce`, `adb shell getprop ro.boot.verifiedbootstate`, `adb shell getprop ro.boot.flash.locked`, `adb shell dumpsys package | grep -i keystore`.
-3. Compare with the [Android security](../../Operating-System/Android/) page: app sandbox UIDs (`adb shell ps -A -o USER,NAME | head`), SELinux contexts (`adb shell ps -Z | head`).
+3. Compare with the [Android security](../Operating-System/Android/) page: app sandbox UIDs (`adb shell ps -A -o USER,NAME | head`), SELinux contexts (`adb shell ps -Z | head`).
 
 ## Part D: edge AI on the NPU
 
 1. Follow Radxa's / Qualcomm's AI guides for the QCS6490 to install the **Qualcomm AI runtime** (QNN / LiteRT with the QNN delegate) on your image.
 2. Run a ready model (image classification or YOLO) first on the **CPU**, then on the **NPU (Hexagon / HTP)**, and record inference time and power/temperature (`cat /sys/class/thermal/thermal_zone*/temp`).
-3. Connect it to [AI-Agents](../../AI-Agents/): run a small quantised LLM with llama.cpp on the CPU (4–8 GB boards: 1–3B parameter models in 4-bit) and use it from the [Tiny LLM Agent](../../AI-Agents/Tiny_LLM_Agent/).
+3. Connect it to [AI-Agents](../AI-Agents/): run a small quantised LLM with llama.cpp on the CPU (4–8 GB boards: 1–3B parameter models in 4-bit) and use it from the [Tiny LLM Agent](../AI-Agents/Tiny_LLM_Agent/).
 
 ## Results
 

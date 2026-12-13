@@ -8,11 +8,11 @@ One desk-sized lab built from **2 Raspberry Pi 4 Model B boards, an STM32 Discov
 
 | Board | Suggested role | OS / firmware | Topics it lets you practise |
 |---|---|---|---|
-| **Pi-1** (Pi 4 Model B) | QNX target | QNX 8.0 Quick Start Target Image (free, non-commercial) | [QNX](../../Operating-System/QNX/): microkernel, message passing, `secpol`, hypervisor |
-| **Pi-2** (Pi 4 Model B) | Linux security + CAN/UDS tester + lab services + attacker tools | Raspberry Pi OS Lite 64-bit | [Linux](../../Operating-System/Linux/): hardening, AppArmor, nftables, IDS; [TCP/IP](../../Core-Concepts/TCP_IP/), [Cyberattacks](../../Others/Cyberattacks/) |
-| **OP-TEE** | Runs in **QEMU** (on the laptop with WSL2, or on Pi-2) | OP-TEE + TF-A, QEMU v8 target | [OP-TEE](../../Hardware-Security-Module/OP-TEE/), [TEE](../../Hardware-Security-Module/TEE/). The Pi 4 is not an OP-TEE platform |
-| **Dragon Q6A** | Qualcomm platform + edge AI | Radxa OS / Qualcomm Linux / Android 15 | [QTEE](../../Hardware-Security-Module/QTEE/), [Secure Boot & APDP](../Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/), [Android](../../Operating-System/Android/), NPU |
-| **STM32 Discovery / IoT board** | Bare-metal "ECU" | STM32Cube HAL / FreeRTOS | [ProgramC](../../ProgramC/) topic 20, [AUTOSAR](../../Operating-System/AUTOSAR/) concepts, SecOC, readout protection |
+| **Pi-1** (Pi 4 Model B) | QNX target | QNX 8.0 Quick Start Target Image (free, non-commercial) | [QNX](../Operating-System/QNX/): microkernel, message passing, `secpol`, hypervisor |
+| **Pi-2** (Pi 4 Model B) | Linux security + CAN/UDS tester + lab services + attacker tools | Raspberry Pi OS Lite 64-bit | [Linux](../Operating-System/Linux/): hardening, AppArmor, nftables, IDS; [TCP/IP](../Core-Concepts/TCP_IP/), [Cyberattacks](../Others/Cyberattacks/) |
+| **OP-TEE** | Runs in **QEMU** (on the laptop with WSL2, or on Pi-2) | OP-TEE + TF-A, QEMU v8 target | [OP-TEE](../Hardware-Security-Module/OP-TEE/), [TEE](../Hardware-Security-Module/TEE/). The Pi 4 is not an OP-TEE platform |
+| **Dragon Q6A** | Qualcomm platform + edge AI | Radxa OS / Qualcomm Linux / Android 15 | [QTEE](../Hardware-Security-Module/QTEE/), [Secure Boot & APDP](../Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/), [Android](../Operating-System/Android/), NPU |
+| **STM32 Discovery / IoT board** | Bare-metal "ECU" | STM32Cube HAL / FreeRTOS | [ProgramC](../ProgramC/) topic 20, [AUTOSAR](../Operating-System/AUTOSAR/) concepts, SecOC, readout protection |
 | **Laptop** | Development + analysis | Windows | Visual Studio, VS Code, Wireshark, STM32CubeIDE, QNX Momentics |
 
 **Why two Pi 4s work well:** both can run QNX 8.0 or 64-bit Linux, and you can swap their roles by swapping SD cards. **Later, a third board:** a **Pi 3B/3B+** adds a *physical* OP-TEE board; another Pi 4 gives you a separate attacker box so Pi-2 stays a clean "victim". The rack and network already have a free slot (10.10.0.13).

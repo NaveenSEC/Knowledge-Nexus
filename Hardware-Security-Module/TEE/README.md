@@ -54,8 +54,8 @@ TEE_Result TA_InvokeCommandEntryPoint(void *s, uint32_t cmd, uint32_t types, TEE
 
 ## Hands-on
 
-- **[Home Lab guide 4](../../Development-Boards/Home-Lab/04-Raspberry-Pi-OP-TEE.md)**: OP-TEE on a Raspberry Pi 3 or QEMU, `xtest`, your own TA with secure storage.
-- [STM32 guide, exercise 10](../../Development-Boards/Home-Lab/07-STM32-Discovery.md): TrustZone-M on U5/L5 kits.
+- **[Home Lab guide 4](../../Home-Lab/04-Raspberry-Pi-OP-TEE.md)**: OP-TEE on a Raspberry Pi 3 or QEMU, `xtest`, your own TA with secure storage.
+- [STM32 guide, exercise 10](../../Home-Lab/07-STM32-Discovery.md): TrustZone-M on U5/L5 kits.
 - Compare implementations: [OP-TEE](../OP-TEE/) · [QTEE](../QTEE/) · [HSM](../HSM/).
 
 ## References

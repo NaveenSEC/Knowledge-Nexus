@@ -50,7 +50,7 @@ Modules report **security events** (SecOC MAC failure, UDS 0x27/0x29 failure, fi
 | **0x29 Authentication** | certificate exchange + proof of ownership (APCE), or challenge–response with ACR | per-tester identity, role-based access, revocation |
 | Session/timeouts, attempt counters | DCM configuration | lockout must survive resets |
 
-See the [Diagnostic Sessions folder](../../Security-Architecture/Diagnostic-Sessions/) and the [UDS ECU simulator](../../Development-Boards/Home-Lab/05-CAN-and-Automotive-Network.md#part-b-uds-diagnostics-over-can).
+See the [Diagnostic Sessions folder](../../Security-Architecture/Diagnostic-Sessions/) and the [UDS ECU simulator](../../Home-Lab/05-CAN-and-Automotive-Network.md#part-b-uds-diagnostics-over-can).
 
 ## Adaptive Platform security functional clusters
 
@@ -67,7 +67,7 @@ See the [Diagnostic Sessions folder](../../Security-Architecture/Diagnostic-Sess
 
 - [SHE project](../../Hardware-Security-Module/SHE/): the key update protocol (M1–M5) and CMAC that a Crypto Driver talks to.
 - [Crypto lab 04](../../Cryptography/labs/04_cmac_secoc.py): SecOC with replay and tamper detection.
-- [Home Lab guide 5](../../Development-Boards/Home-Lab/05-CAN-and-Automotive-Network.md) and [guide 7](../../Development-Boards/Home-Lab/07-STM32-Discovery.md): CAN, UDS and an MCU "ECU".
+- [Home Lab guide 5](../../Home-Lab/05-CAN-and-Automotive-Network.md) and [guide 7](../../Home-Lab/07-STM32-Discovery.md): CAN, UDS and an MCU "ECU".
 - [Coding Rules](../../Coding-Rules/): MISRA C (Classic) and MISRA C++/AUTOSAR C++14 (Adaptive).
 
 ## References
