@@ -1,23 +1,66 @@
 # QNX
 
-> Status: notes to be added. This folder is a placeholder for the topic.
+QNX Neutrino is a POSIX **microkernel real-time operating system** (BlackBerry QNX), used in digital cockpits, infotainment, ADAS domain controllers, industrial and medical systems. **QNX SDP 8.0** is the current release, free for non-commercial use through *QNX Everywhere*.
 
-QNX Neutrino is a POSIX microkernel real-time operating system from BlackBerry, widely used in automotive infotainment, digital cockpits and safety systems.
+![QNX architecture](QNX_Architecture.png)
 
-## Topics to cover
+## Core concepts
 
-- [ ] Microkernel design: why most drivers run as isolated processes
-- [ ] Message passing and resource managers
-- [ ] Security features: process abilities, security policies (secpol), pathtrust
-- [ ] QNX Hypervisor and mixed-criticality systems
-- [ ] Secure boot and filesystem integrity on QNX targets
-- [ ] Functional safety certification (ISO 26262) and its link to security
+| Concept | What it means | Why it matters for security and safety |
+|---|---|---|
+| **Microkernel** (`procnto`) | Only scheduling, IPC, timers, interrupts and memory management run in kernel mode. Drivers, filesystems and the network stack are normal processes. | A bug in a driver can't corrupt the kernel. The driver is killed and restarted. The trusted computing base is small. |
+| **Message passing** | `MsgSend()` (client blocks) → `MsgReceive()` (server gets it) → `MsgReply()` (client unblocks). **Pulses** are small non-blocking notifications. | Every service boundary is an explicit, checkable channel. Priority inheritance prevents priority inversion. |
+| **Resource managers** | Processes that register a path (`/dev/ser1`, `/net/...`) and handle `open/read/write` messages | Access control can be enforced per path and per client |
+| **Path space** | All resources, local or across the network (Qnet), appear in one namespace | Easy to audit what each process can reach |
+| **Real-time scheduling** | Priority-based, preemptive; FIFO, round-robin, sporadic; adaptive partitioning | Guaranteed CPU budget for safety tasks even under attack (DoS isolation) |
+| **IFS boot image** | IPL → startup code → image filesystem with `procnto` and early drivers | The boot image is what secure boot verifies |
 
-## Related in this repo
+## Security features (QNX 7.1 / 8.0)
 
-- [AUTOSAR](../AUTOSAR/)
-- [Linux](../Linux/) for comparison
+| Feature | What it does | How to try it |
+|---|---|---|
+| **Security policies (`secpol`)** | Every process runs as a *type*. A compiled policy says which types may attach to which channels, use which abilities and hold which path permissions. Mandatory access control, the QNX equivalent of SELinux. | Write a policy, `secpolcompile`, boot with it; see the `secpol` docs |
+| **Process abilities** | Root is split into fine-grained abilities (`PROCMGR_AID_*`: map physical memory, change priority, spawn setuid ...). A process can drop the ones it doesn't need with `procmgr_ability()`. | Drop everything after start-up; show a privileged call failing |
+| **pathtrust** | Only executables on trusted, integrity-protected filesystems may run | Mark the image filesystem trusted, try to run a copied binary from `/tmp` |
+| **Exploit mitigations** | ASLR, stack protection, RELRO, non-executable stacks/heaps | `use -i` / `readelf` on binaries |
+| **Integrity** | Secure boot of IPL + IFS (SoC root of trust), signed/verified filesystems (QTD, the QNX trusted disk) | Platform-specific BSP docs |
+| **Encrypted filesystems** | Per-domain encryption on QNX6 filesystems | `mkqnx6fs` with encryption options |
+| **QNX Hypervisor** | Runs QNX, Linux and Android guests with spatial/temporal isolation; mixed criticality (cluster + infotainment on one SoC) | Free in QNX Everywhere; Raspberry Pi 4 image with a QNX guest and a Linux guest |
 
-## Where to start
+## Design example: digital cockpit on one SoC
 
-- QNX documentation: https://www.qnx.com/developers/docs/
+```
+┌──────────────────────────── QNX Hypervisor ────────────────────────────┐
+│  QNX guest (ASIL B)                  │  Android Automotive guest (QM)   │
+│  instrument cluster, rear camera,    │  infotainment, apps, maps        │
+│  safety monitor                      │                                  │
+│  secpol: cluster may not open net    │  SELinux, app sandbox, AVB       │
+└───────────────┬──────────────────────┴─────────────────┬────────────────┘
+          virtio devices, shared memory (narrow, validated) │
+                 SoC secure boot · TEE (QTEE) · HSM for keys
+```
+Security design rules: keep the safety guest's interface to the infotainment guest **small and validated**; give the cluster's processes only the abilities they need; boot both guests through verified images; route CAN/Ethernet through a gateway service that filters messages.
+
+## Hands-on
+
+- **[Home Lab guide 3: QNX 8.0 on a Raspberry Pi](../../Development-Boards/Home-Lab/03-Raspberry-Pi-QNX.md)**: boot, explore `pidin`, kill and restart drivers, message-passing server/client.
+- Build [ProgramC](../../ProgramC/) for QNX with `qcc -Vgcc_ntoaarch64le`: it's portable C17.
+
+## Checklist for a QNX security review
+
+- [ ] Secure boot enabled for IPL and IFS; images signed in CI
+- [ ] A `secpol` policy is in force; no process runs with unrestricted root
+- [ ] Each process drops unneeded abilities after initialisation
+- [ ] pathtrust on; writable filesystems are non-executable
+- [ ] Network services (`io-sock`, `sshd`, `qconn`) minimised. **`qconn` must not be in production images.**
+- [ ] Hypervisor guest interfaces reviewed and fuzzed
+
+## Related
+
+[Linux](../Linux/) (compare monolithic vs microkernel) · [AUTOSAR](../AUTOSAR/) · [TEE](../../Hardware-Security-Module/TEE/) · [Home Lab](../../Development-Boards/Home-Lab/)
+
+## References
+
+- QNX SDP 8.0 documentation: https://www.qnx.com/developers/docs/
+- QNX Everywhere (free non-commercial licence, Raspberry Pi images): https://www.qnx.com/developers/docs/qnxeverywhere/
+- QNX developer blog (samples, hypervisor on Pi): https://devblog.qnx.com/

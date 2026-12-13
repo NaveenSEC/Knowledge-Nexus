@@ -5,10 +5,10 @@ Hardware that protects keys and runs cryptography away from the main software: f
 | Folder | Topic | Status |
 |---|---|---|
 | [SHE](SHE/) | Secure Hardware Extension: key update protocol M1–M5 in Python and C99, with an emulator and tests | Project |
-| [TEE](TEE/) | Trusted execution environments in general | To do |
-| [OP-TEE](OP-TEE/) | Open-source TEE for Arm TrustZone | To do |
-| [QTEE](QTEE/) | Qualcomm's TEE | To do |
-| [HSM](HSM/) | Dedicated hardware security modules (automotive and data-centre) | To do |
+| [TEE](TEE/) | Trusted execution environments in general | Notes + diagram |
+| [OP-TEE](OP-TEE/) | Open-source TEE for Arm TrustZone | Notes + diagram |
+| [QTEE](QTEE/) | Qualcomm's TEE | Notes + diagram |
+| [HSM](HSM/) | Dedicated hardware security modules (automotive and data-centre) | Notes + diagram |
 
 ## How they relate
 

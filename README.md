@@ -34,19 +34,19 @@ Three Raspberry Pis (QNX, hardened Linux, OP-TEE/attacker), an STM32 Discovery "
 | [Development Boards](Development-Boards/) | [Dragon Q6A (QCS6490)](Development-Boards/Dragon-Q6A-QCS6490/) | • Specifications<br>• Edge AI and security practice<br>• [Comparison with SA8775P, SA8255P and other Qualcomm chips](Development-Boards/Dragon-Q6A-QCS6490/Comparison.md)<br>• [Secure Boot flow](Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Secure-Boot-Flow.md)<br>• [APDP debug policy flow](Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md)<br>• [Security feature verification checklist + script](Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md) | Overview + comparison + security flows |
 |  | [Home Lab](Development-Boards/Home-Lab/) | • Home setup picture + 10-inch rack plan<br>• Lab setup: network, serial, SSH<br>• Pi: Linux hardening, QNX 8.0, OP-TEE<br>• CAN bus + UDS ECU simulator (0x10/0x22/0x27)<br>• Dragon Q6A: Linux, Android, NPU · STM32 Discovery | Guides |
 | [Hardware Security Module](Hardware-Security-Module/) | [SHE](Hardware-Security-Module/SHE/) | • Key update protocol M1–M5<br>• [Protocol walkthrough](Hardware-Security-Module/SHE/docs/PROTOCOL.md)<br>• Python + C99, emulator, tests | Project |
-|  | [TEE](Hardware-Security-Module/TEE/) | • TrustZone, SGX, SEV<br>• GlobalPlatform APIs, trusted apps, attestation | To do |
-|  | [OP-TEE](Hardware-Security-Module/OP-TEE/) | • Architecture, TF-A boot<br>• QEMU build, hello-world TA | To do |
-|  | [QTEE](Hardware-Security-Module/QTEE/) | • Snapdragon boot chain<br>• Trusted apps, comparison with OP-TEE | To do |
-|  | [HSM](Hardware-Security-Module/HSM/) | • Automotive and data-centre HSMs<br>• Key lifecycle, FIPS 140-3 | To do |
+|  | [TEE](Hardware-Security-Module/TEE/) | • TrustZone, SGX, SEV<br>• GlobalPlatform APIs, trusted apps, attestation | Notes + diagram |
+|  | [OP-TEE](Hardware-Security-Module/OP-TEE/) | • Architecture, TF-A boot<br>• QEMU build, hello-world TA | Notes + diagram |
+|  | [QTEE](Hardware-Security-Module/QTEE/) | • Snapdragon boot chain<br>• Trusted apps, comparison with OP-TEE | Notes + diagram |
+|  | [HSM](Hardware-Security-Module/HSM/) | • Automotive and data-centre HSMs<br>• Key lifecycle, FIPS 140-3 | Notes + diagram |
 | [Cryptography](Cryptography/) | [Cryptography guide](Cryptography/) | • Symmetric: [block ciphers](Cryptography/docs/01-symmetric/block-ciphers.md), [modes](Cryptography/docs/01-symmetric/modes-of-operation.md), [stream ciphers](Cryptography/docs/01-symmetric/stream-ciphers.md)<br>• Asymmetric: [RSA](Cryptography/docs/02-asymmetric/rsa.md), [Diffie-Hellman](Cryptography/docs/02-asymmetric/diffie-hellman.md), [ECC](Cryptography/docs/02-asymmetric/ecc.md), [ElGamal & DSA](Cryptography/docs/02-asymmetric/elgamal-and-dsa.md)<br>• Post-quantum: [overview](Cryptography/docs/03-post-quantum/overview.md), [ML-KEM](Cryptography/docs/03-post-quantum/ml-kem.md), [signatures](Cryptography/docs/03-post-quantum/pq-signatures.md), [hybrid](Cryptography/docs/03-post-quantum/hybrid.md)<br>• [Hashes, MACs, KDFs](Cryptography/docs/04-supporting-primitives.md), [TLS](Cryptography/docs/05-tls.md), [comparisons](Cryptography/docs/06-comparisons.md)<br>• [Embedded & automotive crypto](Cryptography/docs/07-embedded-automotive.md)<br>• [Python labs](Cryptography/labs/): 10 labs incl. padding oracle, nonce reuse, length extension, ML-KEM<br>• [C programs](Cryptography/C-Programs/) (Visual Studio, one file per API category)<br>• [C++ programs](Cryptography/CPP-Programs/) (Visual Studio, RAII wrappers) | Guide + labs + C/C++ |
-| [Operating System](Operating-System/) | [QNX](Operating-System/QNX/) | • Microkernel, message passing<br>• secpol, hypervisor | To do |
-|  | [Linux](Operating-System/Linux/) | • Permissions, SELinux/AppArmor<br>• Namespaces, seccomp, dm-verity, IMA | To do |
-|  | [Android](Operating-System/Android/) | • App sandbox, SELinux, AVB<br>• Keystore/KeyMint, Android Automotive | To do |
-|  | [AUTOSAR](Operating-System/AUTOSAR/) | • Classic vs Adaptive<br>• Crypto stack, SecOC, KeyM, IdsM | To do |
-| [Core Concepts](Core-Concepts/) | [TCP_IP](Core-Concepts/TCP_IP/) | • OSI vs TCP/IP, IP, TCP/UDP<br>• DoIP, SOME/IP, network attacks | To do |
-| [Others](Others/) | [Cyberattacks](Others/Cyberattacks/) | • Attack types<br>• Automotive and AI attacks<br>• MITRE ATT&CK, TARA | To do |
+| [Operating System](Operating-System/) | [QNX](Operating-System/QNX/) | • Microkernel, message passing<br>• secpol, hypervisor | Notes + diagram |
+|  | [Linux](Operating-System/Linux/) | • Permissions, SELinux/AppArmor<br>• Namespaces, seccomp, dm-verity, IMA | Notes + diagram |
+|  | [Android](Operating-System/Android/) | • App sandbox, SELinux, AVB<br>• Keystore/KeyMint, Android Automotive | Notes + diagram |
+|  | [AUTOSAR](Operating-System/AUTOSAR/) | • Classic vs Adaptive<br>• Crypto stack, SecOC, KeyM, IdsM | Notes + diagram |
+| [Core Concepts](Core-Concepts/) | [TCP_IP](Core-Concepts/TCP_IP/) | • OSI vs TCP/IP, IP, TCP/UDP<br>• DoIP, SOME/IP, network attacks | Notes + diagram |
+| [Others](Others/) | [Cyberattacks](Others/Cyberattacks/) | • Attack types<br>• Automotive and AI attacks<br>• MITRE ATT&CK, TARA | Notes + diagram |
 |  | [Ethical Hacking Lab](Others/Ethical-Hacking-Lab/) | • Methodology and legal boundaries<br>• [Exploitation](Others/Ethical-Hacking-Lab/EXPLOITATION.md)<br>• [IoT security research guide](Others/Ethical-Hacking-Lab/IoT_Security_Research_Guide.md) | Guide |
-|  | [New Trends](Others/New-Trends/) | • Post-quantum migration, AI agent security<br>• Confidential computing, SBOMs, UN R155/R156 | To do |
+|  | [New Trends](Others/New-Trends/) | • Post-quantum migration, AI agent security<br>• Confidential computing, SBOMs, UN R155/R156 | Notes + diagram |
 
 ## Build all C/C++ projects
 
