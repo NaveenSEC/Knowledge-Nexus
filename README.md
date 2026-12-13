@@ -1,1 +1,71 @@
-# Knowledge-Nexus
+# Knowledge Nexus
+
+My knowledge base for security engineering and research: notes, diagrams, and hands-on projects, organised by topic.
+Every folder has its own README that explains what is inside and how to run it.
+
+## Contents
+
+| Area | Topic | What's inside | Status |
+|---|---|---|---|
+| [Security Architecture](Security-Architecture/) | | UDS 0x29 authentication (ACR, APCE), sequence and comparison diagrams | Notes + diagrams |
+| [AI Agents](AI-Agents/) | | LLM agents, multi-agent systems, attacks and defenses | 5 projects |
+| [Hardware Security Module](Hardware-Security-Module/) | [SHE](Hardware-Security-Module/SHE/) | SHE key update protocol M1–M5, Python + C99, with tests | Project |
+| | [TEE](Hardware-Security-Module/TEE/) | Trusted execution environments | To do |
+| | [OP-TEE](Hardware-Security-Module/OP-TEE/) | Open-source TEE for Arm TrustZone | To do |
+| | [QTEE](Hardware-Security-Module/QTEE/) | Qualcomm TEE | To do |
+| | [HSM](Hardware-Security-Module/HSM/) | Hardware security modules | To do |
+| [Operating System](Operating-System/) | [QNX](Operating-System/QNX/) | Microkernel RTOS security | To do |
+| | [Linux](Operating-System/Linux/) | Linux security mechanisms | To do |
+| | [Android](Operating-System/Android/) | Android platform security | To do |
+| | [AUTOSAR](Operating-System/AUTOSAR/) | Classic and Adaptive AUTOSAR security | To do |
+| [Core Concepts](Core-Concepts/) | [TCP_IP](Core-Concepts/TCP_IP/) | Networking fundamentals | To do |
+| [Others](Others/) | [Cyberattacks](Others/Cyberattacks/) | Attack types and frameworks | To do |
+| | [Ethical Hacking Lab](Others/Ethical-Hacking-Lab/) | IoT and embedded vulnerability research method | Guide |
+| | [Cryptography](Others/Cryptography/) | Symmetric, asymmetric, post-quantum, TLS, comparisons | Guide |
+| | [New Trends](Others/New-Trends/) | Emerging topics to watch | To do |
+
+## Folder layout
+
+```
+Knowledge-Nexus/
+├── Security-Architecture/
+├── AI-Agents/
+├── Hardware-Security-Module/
+│   ├── SHE/
+│   ├── TEE/
+│   ├── OP-TEE/
+│   ├── QTEE/
+│   └── HSM/
+├── Operating-System/
+│   ├── QNX/
+│   ├── Linux/
+│   ├── Android/
+│   └── AUTOSAR/
+├── Core-Concepts/
+│   └── TCP_IP/
+└── Others/
+    ├── Cyberattacks/
+    ├── Ethical-Hacking-Lab/
+    ├── Cryptography/
+    └── New-Trends/
+```
+
+## Finding things
+
+- On GitHub, press `/` (or use the search box) and choose **In this repository** to search all notes and code.
+- Each area's README lists everything in it with a one-line description.
+
+## Adding a new topic
+
+1. Create a folder inside the right area, e.g. `Operating-System/RTOS-Comparison/`.
+2. Add a `README.md` that says what the topic is and what the folder contains.
+3. Add a row to the table above and to the area's README.
+4. `git add .`, `git commit -m "Add <topic>"`, `git push`.
+
+## Continuous integration
+
+[.github/workflows/she-ci.yml](.github/workflows/she-ci.yml) runs the SHE tests (Python and C) whenever `Hardware-Security-Module/SHE` changes.
+
+## Disclaimer
+
+Attack material here is for learning and authorised testing on systems you own or have permission to test.

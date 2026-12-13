@@ -1,0 +1,2 @@
+Phishing: attackers send emails that look official and ask you to log in through a link.
+The university IT team will never ask for your password by email. Report suspicious emails to security@uni.example.

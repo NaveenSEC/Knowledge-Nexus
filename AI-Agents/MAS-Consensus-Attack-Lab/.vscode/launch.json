@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run current file",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        { "name": "Step 1: single agent", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/step1_single_agent.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+        { "name": "Step 2: multi-agent",  "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/step2_multi_agent.py",  "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+        { "name": "Step 3: attack",       "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/step3_attack.py",       "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+        { "name": "Step 4: defense",      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/step4_defense.py",      "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+        { "name": "Step 5: experiments",  "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/step5_experiments.py",  "cwd": "${workspaceFolder}", "console": "integratedTerminal" }
+    ]
+}

@@ -1,0 +1,46 @@
+name: SHE CI
+
+# Runs the tests of Hardware-Security-Module/SHE whenever that folder changes.
+on:
+  push:
+    paths: ["Hardware-Security-Module/SHE/**", ".github/workflows/she-ci.yml"]
+  pull_request:
+    paths: ["Hardware-Security-Module/SHE/**", ".github/workflows/she-ci.yml"]
+
+defaults:
+  run:
+    working-directory: Hardware-Security-Module/SHE
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest
+      - run: she-update
+
+  c:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S c -B c/build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build c/build --config Release
+      - run: ctest --test-dir c/build -C Release --output-on-failure
+
+  c-sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S c -B c/build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover"
+      - run: cmake --build c/build
+      - run: ctest --test-dir c/build --output-on-failure
