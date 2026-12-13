@@ -145,6 +145,8 @@ nav:
           - 05_Operating-System/Linux/README.md
           - Build a Linux image for Raspberry Pi 4: 05_Operating-System/Linux/Build-Linux-Image-Raspberry-Pi-4.md
           - Ways to build Linux (Yocto, Buildroot, ...): 05_Operating-System/Linux/Ways-to-Build-Linux.md
+          - How the Linux kernel works: 05_Operating-System/Linux/Linux-Kernel-Architecture.md
+          - Linux kernel QEMU lab: 05_Operating-System/Linux/Linux-Kernel-QEMU-Lab.md
       - Android:
           - 05_Operating-System/Android/README.md
           - Build Android for Raspberry Pi 4: 05_Operating-System/Android/Build-Android-Image-Raspberry-Pi-4.md
@@ -235,4 +237,10 @@ nav:
       - Vehicle ECU placement: 17_Automotive-IVI-Unit/04-Vehicle-ECU-Placement.md
       - Five OEMs compared: 17_Automotive-IVI-Unit/05-OEM-Comparison.md
       - Best practices: 17_Automotive-IVI-Unit/06-Best-Practices.md
+  - SoC Hardware Attacks:
+      - 18_SoC-Hardware-Attacks/README.md
+      - Attack types: 18_SoC-Hardware-Attacks/01-Attack-Types.md
+      - Real-world attacks: 18_SoC-Hardware-Attacks/02-Real-World-Attacks.md
+      - Papers and study path: 18_SoC-Hardware-Attacks/03-Papers-and-Study.md
+      - Countermeasures and lab: 18_SoC-Hardware-Attacks/04-Countermeasures-and-Lab.md
   - Development hints: Development-Hints.md

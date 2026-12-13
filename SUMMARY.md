@@ -17,7 +17,7 @@ Knowledge Nexus is a learning and research base for **embedded and automotive se
 | 02 | [Development Boards](02_Development-Boards/README.md) | Radxa Dragon Q6A (QCS6490): edge AI, public Qualcomm secure boot and debug policy | [Secure Boot and APDP](02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/README.md) |
 | 03 | [Security Architecture](03_Security-Architecture/README.md) | Secure boot, secure JTAG, root of trust; UDS 0x27/0x29; HSM concept; **one secure-boot folder per chip** (Qualcomm, Renesas, Infineon AURIX, NXP, TI, NVIDIA) | [Secure boot across chips](03_Security-Architecture/README.md#secure-boot-across-chips) |
 | 04 | [Hardware Security Module](04_Hardware-Security-Module/README.md) | SHE (M1–M5 key update in Python and C), TEE, OP-TEE, QTEE, HSMs; **hardware deep dive** comparing RH850 ICU-S/ICU-M with Qualcomm TrustZone/QTEE (SA8155P, SA8255P, SA8775P Ride Flex) | [SHE](04_Hardware-Security-Module/SHE/README.md) |
-| 05 | [Operating System](05_Operating-System/README.md) | QNX (IFS, 20-step boot, 90 commands, internals), Linux (Buildroot, Yocto and other build methods), Android, AUTOSAR; Pi 4 builds with boot-time labs | [QNX boot sequence](05_Operating-System/QNX/QNX-Boot-Sequence.md) · [Ways to build Linux](05_Operating-System/Linux/Ways-to-Build-Linux.md) |
+| 05 | [Operating System](05_Operating-System/README.md) | QNX (IFS, 20-step boot, 90 commands, internals), Linux (kernel architecture and boot code flow, QEMU kernel lab, Buildroot, Yocto and other build methods), Android, AUTOSAR; Pi 4 builds with boot-time labs | [QNX boot sequence](05_Operating-System/QNX/QNX-Boot-Sequence.md) · [Ways to build Linux](05_Operating-System/Linux/Ways-to-Build-Linux.md) |
 | 06 | [Cryptography](06_Cryptography/README.md) | Symmetric, asymmetric, post-quantum, hashes/MACs/KDFs, TLS; **flow diagram for every concept**; 10 Python labs; C and C++ Visual Studio projects | [Flow diagrams](06_Cryptography/docs/08-flow-diagrams.md) |
 | 07 | [Core Concepts](07_Core-Concepts/README.md) | TCP/IP and automotive Ethernet fundamentals | [TCP/IP](07_Core-Concepts/TCP_IP/README.md) |
 | 08 | [ProgramC](08_ProgramC/README.md) | 26-topic C course incl. secure and embedded C; C89–C23 standards | [README](08_ProgramC/README.md) |
@@ -30,6 +30,7 @@ Knowledge Nexus is a learning and research base for **embedded and automotive se
 | 15 | [Arm Profiles](15_Arm-Profiles/README.md) | Arm A/R/M profiles, suppliers, core internals; what to check on Pi 4, QCS6490 and STM32 | [Arm core internals](15_Arm-Profiles/Arm-Core-Internals.md) |
 | 16 | [NIST Cybersecurity](16_NIST-Cybersecurity/README.md) | 63 NIST publications with status (Dec 2026) and key takeaways: PQC, RNG (SP 800-90B), crypto modes, firmware, CSF, AI | [README](16_NIST-Cybersecurity/README.md) |
 | 17 | [Automotive IVI Unit](17_Automotive-IVI-Unit/README.md) | Infotainment + cluster + ADAS in one box: QNX hypervisor with Android on top, AUTOSAR MCU, hardware blocks, OTA, security, ECU placement, five OEMs compared, best practices | [Architecture](17_Automotive-IVI-Unit/01-Architecture.md) |
+| 18 | [SoC Hardware Attacks](18_SoC-Hardware-Attacks/README.md) | All hardware attack classes, 40+ real-world attacks (Tesla, gateway ECUs, RH850, TEE.fail, DDRop), white papers and study path, countermeasures | [Real-world attacks](18_SoC-Hardware-Attacks/02-Real-World-Attacks.md) |
 | 99 | [Website](https://github.com/Naveenkumar-Balasubramanian/Knowledge-Nexus/tree/main/99_website) | Builds the MkDocs website from the repository | [README](https://github.com/Naveenkumar-Balasubramanian/Knowledge-Nexus/blob/main/99_website/README.md) |
 
 ## Brief: secure boot across chips (folder 03)
@@ -64,7 +65,7 @@ Knowledge Nexus is a learning and research base for **embedded and automotive se
 | 3 | Understand secure boot, HSM and UDS security, then compare chips | 03, 04, 15 |
 | 4 | Write and analyse C/C++ against MISRA / CERT | 08, 09, 10 |
 | 5 | Put it together in a real ECU design: the IVI unit | 17 |
-| 6 | Study attacks, test your own lab, follow new incidents and standards | 12, 13, 14, 16 |
+| 6 | Study attacks (incl. hardware attacks), test your own lab, follow new incidents and standards | 12, 13, 14, 16, 18 |
 | 7 | PhD track: AI agents and multi-agent security | 11 |
 
 ## Build and run
