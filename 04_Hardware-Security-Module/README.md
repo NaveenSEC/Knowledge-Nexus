@@ -12,6 +12,7 @@ Hardware that protects keys and runs cryptography away from the main software: f
 | [OP-TEE](OP-TEE/) | Open-source TEE for Arm TrustZone | Notes + diagram |
 | [QTEE](QTEE/) | Qualcomm's TEE | Notes + diagram |
 | [HSM](HSM/) | Dedicated hardware security modules (automotive and data-centre) | Notes + diagram |
+| [Hardware-Deep-Dive](Hardware-Deep-Dive/) | **Hardware level:** anatomy of HSM / TEE / secure processors, MAC request flow, lifecycle, physical attacks; **RH850 ICU-S vs ICU-M** and **Qualcomm TrustZone/QTEE on SA8155P, SA8255P, SA8775P (Ride Flex)** compared | Deep dive + 11 diagrams |
 
 ## How they relate
 

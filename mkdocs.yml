@@ -127,6 +127,10 @@ nav:
       - OP-TEE: 04_Hardware-Security-Module/OP-TEE/README.md
       - QTEE: 04_Hardware-Security-Module/QTEE/README.md
       - HSM: 04_Hardware-Security-Module/HSM/README.md
+      - Hardware deep dive:
+          - 04_Hardware-Security-Module/Hardware-Deep-Dive/README.md
+          - RH850 ICU-S and ICU-M: 04_Hardware-Security-Module/Hardware-Deep-Dive/RH850-ICU-Hardware.md
+          - Qualcomm TrustZone and QTEE: 04_Hardware-Security-Module/Hardware-Deep-Dive/Qualcomm-QTEE-Hardware.md
   - Operating System:
       - 05_Operating-System/README.md
       - QNX:
