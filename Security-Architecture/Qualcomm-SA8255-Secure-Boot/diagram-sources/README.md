@@ -1,0 +1,3 @@
+# Diagram source
+
+`qc_secure_boot.html` → `../SA8255_Secure_Boot_Chain.png`. Edit the text, open the file in a browser to check it, then take a full-page screenshot at 2× scale (1020 px wide → 2040 px PNG) and save it over the PNG.

@@ -1,0 +1,23 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;margin-top:6px}
+.c{display:flex;align-items:stretch}
+.c .box{flex:1}
+.ar{width:26px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#666}
+.row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+</style></head><body>
+<h1>Qualcomm SA8255 secure boot · chain of trust</h1>
+<div class="sub">Generic Snapdragon automotive flow from public information · each stage verifies the next before running it</div>
+<div class="chain">
+ <div class="c"><div class="box red"><b>Hardware root of trust</b><span>Fuses (QFPROM): secure-boot enable + hash of the OEM root certificate</span></div><div class="ar">→</div></div>
+ <div class="c"><div class="box bei"><b>PBL (ROM)</b><span>Primary boot loader in mask ROM; cannot be changed</span></div><div class="ar">→</div></div>
+ <div class="c"><div class="box lav"><b>XBL</b><span>Extensible boot loader; checked against the fused OEM hash</span></div><div class="ar">→</div></div>
+ <div class="c"><div class="box lav"><b>Secure world + firmware</b><span>QTEE (TrustZone), hypervisor, subsystem firmware</span></div><div class="ar">→</div></div>
+ <div class="c"><div class="box grn" style="margin-right:0"><b>OS boot loader → OS</b><span>Loads and verifies the OS / VMs (e.g. QNX, Linux, Android)</span></div></div>
+</div>
+<div class="row2">
+ <div class="box wht"><b>Signed images</b><span>Each image has a hash table signed with an OEM key; the certificate chain ends at the root whose hash is fused</span></div>
+ <div class="box wht"><b>Anti-rollback</b><span>Version fuses stop older, vulnerable images from booting</span></div>
+ <div class="box wht"><b>After boot</b><span>Keys sealed to the secure boot state; QTEE provides key storage and attestation</span></div>
+</div>
+<div class="box red note"><span>Blowing the secure-boot fuses is permanent: from then on only images signed with the matching OEM key boot. Exact image names, fuse maps and tools are in Qualcomm's NDA documentation.</span></div>
+</body></html>

@@ -1,0 +1,19 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>RH850 secure boot · HSM checks the code before the application cores run</h1>
+<div class="sub">Generic flow for RH850 devices with an HSM core (e.g. ICU-M on RH850/U2x) · details depend on device and OEM configuration</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Reset · hardware boot</b><span>Device starts the HSM core first; the application cores are held in reset</span></div></div><div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>HSM firmware starts</b><span>Runs from protected HSM flash; loads reference values and keys from its secure storage</span></div></div><div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>Verify the bootloader</b><span>Compute CMAC or hash over the bootloader area; compare with the stored reference MAC, or check the signature with the stored public key</span></div></div><div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>Verify the application (all at once or in stages)</b><span>Check application blocks the same way; large images can be checked after start-up, in the background</span></div></div><div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>Release the application cores</b><span>Host starts the bootloader, then the application; HSM keeps serving crypto requests</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>Keep the host in reset, or start only a recovery bootloader; block keys tied to secure boot; record the failure</span></div>
+ <div class="box wht"><b>When reference values change</b><span>Only after an authenticated reflash (e.g. UDS 0x29 + signed image) does the HSM store new reference MACs</span></div>
+</div>
+</body></html>

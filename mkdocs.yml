@@ -70,7 +70,13 @@ validation:
 
 nav:
   - Home: index.md
-  - Security Architecture: Security-Architecture/README.md
+  - Security Architecture:
+      - Security-Architecture/README.md
+      - Diagnostic Sessions (0x27 / 0x29): Security-Architecture/Diagnostic-Sessions/README.md
+      - HSM Concept: Security-Architecture/HSM-Concept/README.md
+      - RH850 Secure Boot: Security-Architecture/RH850-Secure-Boot/README.md
+      - Qualcomm SA8255 Secure Boot: Security-Architecture/Qualcomm-SA8255-Secure-Boot/README.md
+      - Qualcomm SA8255 Secure JTAG: Security-Architecture/Qualcomm-SA8255-Secure-JTAG/README.md
   - AI Agents:
       - AI-Agents/README.md
       - AI Agents From Zero:

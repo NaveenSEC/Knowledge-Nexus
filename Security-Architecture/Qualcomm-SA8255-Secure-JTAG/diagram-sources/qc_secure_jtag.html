@@ -1,0 +1,20 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+.states{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch}
+.ar{display:flex;align-items:center;justify-content:center;font-size:24px;color:#666}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+</style></head><body>
+<h1>Qualcomm SA8255 secure JTAG · debug access lifecycle</h1>
+<div class="sub">Generic concept from public information · debug is closed by fuses and re-opened only by a signed, device-bound debug policy</div>
+<div class="states">
+ <div class="box grn"><b>Development</b><span>Secure boot not yet enforced; JTAG open for bring-up</span></div><div class="ar">→</div>
+ <div class="box lav"><b>Production (locked)</b><span>Secure-boot and debug-disable fuses blown; JTAG and secure-world debug closed</span></div><div class="ar">→</div>
+ <div class="box red"><b>Field return / analysis</b><span>Debug re-enabled only for one device by a signed debug policy</span></div>
+</div>
+<div class="row2">
+ <div class="box wht"><b>Signed debug policy</b><span>An image signed with the OEM key that lists which debug features to open and the serial numbers of allowed devices; checked during secure boot</span></div>
+ <div class="box wht"><b>Debug domains</b><span>Non-secure (OS), secure world (QTEE), and subsystems can be opened separately; secure-world debug stays closed unless explicitly allowed</span></div>
+ <div class="box wht"><b>Key protection</b><span>Opening debug changes the boot state, so keys sealed to the production state stay unavailable</span></div>
+ <div class="box wht"><b>Process</b><span>Requests are approved and logged; debug-policy signing keys live in an HSM, never on engineers' PCs</span></div>
+</div>
+<div class="box red note"><span>Fuse names, debug-policy formats and tools are in Qualcomm's NDA documentation; keep those details out of this public repository.</span></div>
+</body></html>

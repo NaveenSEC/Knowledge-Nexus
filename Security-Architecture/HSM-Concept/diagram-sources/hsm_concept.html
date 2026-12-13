@@ -1,0 +1,34 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+.wrap{display:grid;grid-template-columns:1fr 96px 1fr;align-items:stretch}
+.col{border:1.8px solid;border-radius:14px;padding:16px}
+.col h2{text-align:center;font-size:20px;margin-bottom:12px}
+.col .box{margin-bottom:10px}
+.mid{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;font-size:14px;color:#666;text-align:center}
+.line{width:100%;border-top:2px solid #666}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style></head><body>
+<h1>HSM concept · a separate secure core inside the microcontroller</h1>
+<div class="sub">The host runs the application; the HSM owns the keys and the crypto, and the host can only ask</div>
+<div class="wrap">
+ <div class="col" style="border-color:#5B4FC7;background:#FAFAFF">
+  <h2 style="color:#3B2F8F">Host (application cores)</h2>
+  <div class="box lav"><b>Application software</b><span>AUTOSAR stack, diagnostics, communication</span></div>
+  <div class="box lav"><b>Crypto driver / Csm</b><span>Sends job requests: "sign this", "verify this", "MAC this with key 5"</span></div>
+  <div class="box wht"><b>Host flash and RAM</b><span>Application code and data, readable by the host</span></div>
+  <div class="box red"><b>Never sees key values</b><span>Only key IDs and results</span></div>
+ </div>
+ <div class="mid"><div class="line"></div>requests<br>and results<br>(mailbox / shared RAM)<div class="line"></div></div>
+ <div class="col" style="border-color:#1F7A55;background:#F7FCFA">
+  <h2 style="color:#145A3E">HSM (secure core)</h2>
+  <div class="box grn"><b>HSM CPU and firmware</b><span>Runs its own firmware, starts before the host</span></div>
+  <div class="g2">
+   <div class="box grn"><b>Crypto engines</b><span>AES, CMAC, SHA, ECC / RSA</span></div>
+   <div class="box grn"><b>TRNG</b><span>True random numbers for keys and challenges</span></div>
+   <div class="box grn"><b>Key store</b><span>Secure flash / OTP, readable only by the HSM</span></div>
+   <div class="box grn"><b>Firewall</b><span>Host cannot access HSM memory or debug</span></div>
+  </div>
+  <div class="box grn"><b>Security services</b><span>Secure boot, secure flashing, SecOC MACs, key update, UDS 0x27 / 0x29, secure debug</span></div>
+ </div>
+</div>
+<div class="box bei note"><span>SHE (Secure Hardware Extension) is a small, fixed-function version of this idea: AES-128 keys with a fixed key-update protocol. A full HSM is programmable and adds asymmetric crypto and its own secure boot (EVITA light / medium / full).</span></div>
+</body></html>

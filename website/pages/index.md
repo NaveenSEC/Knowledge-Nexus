@@ -17,7 +17,7 @@ Use the search box (press <kbd>/</kbd>) to find anything across every topic.
 
     ---
 
-    UDS 0x29 authentication: ACR and APCE flows, with sequence diagrams.
+    UDS 0x27 / 0x29 diagnostic security, HSM concept, RH850 secure boot, Qualcomm SA8255 secure boot and secure JTAG.
 
     [:octicons-arrow-right-24: Open](Security-Architecture/README.md)
 

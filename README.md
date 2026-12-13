@@ -9,7 +9,11 @@ Every folder has its own README that explains what is inside and how to run it.
 
 | Area | Topic | What's inside | Status |
 |---|---|---|---|
-| [Security Architecture](Security-Architecture/) | | UDS 0x29 authentication (ACR, APCE), sequence and comparison diagrams | Notes + diagrams |
+| [Security Architecture](Security-Architecture/) | [Diagnostic Sessions](Security-Architecture/Diagnostic-Sessions/) | UDS 0x27 / 0x29 security, sequence and comparison diagrams | Notes + diagrams |
+| | [HSM Concept](Security-Architecture/HSM-Concept/) | How an HSM works inside an MCU | Overview |
+| | [RH850 Secure Boot](Security-Architecture/RH850-Secure-Boot/) | HSM-checked boot on Renesas RH850 | Overview |
+| | [Qualcomm SA8255 Secure Boot](Security-Architecture/Qualcomm-SA8255-Secure-Boot/) | Chain of trust on SA8255 | Overview |
+| | [Qualcomm SA8255 Secure JTAG](Security-Architecture/Qualcomm-SA8255-Secure-JTAG/) | Debug lock and signed unlock | Overview |
 | [AI Agents](AI-Agents/) | | LLM agents, multi-agent systems, attacks and defenses | 5 projects |
 | [Hardware Security Module](Hardware-Security-Module/) | [SHE](Hardware-Security-Module/SHE/) | SHE key update protocol M1–M5, Python + C99, with tests | Project |
 | | [TEE](Hardware-Security-Module/TEE/) | Trusted execution environments | To do |
@@ -31,6 +35,11 @@ Every folder has its own README that explains what is inside and how to run it.
 ```
 Knowledge-Nexus/
 ├── Security-Architecture/
+│   ├── Diagnostic-Sessions/
+│   ├── HSM-Concept/
+│   ├── RH850-Secure-Boot/
+│   ├── Qualcomm-SA8255-Secure-Boot/
+│   └── Qualcomm-SA8255-Secure-JTAG/
 ├── AI-Agents/
 ├── Hardware-Security-Module/
 │   ├── SHE/
