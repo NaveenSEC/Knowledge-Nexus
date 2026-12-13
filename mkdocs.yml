@@ -72,6 +72,11 @@ nav:
   - Home: index.md
   - Security Architecture:
       - Security-Architecture/README.md
+      - Security Concepts:
+          - Security-Architecture/Security-Concepts/README.md
+          - Secure Boot: Security-Architecture/Security-Concepts/Secure-Boot.md
+          - Secure JTAG: Security-Architecture/Security-Concepts/Secure-JTAG.md
+          - Root of Trust and Fuses: Security-Architecture/Security-Concepts/Root-of-Trust.md
       - Diagnostic Sessions (0x27 / 0x29): Security-Architecture/Diagnostic-Sessions/README.md
       - HSM Concept: Security-Architecture/HSM-Concept/README.md
       - RH850 Secure Boot: Security-Architecture/RH850-Secure-Boot/README.md

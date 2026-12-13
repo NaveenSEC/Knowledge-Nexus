@@ -26,6 +26,7 @@ The SA8255 is a Snapdragon automotive SoC. Secure boot builds a chain of trust f
 
 ## Related
 
+- [Concept page and comparison with other Qualcomm chips](../Security-Concepts/Secure-Boot.md)
 - [QTEE topic page](../../Hardware-Security-Module/QTEE/)
 - [SA8255 secure JTAG](../Qualcomm-SA8255-Secure-JTAG/)
 - [Android](../../Operating-System/Android/)

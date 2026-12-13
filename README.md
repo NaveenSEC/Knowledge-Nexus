@@ -9,7 +9,8 @@ Every folder has its own README that explains what is inside and how to run it.
 
 | Area | Topic | What's inside | Status |
 |---|---|---|---|
-| [Security Architecture](Security-Architecture/) | [Diagnostic Sessions](Security-Architecture/Diagnostic-Sessions/) | UDS 0x27 / 0x29 security, sequence and comparison diagrams | Notes + diagrams |
+| [Security Architecture](Security-Architecture/) | [Security Concepts](Security-Architecture/Security-Concepts/) | Secure boot, secure JTAG, root of trust: concept + Qualcomm chip comparison | Concept pages |
+| | [Diagnostic Sessions](Security-Architecture/Diagnostic-Sessions/) | UDS 0x27 / 0x29 security, sequence and comparison diagrams | Notes + diagrams |
 | | [HSM Concept](Security-Architecture/HSM-Concept/) | How an HSM works inside an MCU | Overview |
 | | [RH850 Secure Boot](Security-Architecture/RH850-Secure-Boot/) | HSM-checked boot on Renesas RH850 | Overview |
 | | [Qualcomm SA8255 Secure Boot](Security-Architecture/Qualcomm-SA8255-Secure-Boot/) | Chain of trust on SA8255 | Overview |
@@ -40,6 +41,7 @@ Every folder has its own README that explains what is inside and how to run it.
 ```
 Knowledge-Nexus/
 ├── Security-Architecture/
+│   ├── Security-Concepts/
 │   ├── Diagnostic-Sessions/
 │   ├── HSM-Concept/
 │   ├── RH850-Secure-Boot/

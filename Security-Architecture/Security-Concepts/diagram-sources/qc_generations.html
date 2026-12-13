@@ -1,0 +1,36 @@
+<html><head><link rel="stylesheet" href="style.css"><style>
+body{width:1280px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col{border:1.8px solid #C8C4BC;border-radius:14px;padding:14px;background:#FCFBF9}
+.col h2{text-align:center;font-size:19px;margin-bottom:4px}
+.col .y{text-align:center;font-size:14px;color:#666;margin-bottom:12px}
+.col .box{margin-bottom:6px}
+.dn{text-align:center;color:#777;font-size:18px;line-height:1;margin:2px 0 6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.facts{font-size:14.5px;line-height:1.5;color:#333;margin-top:10px;border-top:1px solid #ddd;padding-top:10px}
+.facts b{color:#222}
+</style></head><body>
+<h1>Qualcomm secure boot · how the design changed across generations</h1>
+<div class="sub">From Qualcomm's public "Secure Boot and Image Authentication" whitepapers (v1.0 2017, v2.0 2019, v3.0 2024) · which chip uses which generation is in the SecTools documentation</div>
+<div class="g">
+ <div class="col"><h2>Earlier design</h2><div class="y">whitepaper v1.0</div>
+  <div class="box bei"><b>PBL (ROM)</b><span>root of trust</span></div><div class="dn">↓</div>
+  <div class="box lav"><b>Boot loader chain</b><span>loads the next stages, including the TEE</span></div><div class="dn">↓</div>
+  <div class="box lav"><b>TEE + OS boot loader</b><span>TEE loaded later in a longer chain</span></div>
+  <div class="facts"><b>Signature:</b> RSA PKCS#1 v1.5<br><b>Metadata:</b> in the leaf certificate's OU fields<br><b>Chain:</b> 3 certificates recommended</div>
+ </div>
+ <div class="col"><h2>v2 design</h2><div class="y">whitepaper v2.0</div>
+  <div class="box bei"><b>PBL (ROM)</b><span>loads two images</span></div><div class="dn">↓</div>
+  <div class="split"><div class="box grn"><b>XBL_SEC</b><span>EL3 · boots the TEE, isolates TrustZone memory</span></div><div class="box lav"><b>XBL</b><span>EL1 · boots the rich OS side</span></div></div><div class="dn">↓</div>
+  <div class="box lav"><b>OS boot loader → OS</b><span>a compromised REE boot loader can't reach TEE data</span></div>
+  <div class="facts"><b>Signature:</b> RSA-PSS (ECDSA P-384 on some devices)<br><b>Metadata:</b> own field in the hash segment<br><b>Chain:</b> 2 or 3 certificates</div>
+ </div>
+ <div class="col"><h2>Latest design</h2><div class="y">whitepaper v3.0 · MBN v7</div>
+  <div class="box bei"><b>PBL (ROM)</b><span>loads two images</span></div><div class="dn">↓</div>
+  <div class="split"><div class="box red"><b>TME runtime</b><span>Trust Management Engine: SoC root of trust, fuses, keys</span></div><div class="box grn"><b>XBL-SC</b><span>monitor mode · replaces XBL and XBL_SEC · double-signed</span></div></div><div class="dn">↓</div>
+  <div class="box lav"><b>TEE, hypervisor, OS boot loader → OS</b><span>keys stay protected even if a less-trusted environment is breached</span></div>
+  <div class="facts"><b>Signature:</b> ECDSA P-384 on new devices<br><b>Metadata adds:</b> debug lock, development lifecycle, OEM root hash<br><b>Chain:</b> 2 certificates recommended minimum</div>
+ </div>
+</div>
+<div class="box wht note"><span>All generations: Qualcomm root checked against a value in ROM, OEM root checked against a hash in fuses (QFPROM) · anti-rollback version in image metadata · images can be bound to OEM ID, product ID and a device serial number</span></div>
+</body></html>

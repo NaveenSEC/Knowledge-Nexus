@@ -4,6 +4,7 @@ Security concepts, designs and features for automotive ECUs and SoCs.
 
 | Folder | Topic | Status |
 |---|---|---|
+| [Security-Concepts](Security-Concepts/) | One page per concept (secure boot, secure JTAG, root of trust), with how it differs across Qualcomm chips | Concept pages + diagram |
 | [Diagnostic-Sessions](Diagnostic-Sessions/) | UDS diagnostic security: Security Access (0x27) and Authentication (0x29), with sequence and comparison diagrams | Notes + 12 diagrams |
 | [HSM-Concept](HSM-Concept/) | How a hardware security module works inside a microcontroller | Overview + diagram |
 | [RH850-Secure-Boot](RH850-Secure-Boot/) | Secure boot on Renesas RH850 with the HSM core | Overview + diagram |
