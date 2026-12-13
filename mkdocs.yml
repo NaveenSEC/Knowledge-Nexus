@@ -207,4 +207,12 @@ nav:
       - 15_Arm-Profiles/README.md
       - Arm core internals: 15_Arm-Profiles/Arm-Core-Internals.md
   - NIST Cybersecurity: 16_NIST-Cybersecurity/README.md
+  - Automotive Convergent Unit:
+      - 17_Automotive-Convergent-Unit/README.md
+      - Architecture (QNX + Android + AUTOSAR): 17_Automotive-Convergent-Unit/01-Architecture.md
+      - OTA updates: 17_Automotive-Convergent-Unit/02-OTA.md
+      - Security of the unit: 17_Automotive-Convergent-Unit/03-Security.md
+      - Vehicle ECU placement: 17_Automotive-Convergent-Unit/04-Vehicle-ECU-Placement.md
+      - Five OEMs compared: 17_Automotive-Convergent-Unit/05-OEM-Comparison.md
+      - Best practices: 17_Automotive-Convergent-Unit/06-Best-Practices.md
   - Development hints: Development-Hints.md
