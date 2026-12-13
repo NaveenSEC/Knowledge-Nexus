@@ -52,7 +52,7 @@ Two Raspberry Pi 4 Model B boards (QNX, and hardened Linux + CAN/UDS tester), OP
 | [New Trends](14_New-Trends/) | [New Trends](14_New-Trends/) | • Post-quantum migration, AI agent security<br>• Confidential computing, SBOMs, UN R155/R156 | Notes + diagram |
 | [Arm Profiles](15_Arm-Profiles/) | [Arm Profiles](15_Arm-Profiles/) | • [A, R, M profiles: how they work, use cases, suppliers](15_Arm-Profiles/README.md)<br>• [Core internals + what to check on Pi 4, QCS6490, STM32 IoT Discovery](15_Arm-Profiles/Arm-Core-Internals.md) | Notes + diagrams |
 | [NIST Cybersecurity](16_NIST-Cybersecurity/) | [NIST publications](16_NIST-Cybersecurity/) | • 63 NIST FIPS / SP / IR documents with status (Dec 2026) and key takeaways<br>• PQC (FIPS 203–207, IR 8547), crypto modes, RNG (SP 800-90A/B/C), firmware, IoT, CSF 2.0, AI | Table + map |
-| [Automotive IVI Unit](17_Automotive-Convergent-Unit/) | [Infotainment + Cluster + ADAS in one box](17_Automotive-Convergent-Unit/) | • [Architecture](17_Automotive-Convergent-Unit/01-Architecture.md): QNX Hypervisor host, Android Automotive guest, AUTOSAR on the safety MCU<br>• [OTA](17_Automotive-Convergent-Unit/02-OTA.md): Uptane, A/B, UDS flashing, R156 / AIS-190<br>• [Security](17_Automotive-Convergent-Unit/03-Security.md): TARA, isolation, secure boot, SecOC, IDS<br>• [ECU placement](17_Automotive-Convergent-Unit/04-Vehicle-ECU-Placement.md): distributed → domain → zonal<br>• [5 OEMs](17_Automotive-Convergent-Unit/05-OEM-Comparison.md): Mercedes, BYD, Toyota, Tesla, Mahindra<br>• [Best practices](17_Automotive-Convergent-Unit/06-Best-Practices.md) | Guide + diagrams |
+| [Automotive IVI Unit](17_Automotive-IVI-Unit/) | [Infotainment + Cluster + ADAS in one box](17_Automotive-IVI-Unit/) | • [Architecture](17_Automotive-IVI-Unit/01-Architecture.md): QNX Hypervisor host, Android Automotive guest, AUTOSAR on the safety MCU<br>• [OTA](17_Automotive-IVI-Unit/02-OTA.md): Uptane, A/B, UDS flashing, R156 / AIS-190<br>• [Security](17_Automotive-IVI-Unit/03-Security.md): TARA, isolation, secure boot, SecOC, IDS<br>• [ECU placement](17_Automotive-IVI-Unit/04-Vehicle-ECU-Placement.md): distributed → domain → zonal<br>• [5 OEMs](17_Automotive-IVI-Unit/05-OEM-Comparison.md): Mercedes, BYD, Toyota, Tesla, Mahindra<br>• [Best practices](17_Automotive-IVI-Unit/06-Best-Practices.md) | Guide + diagrams |
 
 ## Build all C/C++ projects
 
@@ -114,7 +114,7 @@ Knowledge-Nexus/
 ├── 14_New-Trends/
 ├── 15_Arm-Profiles/
 ├── 16_NIST-Cybersecurity/
-├── 17_Automotive-Convergent-Unit/
+├── 17_Automotive-IVI-Unit/
 └── 99_website/           ← builds the MkDocs website (prepare.py + site-only pages)
 ```
 

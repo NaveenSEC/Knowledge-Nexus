@@ -151,7 +151,7 @@ Use the search box (press <kbd>/</kbd>) to find anything across every topic.
 
     Infotainment + cluster + ADAS in one box: QNX Hypervisor with Android on top, AUTOSAR on the MCU, OTA, security, ECU placement and five OEMs compared.
 
-    [:octicons-arrow-right-24: Open](17_Automotive-Convergent-Unit/README.md)
+    [:octicons-arrow-right-24: Open](17_Automotive-IVI-Unit/README.md)
 
 </div>
 
