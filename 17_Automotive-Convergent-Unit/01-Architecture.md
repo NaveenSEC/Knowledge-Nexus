@@ -49,6 +49,174 @@ flowchart TB
 
 Example of a mixed-criticality SoC in production: Qualcomm's **Snapdragon Ride Flex** lets cockpit and automated-driving functions share one chip, and Qualcomm says it is commercialised for cockpit + ADAS integration. Its partners claim **25–50 % cost saving** compared with two separate SoCs. BYD's 2026 Xuanji 2.0 central platform goes further and also merges electric-propulsion control (see [OEM comparison](05-OEM-Comparison.md)).
 
+### 1.1.1 Automotive Ethernet backbone: to TCU, zonal controllers and ADAS sensors
+
+```mermaid
+flowchart LR
+    subgraph IVI["IVI unit"]
+        direction TB
+        MAC["SoC Ethernet MACs<br/>(RGMII / SGMII / USXGMII)"] --> SWI["Automotive Ethernet switch<br/>TSN, VLAN, ACL, MACsec,<br/>gPTP time master"]
+        MCUE["Safety MCU MAC"] --> SWI
+        SWI --> PHY1["PHY 1000BASE-T1"]
+        SWI --> PHY2["PHY 100BASE-T1"]
+        SWI --> PHY3["PHY 2.5/5/10GBASE-T1<br/>(multi-gig)"]
+        SWI --> PHY4["PHY 10BASE-T1S<br/>(multidrop)"]
+    end
+    PHY1 -- "1 pair UTP, H-MTD / MATEnet connector" --> TCU
+    PHY2 --> ZON
+    PHY3 --> ADAS
+    PHY4 --> SMALL["Small nodes on one shared pair<br/>(lights, sensors, actuators)"]
+    subgraph TCU["TCU (telematics)"]
+        direction TB
+        T1["4G/5G modem + SIM/eSIM"] --- T2["App processor + HSM"]
+        T2 --- T3["GNSS, eCall, V2X radio"]
+    end
+    subgraph ZON["Zonal controller (×2–4)"]
+        direction TB
+        Z1["Ethernet PHY/switch"] --- Z2["MCU with HSM<br/>(AUTOSAR Classic)"]
+        Z2 --- Z3["CAN-FD / LIN transceivers"]
+        Z2 --- Z4["Smart fuses (eFuse), high-side drivers"]
+    end
+    subgraph ADAS["ADAS sensors / controller"]
+        direction TB
+        A1["Lidar (Ethernet)"]
+        A2["Imaging radar (Ethernet)"]
+        A3["ADAS domain controller<br/>(if not inside the IVI unit)"]
+    end
+```
+
+| Block | Typical parts (public examples) | Job |
+|---|---|---|
+| **Ethernet switch** | NXP SJA1110, Marvell 88Q5xxx/88Q6xxx, Broadcom BCM8956x, Microchip LAN937x | Forward frames between ports, **VLANs**, ACLs, TSN scheduling, **MACsec** on supported ports, port mirroring for IDS |
+| **PHYs** | 100BASE-T1, 1000BASE-T1 (one twisted pair), 2.5/5/10GBASE-T1 multi-gig for cameras/lidar, **10BASE-T1S** multidrop replacing CAN on small nodes | Electrical link over unshielded single-pair cable |
+| **Time sync** | gPTP (IEEE 802.1AS) | Common clock for sensor fusion and logging |
+| **TCU** | 5G modem, eSIM, GNSS, eCall, V2X, own HSM | Only cellular link to the cloud |
+| **Zonal controller** | MCU with Ethernet + CAN-FD/LIN + eFuses | Powers and controls everything in its zone; converts Ethernet ↔ CAN/LIN |
+
+**Security of this block**
+
+| Threat | Protection |
+|---|---|
+| Compromised TCU sends frames to the vehicle | **VLAN separation**, switch **ACLs** (allow only listed MAC/IP/ports from the TCU), firewall in the IVI unit, rate limits |
+| Sniffing or injecting on a cable (physical tap) | **MACsec** (IEEE 802.1AE, GCM-AES) with MKA keys from the HSM on links that cross the cabin |
+| Spoofed SOME/IP services or service discovery | SOME/IP-SD restrictions, **SecOC** or TLS on critical services, IAM in AUTOSAR Adaptive |
+| Fake time (gPTP) to confuse sensor fusion | Restrict grandmaster ports, monitor offsets; authenticated PTP where supported |
+| Switch reconfigured by malware | Switch firmware **secure boot**, configuration locked after startup, management interface only from the safety MCU |
+| Unused port used as entry | Disable unused ports and PHYs; IDS on mirrored traffic |
+
+### 1.1.2 Displays: cluster, centre display, HUD, passenger display
+
+```mermaid
+flowchart LR
+    subgraph IVI["IVI unit"]
+        direction TB
+        GPUD["GPU + display processor (DPU)<br/>composes layers per display"] --> OUTS["Video outputs<br/>MIPI DSI / eDP / DP"]
+        OUTS --> SER["SerDes serializers<br/>(FPD-Link / GMSL / ASA Motion Link / MIPI A-PHY)"]
+        SAFE["Safety monitor<br/>(CRC of telltale area,<br/>frozen-frame check)"] -.-> GPUD
+    end
+    SER -- "coax or STP, Gbit/s video +<br/>back-channel (I²C, GPIO, touch)" --> DES1
+    SER --> DES2
+    SER --> DES3
+    SER --> DES4
+    subgraph CL["Instrument cluster display"]
+        DES1["Deserializer"] --> TC1["Timing controller (TCON)"] --> P1["LCD / OLED panel + backlight"]
+    end
+    subgraph CD["Centre display"]
+        DES2["Deserializer"] --> TC2["TCON"] --> P2["Panel"]
+        TOUCH["Touch controller"] -- "touch data over back-channel" --> DES2
+    end
+    subgraph HUD["Head-up display"]
+        DES3["Deserializer"] --> PGU["Picture generation unit<br/>(TFT / DLP / laser) + mirrors"]
+    end
+    subgraph PD["Passenger / rear display"]
+        DES4["Deserializer"] --> TC4["TCON"] --> P4["Panel"]
+    end
+```
+
+| Block | Typical parts (public examples) | Job |
+|---|---|---|
+| **GPU + DPU** in the SoC | Part of the SoC | Renders cluster (QNX host) and IVI (Android) layers; hypervisor gives the cluster priority |
+| **SerDes** | TI **FPD-Link** III/IV, ADI **GMSL2/GMSL3**, open standards **ASA Motion Link** and **MIPI A-PHY** | Carries uncompressed video several metres over one coax, plus a low-speed back-channel |
+| **Display module** | Deserializer, TCON, panel, backlight driver, small MCU, touch controller | Shows the image, returns touch and diagnostics |
+| **HUD** | Picture generation unit, mirrors, sometimes AR warping in the SoC | Projects speed and ADAS info into the windscreen |
+
+**Security and safety of this block**
+
+| Threat | Protection |
+|---|---|
+| Wrong or frozen speed / missing warning on the cluster | **Safety monitor**: CRC over telltale and speed regions, frozen-frame and timeout detection (in the DPU, SerDes or display), fallback telltales; this is mainly an **ISO 26262** requirement |
+| Video injected on the SerDes cable (fake image) | Link-layer **authentication/encryption** where the SerDes supports it (newer ASA Motion Link and MIPI A-PHY security options; HDCP on some links for content protection); otherwise detect via the safety CRC |
+| Back-channel abuse (I²C/GPIO tunnelled to the display module) | Allow-list of I²C addresses and registers in the serializer, no flashing of display firmware over the back-channel without authentication |
+| Malicious display/touch firmware | **Secure boot** and signed updates for the display MCU; validate touch coordinates and rates in the SoC |
+| Android drawing over the cluster area | Hypervisor/DPU assigns the **cluster layer to the QNX host only**; Android has no access to that display pipeline |
+| Distraction | UX restrictions while driving on the centre/passenger displays |
+
+### 1.1.3 Cameras and radar: ADAS, surround view, driver monitoring (DMS)
+
+```mermaid
+flowchart LR
+    subgraph CAMS["Cameras (front, surround, rear, cabin)"]
+        direction TB
+        IS["Image sensor<br/>(e.g. 8 MP front, 3 MP surround)"] --> CSER["Serializer<br/>(+ power over coax)"]
+        IRL["IR LEDs (DMS / OMS)"] -.-> IS
+    end
+    subgraph IVI["IVI unit"]
+        direction TB
+        QDES["Quad deserializer hub"] --> CSI["MIPI CSI-2 into SoC"]
+        CSI --> ISP["ISP (debayer, HDR, tone mapping)"]
+        ISP --> NPU["NPU / DSP perception<br/>(lanes, objects, driver gaze)"]
+        ISP --> SV["Surround view / rear camera<br/>(QNX host, early boot)"]
+        NPU --> FUS["Sensor fusion + planning"]
+        ETHIN["Ethernet / CAN-FD input"] --> FUS
+    end
+    CSER -- "coax: video down,<br/>control + power up" --> QDES
+    subgraph RAD["Radars (front + 4 corners)"]
+        direction TB
+        MMIC["77 GHz radar MMIC / transceiver"] --> RPROC["Radar processor<br/>(FFT, detection, tracking)"]
+    end
+    RPROC -- "object list over CAN-FD,<br/>or raw data over Ethernet" --> ETHIN
+    subgraph OTH["Other sensors"]
+        LID["Lidar (Ethernet)"]
+        USS["Ultrasonic park sensors<br/>(via park ECU / LIN / DSI3)"]
+    end
+    LID --> ETHIN
+    USS --> ETHIN
+```
+
+| Block | Typical parts (public examples) | Job |
+|---|---|---|
+| **Camera module** | Image sensor (Sony, onsemi, OmniVision), lens, serializer, power-over-coax | Front ADAS camera, 4 surround-view cameras, rear camera, cabin **DMS/OMS** IR camera |
+| **Deserializer hub** | Quad GMSL/FPD-Link deserializers | Brings up to 4 cameras into one MIPI CSI-2 port; sends control (I²C) back to the cameras |
+| **ISP + NPU** | In the SoC | Image processing, neural-network perception |
+| **Radar** | 77 GHz MMIC (TI, NXP, Infineon) + radar processor | Distance and speed of objects; works in rain and darkness |
+| **Lidar, ultrasonic** | Ethernet lidar; ultrasonic via park ECU | 3D shape; close-range parking |
+
+**Security of this block**
+
+| Threat | Protection |
+|---|---|
+| Fake or replayed camera video on the coax (man in the middle) | **Camera stream authentication**: MIPI's automotive security framework (camera service extensions with end-to-end integrity) or SerDes link security where supported; frame counters + timestamps; cross-check with radar/lidar in fusion |
+| Camera control abuse over the back-channel (change exposure, reflash sensor) | Restrict I²C commands in the deserializer/serializer, authenticated control (MIPI CCISE-style), signed camera firmware |
+| Radar messages spoofed on CAN-FD | **SecOC** on radar object lists; plausibility against camera |
+| Physical attacks on perception (adversarial patches, radar jamming, laser on lidar) | Not solvable by crypto: **sensor fusion**, redundancy, plausibility, degrade gracefully and warn the driver |
+| Privacy: cabin camera (DMS) images leaving the car | Process on-device, don't store or upload images, encrypt any stored data, clear user consent |
+| Rear camera must work even if Android is compromised | Rear/surround view runs in the **QNX host**, starts before Android ([boot sequence](#14-boot-sequence-why-the-cluster-comes-up-before-android)) |
+
+### 1.1.4 CAN-FD / LIN side (for completeness)
+
+```mermaid
+flowchart LR
+    MCU["Safety MCU<br/>(CAN-FD controllers + HSM)"] --> TR1["CAN-FD / CAN SIC transceiver"] -- "twisted pair, 2–5 Mbit/s" --> B1["Body / chassis / powertrain ECUs"]
+    MCU --> TR2["LIN transceiver"] -- "single wire, 20 kbit/s" --> B2["Switches, sensors, motors"]
+    MCU --> TR3["CAN XL transceiver (newer)"] -- "up to ~20 Mbit/s" --> B3["Zonal / high-rate nodes"]
+```
+
+| Threat | Protection |
+|---|---|
+| Frame injection or replay on CAN | **SecOC** (AES-CMAC + freshness), IDS (IdsM) on the MCU, gateway filtering |
+| Eavesdropping on CAN XL | **CANsec** (link-layer authentication/encryption for CAN XL) |
+| LIN abuse | LIN has no security: keep LIN nodes non-critical, validate in the master |
+
 ## 1.2 Software stack: QNX host with Android on top
 
 ```mermaid

@@ -28,7 +28,7 @@ flowchart LR
 
 | # | Page | What you learn |
 |---|---|---|
-| 1 | [Architecture](01-Architecture.md) | Hardware blocks, **QNX Hypervisor with Android on top**, **AUTOSAR on the MCU**, boot order, inter-VM communication, networks |
+| 1 | [Architecture](01-Architecture.md) | Hardware blocks (incl. **Ethernet backbone, displays, cameras/radar, CAN/LIN** with their security), **QNX Hypervisor with Android on top**, **AUTOSAR on the MCU**, boot order, inter-VM communication, networks |
 | 2 | [OTA updates](02-OTA.md) | End-to-end OTA: backend, Uptane, TCU, update master, A/B partitions, MCU flashing via UDS, rollback, UN R156 / ISO 24089 / AIS-190 |
 | 3 | [Security of the IVI unit](03-Security.md) | Threats (TARA), security measures layer by layer: secure boot, hypervisor isolation, Android and QNX hardening, MCU HSM, firewall, IDS, keys |
 | 4 | [Vehicle ECU placement and security](04-Vehicle-ECU-Placement.md) | Where ECUs sit in a car, distributed → domain → zonal, networks, gateway, security measures per layer |
