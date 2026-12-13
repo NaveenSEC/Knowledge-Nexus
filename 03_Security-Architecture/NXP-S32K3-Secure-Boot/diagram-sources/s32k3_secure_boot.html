@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>NXP S32K3 secure boot · SBAF on HSE_B, basic or advanced secure boot</h1>
+<div class="sub">From public NXP AN13465 (S32K3xx Secure Boot) and HSE training material</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Reset · SBAF on HSE_B</b><span>Secure Boot Assist Flash initialises the system and parses the IVT</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>Choose the mode</b><span>Basic Secure Boot (one app core, GMAC with a key derived from the ADKP) or Advanced Secure Boot (SMR/CR tables)</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>Verify the application</b><span>Basic: GMAC tag over the app; Advanced: each SMR verified with installed keys, CR table decides the core start</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>Optional A/B swap</b><span>Two application images; HSE can switch active partition for OTA</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>Application core runs</b><span>HSE firmware serves AES, CMAC, ECC, key storage, TRNG to the host</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>Application core not started (or alternative image); HSE status attributes report SMR/core boot status</span></div>
+ <div class="box wht"><b>Firmware install</b><span>HSE firmware itself is installed/updated encrypted and authenticated by HSE</span></div>
+</div>
+</body></html>

@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>NXP i.MX secure boot · ROM verifies signed images against the SRK hash in fuses</h1>
+<div class="sub">From public U-Boot / NXP documentation (HAB, AHAB, Code Signing Tool) · ⛔ closing the device is permanent</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Reset · Boot ROM</b><span>Reads fuses: SRK (Super Root Key) hash, security configuration (open / closed)</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>Verify the first image</b><span>HAB: Command Sequence File (CSF) with signatures over U-Boot SPL; AHAB: signed container checked by SECO / ELE</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>SPL / U-Boot verifies next stages</b><span>TF-A, OP-TEE and U-Boot proper, then a signed FIT or container with the kernel</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>Close the device ⛔</b><span>Burn the SRK hash, then set the &#x27;closed&#x27; security configuration so unsigned images are rejected</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>OS runs</b><span>OP-TEE, dm-verity / signed rootfs; revoke SRKs if a key is compromised</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>Closed device refuses the image; HAB/AHAB event log shows why (check it before closing!)</span></div>
+ <div class="box wht"><b>Test first</b><span>On an open device, HAB/AHAB report events without blocking: fix all events before closing</span></div>
+</div>
+</body></html>

@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>Qualcomm QCS6490 secure boot · from fused PK hash to signed Linux</h1>
+<div class="sub">From public Qualcomm Linux / Dragonwing documentation · ⛔ fuse blowing is permanent; practise on a board you can afford to lock</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Generate keys and sign images</b><span>Root CA → attestation chain; SecTools v2 signs every firmware image with OEM ID / product ID and anti-rollback version</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>Generate the fuse blower image</b><span>Contains the SHA-384 of the OEM root certificate and the secure-boot enable bits</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>Flash signed images, then blow fuses ⛔</b><span>From now on PBL accepts only images whose chain ends at the fused hash</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>Boot: PBL → XBL → TZ / hyp → UEFI</b><span>Each stage verifies the next; optional UEFI Secure Boot verifies systemd-boot / UKI kernel</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>Verify on the board</b><span>Read secure-boot state and check that an unsigned image is refused (see the Dragon Q6A pages)</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>Device stops in the boot chain; a wrongly fused board may be permanently unbootable</span></div>
+ <div class="box wht"><b>Lab rule</b><span>Use only public example values (OEM ID `0x1`, product ID `0xabcd`) in notes; never commit real keys</span></div>
+</div>
+</body></html>

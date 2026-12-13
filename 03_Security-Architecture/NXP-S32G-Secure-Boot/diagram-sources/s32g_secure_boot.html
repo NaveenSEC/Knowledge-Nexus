@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>NXP S32G secure boot · HSE core verifies Secure Memory Regions before releasing M7 / A53 cores</h1>
+<div class="sub">From public NXP application notes (AN13456, S32G boot material) and community docs · HSE firmware reference is under NXP secure access</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Reset · BootROM on the HSE M7</b><span>Only the HSE core runs; BootROM reads the IVT (image vector table) from flash</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>BOOT_SEQ = 1 → start HSE firmware</b><span>Secure boot: BootROM hands control to the HSE firmware instead of directly to customer code</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>HSE verifies SMRs linked in the CR table</b><span>Secure Memory Regions (bootloader, app) are verified with installed keys; the Core Reset table says which core to start with which SMRs</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>Release the selected core</b><span>M7_0 or A53_0 starts from the verified image; further SMRs can be verified on demand (e.g. A53 TF-A / Linux FIP)</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>A53 chain</b><span>TF-A → U-Boot → Linux with its own signature checks; HSE provides crypto and key services at runtime</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>The core linked to the failing SMR is not released (or an alternative backup image is used); status readable from HSE attributes</span></div>
+ <div class="box wht"><b>Configuration once</b><span>SMR and CR entries are installed once (authorised); afterwards the device boots securely on every reset</span></div>
+</div>
+</body></html>

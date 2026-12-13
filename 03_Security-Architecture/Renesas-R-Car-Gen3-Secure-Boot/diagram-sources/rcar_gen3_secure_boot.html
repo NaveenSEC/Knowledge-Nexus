@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>Renesas R-Car Gen3 secure boot · boot ROM → TF-A → OP-TEE → U-Boot → OS</h1>
+<div class="sub">Generic flow from public TF-A / Renesas material · the exact loaders and key formats depend on the device and the Renesas security package</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Reset · boot ROM</b><span>Reads the secure-boot mode and the root-key reference from OTP</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>Boot ROM verifies the first loader</b><span>Signature check of the initial program loader / TF-A BL2 with the OTP-anchored key</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>BL2 verifies BL31, BL32 and BL33</b><span>TF-A secure monitor (BL31), OP-TEE (BL32) and U-Boot (BL33), using TF-A trusted board boot certificates</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>U-Boot verifies the OS</b><span>Signed FIT image (kernel + DTB), or the hypervisor / QNX IFS</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>OS runs</b><span>OP-TEE provides secure storage and key services; dm-verity for the root file system</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>Stop in the failing stage; boot a recovery image only if it is signed</span></div>
+ <div class="box wht"><b>Real-time side</b><span>The Cortex-R7 / RH850 companion firmware needs its own verification path</span></div>
+</div>
+</body></html>

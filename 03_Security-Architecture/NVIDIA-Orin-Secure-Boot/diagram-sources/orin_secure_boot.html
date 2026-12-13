@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>NVIDIA Orin secure boot · BootROM → MB1 → MB2 → UEFI, PKC hash and SBK in fuses</h1>
+<div class="sub">From public NVIDIA Jetson Linux documentation (Orin) · DRIVE OS details differ · ⛔ fuse burning is permanent</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Prepare keys and fuses</b><span>PKC key pair (RSA-3K, ECDSA P-256 / P-521), optional SBK (AES) and OEM K1/K2; burn fuses with the factory provisioning tool ⛔</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>Reset · BootROM verifies BCT and MB1</b><span>Public key checked against the fused SHA-512 hash; images decrypted with SBK if used</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>MB1 → MB2 verify the next stages</b><span>Firmware for BPMP and other processors, TF-A BL31, OP-TEE</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>UEFI and UEFI Secure Boot</b><span>UEFI verifies kernel, initrd and DTB (PK / KEK / db); optional payload encryption via OP-TEE</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>OS runs</b><span>OP-TEE trusted apps use keys from the EKB (encrypted key blob) unlocked with OEM K1/K2</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>Boot stops; revoked PKC keys (extra fused hashes) refuse old signatures</span></div>
+ <div class="box wht"><b>Revocation</b><span>Additional fused public-key hashes allow switching to a backup key if one is compromised</span></div>
+</div>
+</body></html>

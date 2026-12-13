@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>Qualcomm SA8295P secure boot · one chain of trust for many VMs and firmware images</h1>
+<div class="sub">Generic Qualcomm automotive boot chain (public, high level) · details depend on the software release and OEM configuration</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Reset · PBL in mask ROM</b><span>Reads fuses: secure-boot enable, OEM root-cert hash, anti-rollback, debug-disable</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>PBL verifies XBL</b><span>Certificate chain anchored in the fused hash; signed hash table; per-segment hashes</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>XBL verifies QTEE, hypervisor and subsystem firmware</b><span>Secure world, hypervisor, GPU/NPU/DSP/audio/display firmware, each signed and versioned</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>Hypervisor starts verified VMs</b><span>QNX host (cluster, rear camera) first; Android Automotive guest with Android Verified Boot; optional Linux guest</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>Runtime protection</b><span>QTEE holds keys; inline crypto engine encrypts UFS user data; dm-verity keeps system partitions read-only</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>Stop the boot (or the failing VM); fall back to the other A/B slot if available; secured EDL only</span></div>
+ <div class="box wht"><b>Keys and boot state</b><span>Keys sealed in QTEE are released only when the device booted in its secure production state</span></div>
+</div>
+</body></html>

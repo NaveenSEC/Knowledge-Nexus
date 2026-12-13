@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>Qualcomm SA8775P-class secure boot · fused chain of trust, then UEFI Secure Boot for Linux</h1>
+<div class="sub">Based on public Qualcomm Linux documentation for the IQ-9075 / QCS9075 / QCS9100 family · automotive releases differ in detail</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Reset · PBL in mask ROM</b><span>Fuses: secure-boot enable, OEM root-cert hash, OEM ID / product ID, anti-rollback</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>PBL verifies XBL and firmware</b><span>Signed images (SecTools signing in the build); certificate chain ends at the fused hash</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>XBL verifies TZ / hypervisor / UEFI</b><span>Secure world, hypervisor, UEFI firmware, safety and subsystem firmware</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>UEFI Secure Boot (Linux)</b><span>PK / KEK / db / dbx variables; UEFI verifies the signed kernel image (e.g. UKI) before booting</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>OS and safety partitions run</b><span>Linux / QNX / Android; mixed-criticality workloads separated by hypervisor and firewalls</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>Boot stops at the failing stage; UEFI refuses unsigned kernels; secured download mode only</span></div>
+ <div class="box wht"><b>Two layers of secure boot</b><span>Qualcomm fuse-based secure boot protects firmware; UEFI Secure Boot (not enabled by default in Qualcomm Linux) protects the OS loader and kernel</span></div>
+</div>
+</body></html>

@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>Qualcomm SA8155P secure boot · fused root of trust, each stage verifies the next</h1>
+<div class="sub">Generic Qualcomm automotive boot chain (public, high level) · exact images and order depend on the software release and OEM configuration</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Reset · PBL in mask ROM</b><span>Primary boot loader reads the QFPROM fuses: secure-boot enable, OEM root-certificate hash, anti-rollback versions</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>PBL verifies XBL</b><span>X.509 certificate chain → root cert hash must match the fuse → signature over the hash table → hash of every segment</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>XBL verifies the secure world and firmware</b><span>QTEE (TrustZone), hypervisor, AOP / power firmware, DSP and other subsystem images; each is signed and version-checked</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>Hypervisor and OS loaders verify the guests</b><span>QNX IFS for cluster/host, Android boot images (Android Verified Boot), Linux images</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>Guests run</b><span>Android with AVB + dm-verity; QNX with signed IFS; keys stay in QTEE</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>Boot stops; the device can only enter the emergency download mode (EDL), which on a secured device accepts only an OEM-signed programmer</span></div>
+ <div class="box wht"><b>Irreversible</b><span>Blowing the secure-boot and root-hash fuses is permanent ⛔: from then on only images signed with the matching OEM key boot</span></div>
+</div>
+</body></html>

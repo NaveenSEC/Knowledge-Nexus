@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>Infineon AURIX TC3xx secure boot · HSM checks the TriCore software</h1>
+<div class="sub">Generic flow (public Infineon material and HSM firmware vendors) · exact behaviour depends on the HSM firmware (e.g. ETAS CycurHSM, Vector MICROSAR HSM, wolfHSM) and configuration</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Reset · start-up software (SSW)</b><span>Firmware in ROM evaluates the user configuration blocks (UCB): boot mode, protections, whether the HSM starts first</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>HSM boots from protected flash</b><span>HSM firmware loads keys and reference values from HSM-only memory</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>HSM verifies the TriCore bootloader</b><span>CMAC with a secret key, or ECDSA-256 signature with SHA-256 using the hardware accelerators</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>Application checked (at start or in background)</b><span>Large applications verified in blocks to meet the start-up time budget</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>TriCore cores run</b><span>HSM keeps serving crypto (SecOC CMAC, key storage, TRNG) through the HSM bridge</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>HSM holds the TriCore cores in reset, or lets only a recovery bootloader run; keys tied to secure boot stay locked</span></div>
+ <div class="box wht"><b>Debug</b><span>Debug access (OCDS) can be locked with a password in the UCBs; the HSM has its own debug lock</span></div>
+</div>
+</body></html>

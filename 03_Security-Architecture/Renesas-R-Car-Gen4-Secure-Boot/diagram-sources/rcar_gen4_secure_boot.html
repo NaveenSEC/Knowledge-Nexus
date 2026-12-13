@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>Renesas R-Car Gen4 secure boot · ICUMX security CPU first, then real-time and application cores</h1>
+<div class="sub">Generic flow from public Renesas, Zephyr and TF-A material · device-specific details are in Renesas security packages</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Reset · ICUMX boots first</b><span>Security CPU runs its ROM/firmware; application and real-time cores wait</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>ICUMX verifies the loaders</b><span>Checks the initial program loader and real-time-core firmware against keys/references in secure storage</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>Real-time cores start</b><span>Safety / gateway firmware (S4: CAN-FD, TSN switch) runs early under ASIL D</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>Application cores: TF-A BL31 → U-Boot / hypervisor</b><span>Signed images for the Cortex-A55 / A76 side; OP-TEE on S4 for Linux</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>Runtime security</b><span>ICUMX/ICUMH serve crypto and keys; SHIP-S / AES accelerators for network crypto (S4); firewall IP isolates masters</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>ICUMX keeps the failing cores in reset or starts only a recovery image; event recorded</span></div>
+ <div class="box wht"><b>Gateway use</b><span>On S4, secure boot protects the device that routes CAN-FD and Ethernet: a compromise there reaches the whole vehicle network</span></div>
+</div>
+</body></html>

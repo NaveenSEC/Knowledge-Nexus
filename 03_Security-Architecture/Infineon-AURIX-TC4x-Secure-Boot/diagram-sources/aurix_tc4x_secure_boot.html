@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;margin-bottom:8px}
+.n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.arr{margin-left:21px;height:16px;border-left:2px solid #888}
+.box{text-align:left}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+</style></head><body>
+<h1>Infineon AURIX TC4x secure boot · CSRM root of trust, CSS for fast crypto, A/B swap for OTA</h1>
+<div class="sub">Generic flow from public Infineon, ETAS, Vector and wolfSSL material · details depend on the HSM firmware and configuration</div>
+<div class="step"><div class="n" style="background:#7A7A7A">1</div><div class="box bei"><b>Reset · start-up software</b><span>Evaluates configuration and starts the CSRM</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">2</div><div class="box grn"><b>CSRM boots (root of trust)</b><span>CSRM firmware with dedicated memory loads keys and reference values</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">3</div><div class="box grn"><b>CSRM verifies the active software bank</b><span>Signature / MAC check of bootloader and application in the active A/B partition</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#1F7A55">4</div><div class="box grn"><b>Release TriCore cores</b><span>Cores start; CSRM hands session keys to the CSS for high-rate crypto</span></div></div>
+<div class="arr"></div>
+<div class="step"><div class="n" style="background:#5B4FC7">5</div><div class="box lav"><b>Runtime</b><span>CSS accelerates SecOC / MACsec-class traffic; CSRM manages keys; virtual instances with their own access rights and ASIL levels</span></div></div>
+<div class="fail">
+ <div class="box red"><b>If a check fails</b><span>Stay on / swap back to the last good A/B bank; keep cores in reset; report the event</span></div>
+ <div class="box wht"><b>SOTA</b><span>Optimised A/B swap partitioning supports zero-downtime software updates over the air</span></div>
+</div>
+</body></html>

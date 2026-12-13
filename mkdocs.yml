@@ -103,6 +103,19 @@ nav:
       - RH850 Secure Boot: 03_Security-Architecture/RH850-Secure-Boot/README.md
       - Qualcomm SA8255 Secure Boot: 03_Security-Architecture/Qualcomm-SA8255-Secure-Boot/README.md
       - Qualcomm SA8255 Secure JTAG: 03_Security-Architecture/Qualcomm-SA8255-Secure-JTAG/README.md
+      - Qualcomm SA8155P secure boot: 03_Security-Architecture/Qualcomm-SA8155P-Secure-Boot/README.md
+      - Qualcomm SA8295P secure boot: 03_Security-Architecture/Qualcomm-SA8295P-Secure-Boot/README.md
+      - Qualcomm SA8775P secure boot: 03_Security-Architecture/Qualcomm-SA8775P-Secure-Boot/README.md
+      - Qualcomm QCS6490 secure boot (Dragon Q6A): 03_Security-Architecture/Qualcomm-QCS6490-Secure-Boot/README.md
+      - Renesas R-Car Gen3 secure boot: 03_Security-Architecture/Renesas-R-Car-Gen3-Secure-Boot/README.md
+      - Renesas R-Car Gen4 secure boot (S4, V4H, V4M): 03_Security-Architecture/Renesas-R-Car-Gen4-Secure-Boot/README.md
+      - Infineon AURIX TC3xx secure boot (TriCore + HSM): 03_Security-Architecture/Infineon-AURIX-TC3xx-Secure-Boot/README.md
+      - Infineon AURIX TC4x secure boot (CSRM + CSS): 03_Security-Architecture/Infineon-AURIX-TC4x-Secure-Boot/README.md
+      - NXP S32G secure boot (HSE): 03_Security-Architecture/NXP-S32G-Secure-Boot/README.md
+      - NXP S32K3 secure boot (HSE_B): 03_Security-Architecture/NXP-S32K3-Secure-Boot/README.md
+      - NXP i.MX 8 / i.MX 9 secure boot (HAB and AHAB): 03_Security-Architecture/NXP-iMX8-iMX9-Secure-Boot/README.md
+      - TI Jacinto 7 (TDA4) secure boot: 03_Security-Architecture/TI-Jacinto7-TDA4-Secure-Boot/README.md
+      - NVIDIA Orin secure boot: 03_Security-Architecture/NVIDIA-Orin-Secure-Boot/README.md
   - Hardware Security Module:
       - 04_Hardware-Security-Module/README.md
       - SHE:
