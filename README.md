@@ -55,6 +55,10 @@ Knowledge-Nexus/
 - On GitHub, press `/` (or use the search box) and choose **In this repository** to search all notes and code.
 - Each area's README lists everything in it with a one-line description.
 
+## Git and VS Code
+
+[Development-Hints.md](Development-Hints.md) lists the everyday commands: clone, pull, commit, push, tokens and SSH.
+
 ## Adding a new topic
 
 1. Create a folder inside the right area, e.g. `Operating-System/RTOS-Comparison/`.

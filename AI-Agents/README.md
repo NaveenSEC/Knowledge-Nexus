@@ -13,7 +13,7 @@ Large language models, agents built on them, multi-agent systems, and how they a
 Also here:
 
 - [Basics.md](Basics.md): reading list of papers and visual explainers on LLMs.
-- [Development-Hints.md](Development-Hints.md): Git and VS Code commands.
+- [Development-Hints.md](../Development-Hints.md): Git and VS Code commands (repository root).
 
 ## Related
 

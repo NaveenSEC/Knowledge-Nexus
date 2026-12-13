@@ -1,47 +1,54 @@
-## Development Hints
+# Development Hints
+
+Everyday Git and VS Code commands for this repository.
 
 ### 1. Clone the repository
 ```
-git clone https://github.com/NaveenSEC/AI_MAS.git
+git clone https://github.com/NaveenSEC/Knowledge-Nexus.git
+cd Knowledge-Nexus
 ```
 
-### 2. Enter the project folder
+### 2. Get the latest changes
 ```
-cd AI_MAS
-```
-
-### 3. Fetch all remote branches and switch to the specific branch
-```
-git fetch origin
-git checkout claude/optimistic-planck-fag80e
+git pull origin main
 ```
 
-### 4. Open the Project in VS Code
-
+### 3. Open the project in VS Code
 ```
 code .
 ```
+(Edit your files inside VS Code.)
 
-(Edit Your Code inside VS Code)
-### 6. Check which files were modified
-
+### 4. Check which files were modified
 ```
 git status
 ```
 
-### 7. Stage your changes
+### 5. Stage your changes
 ```
 git add .
 ```
 
-### 8. Commit your changes with a descriptive message
+### 6. Commit your changes with a descriptive message
 ```
 git commit -m "Update code with my edits"
 ```
 
-### 9. Push the changes back to the exact same branch on GitHub
+### 7. Push the changes to GitHub
 ```
-git push origin claude/optimistic-planck-fag80e
+git push origin main
+```
+
+### Working on a branch (optional)
+```
+git fetch origin
+git checkout <branch-name>
+git push origin <branch-name>
+```
+
+### See the commands you typed (Windows Command Prompt)
+```
+doskey /history
 ```
 
 ## Resources
@@ -56,7 +63,7 @@ git push origin claude/optimistic-planck-fag80e
 Generate the Tokens in Github: Settings -> Developer Settings -> Personal access tokens -> Tokens (classic) -> Generate new token (classic)
 
 ```
-git remote set-url origin https://NaveenSEC:YOUR_TOKEN@github.com/NaveenSEC/Cryptography.git
+git remote set-url origin https://NaveenSEC:YOUR_TOKEN@github.com/NaveenSEC/Knowledge-Nexus.git
 ```
 
 ### How to check SSH connection
@@ -76,7 +83,7 @@ Since you already verified your SSH host key earlier, switch the remote URL to S
 ### Set the remote URL to SSH:
 
 ```
-git remote set-url origin git@github.com:NaveenSEC/Cryptography.git
+git remote set-url origin git@github.com:NaveenSEC/Knowledge-Nexus.git
 ```
 
 ### Test your SSH connection:
