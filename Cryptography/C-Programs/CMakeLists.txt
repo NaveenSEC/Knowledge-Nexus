@@ -1,0 +1,17 @@
+# Alternative to the .sln: Visual Studio -> File -> Open -> Folder (or CMake), or:
+#   cmake -S . -B build && cmake --build build --config Release
+cmake_minimum_required(VERSION 3.16)
+project(CryptoC LANGUAGES C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+if(NOT WIN32)
+  message(FATAL_ERROR "These demos use Windows CNG (bcrypt.h) and build only on Windows.")
+endif()
+file(GLOB SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.c)
+add_executable(CryptoC ${SOURCES})
+target_include_directories(CryptoC PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_definitions(CryptoC PRIVATE WIN32_LEAN_AND_MEAN UNICODE _UNICODE)
+target_link_libraries(CryptoC PRIVATE bcrypt)
+if(MSVC)
+  target_compile_options(CryptoC PRIVATE /W4 /sdl)
+endif()

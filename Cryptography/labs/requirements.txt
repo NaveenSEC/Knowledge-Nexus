@@ -1,0 +1,4 @@
+cryptography>=42
+kyber-py>=1.2
+dilithium-py>=1.5
+pytest>=8

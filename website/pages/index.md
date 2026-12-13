@@ -53,11 +53,19 @@ Use the search box (press <kbd>/</kbd>) to find anything across every topic.
 
     [:octicons-arrow-right-24: Open](Core-Concepts/README.md)
 
+-   :material-lock: **Cryptography**
+
+    ---
+
+    Symmetric, asymmetric and post-quantum algorithms, embedded and automotive use, Python labs, and C / C++ Visual Studio projects.
+
+    [:octicons-arrow-right-24: Open](Cryptography/README.md)
+
 -   :material-key-chain-variant: **Others**
 
     ---
 
-    Cryptography guide, Ethical Hacking Lab, cyberattacks and new trends.
+    Ethical Hacking Lab, cyberattacks and new trends.
 
     [:octicons-arrow-right-24: Open](Others/README.md)
 

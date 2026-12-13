@@ -17,5 +17,5 @@ The TCP/IP model describes how data moves across networks. Knowing it well is th
 
 ## Related in this repo
 
-- [Cryptography: TLS](../../Others/Cryptography/docs/05-tls.md)
+- [Cryptography: TLS](../../Cryptography/docs/05-tls.md)
 - [Cyberattacks](../../Others/Cyberattacks/)

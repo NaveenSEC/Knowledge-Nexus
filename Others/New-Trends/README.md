@@ -16,5 +16,5 @@ Emerging topics in security worth tracking. Add a dated note whenever something 
 
 ## Related in this repo
 
-- [Cryptography: post-quantum](../Cryptography/docs/03-post-quantum/)
+- [Cryptography: post-quantum](../../Cryptography/docs/03-post-quantum/overview.md)
 - [AI Agents](../../AI-Agents/)

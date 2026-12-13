@@ -115,6 +115,28 @@ nav:
               - Secure Boot flow: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Secure-Boot-Flow.md
               - APDP debug policy flow: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md
               - What else you can verify: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md
+  - Cryptography:
+      - Cryptography/README.md
+      - Quick notes: Cryptography/README_QUICK.md
+      - Block ciphers: Cryptography/docs/01-symmetric/block-ciphers.md
+      - Modes of operation: Cryptography/docs/01-symmetric/modes-of-operation.md
+      - Stream ciphers: Cryptography/docs/01-symmetric/stream-ciphers.md
+      - Asymmetric overview: Cryptography/docs/02-asymmetric/overview.md
+      - RSA: Cryptography/docs/02-asymmetric/rsa.md
+      - Diffie-Hellman: Cryptography/docs/02-asymmetric/diffie-hellman.md
+      - ECC: Cryptography/docs/02-asymmetric/ecc.md
+      - ElGamal and DSA: Cryptography/docs/02-asymmetric/elgamal-and-dsa.md
+      - Post-quantum overview: Cryptography/docs/03-post-quantum/overview.md
+      - ML-KEM: Cryptography/docs/03-post-quantum/ml-kem.md
+      - PQ signatures: Cryptography/docs/03-post-quantum/pq-signatures.md
+      - Hybrid PQ: Cryptography/docs/03-post-quantum/hybrid.md
+      - Supporting primitives: Cryptography/docs/04-supporting-primitives.md
+      - TLS: Cryptography/docs/05-tls.md
+      - Comparisons: Cryptography/docs/06-comparisons.md
+      - Embedded and automotive: Cryptography/docs/07-embedded-automotive.md
+      - Python labs: Cryptography/labs/README.md
+      - C programs (Visual Studio): Cryptography/C-Programs/README.md
+      - C++ programs (Visual Studio): Cryptography/CPP-Programs/README.md
   - Hardware Security Module:
       - Hardware-Security-Module/README.md
       - SHE:
@@ -141,23 +163,5 @@ nav:
           - Others/Ethical-Hacking-Lab/README.md
           - Exploitation: Others/Ethical-Hacking-Lab/EXPLOITATION.md
           - IoT Security Research Guide: Others/Ethical-Hacking-Lab/IoT_Security_Research_Guide.md
-      - Cryptography:
-          - Others/Cryptography/README.md
-          - Quick notes: Others/Cryptography/README_QUICK.md
-          - Block ciphers: Others/Cryptography/docs/01-symmetric/block-ciphers.md
-          - Modes of operation: Others/Cryptography/docs/01-symmetric/modes-of-operation.md
-          - Stream ciphers: Others/Cryptography/docs/01-symmetric/stream-ciphers.md
-          - Asymmetric overview: Others/Cryptography/docs/02-asymmetric/overview.md
-          - RSA: Others/Cryptography/docs/02-asymmetric/rsa.md
-          - Diffie-Hellman: Others/Cryptography/docs/02-asymmetric/diffie-hellman.md
-          - ECC: Others/Cryptography/docs/02-asymmetric/ecc.md
-          - ElGamal and DSA: Others/Cryptography/docs/02-asymmetric/elgamal-and-dsa.md
-          - Post-quantum overview: Others/Cryptography/docs/03-post-quantum/overview.md
-          - ML-KEM: Others/Cryptography/docs/03-post-quantum/ml-kem.md
-          - PQ signatures: Others/Cryptography/docs/03-post-quantum/pq-signatures.md
-          - Hybrid PQ: Others/Cryptography/docs/03-post-quantum/hybrid.md
-          - Supporting primitives: Others/Cryptography/docs/04-supporting-primitives.md
-          - TLS: Others/Cryptography/docs/05-tls.md
-          - Comparisons: Others/Cryptography/docs/06-comparisons.md
       - New Trends: Others/New-Trends/README.md
   - Development hints: Development-Hints.md

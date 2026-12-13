@@ -28,6 +28,7 @@ Every folder has its own README that explains what is inside and how to run it.
 |  | [OP-TEE](Hardware-Security-Module/OP-TEE/) | • Architecture, TF-A boot<br>• QEMU build, hello-world TA | To do |
 |  | [QTEE](Hardware-Security-Module/QTEE/) | • Snapdragon boot chain<br>• Trusted apps, comparison with OP-TEE | To do |
 |  | [HSM](Hardware-Security-Module/HSM/) | • Automotive and data-centre HSMs<br>• Key lifecycle, FIPS 140-3 | To do |
+| [Cryptography](Cryptography/) | [Cryptography guide](Cryptography/) | • Symmetric: [block ciphers](Cryptography/docs/01-symmetric/block-ciphers.md), [modes](Cryptography/docs/01-symmetric/modes-of-operation.md), [stream ciphers](Cryptography/docs/01-symmetric/stream-ciphers.md)<br>• Asymmetric: [RSA](Cryptography/docs/02-asymmetric/rsa.md), [Diffie-Hellman](Cryptography/docs/02-asymmetric/diffie-hellman.md), [ECC](Cryptography/docs/02-asymmetric/ecc.md), [ElGamal & DSA](Cryptography/docs/02-asymmetric/elgamal-and-dsa.md)<br>• Post-quantum: [overview](Cryptography/docs/03-post-quantum/overview.md), [ML-KEM](Cryptography/docs/03-post-quantum/ml-kem.md), [signatures](Cryptography/docs/03-post-quantum/pq-signatures.md), [hybrid](Cryptography/docs/03-post-quantum/hybrid.md)<br>• [Hashes, MACs, KDFs](Cryptography/docs/04-supporting-primitives.md), [TLS](Cryptography/docs/05-tls.md), [comparisons](Cryptography/docs/06-comparisons.md)<br>• [Embedded & automotive crypto](Cryptography/docs/07-embedded-automotive.md)<br>• [Python labs](Cryptography/labs/): 10 labs incl. padding oracle, nonce reuse, length extension, ML-KEM<br>• [C programs](Cryptography/C-Programs/) (Visual Studio, one file per API category)<br>• [C++ programs](Cryptography/CPP-Programs/) (Visual Studio, RAII wrappers) | Guide + labs + C/C++ |
 | [Operating System](Operating-System/) | [QNX](Operating-System/QNX/) | • Microkernel, message passing<br>• secpol, hypervisor | To do |
 |  | [Linux](Operating-System/Linux/) | • Permissions, SELinux/AppArmor<br>• Namespaces, seccomp, dm-verity, IMA | To do |
 |  | [Android](Operating-System/Android/) | • App sandbox, SELinux, AVB<br>• Keystore/KeyMint, Android Automotive | To do |
@@ -35,7 +36,6 @@ Every folder has its own README that explains what is inside and how to run it.
 | [Core Concepts](Core-Concepts/) | [TCP_IP](Core-Concepts/TCP_IP/) | • OSI vs TCP/IP, IP, TCP/UDP<br>• DoIP, SOME/IP, network attacks | To do |
 | [Others](Others/) | [Cyberattacks](Others/Cyberattacks/) | • Attack types<br>• Automotive and AI attacks<br>• MITRE ATT&CK, TARA | To do |
 |  | [Ethical Hacking Lab](Others/Ethical-Hacking-Lab/) | • Methodology and legal boundaries<br>• [Exploitation](Others/Ethical-Hacking-Lab/EXPLOITATION.md)<br>• [IoT security research guide](Others/Ethical-Hacking-Lab/IoT_Security_Research_Guide.md) | Guide |
-|  | [Cryptography](Others/Cryptography/) | • Symmetric: [block ciphers](Others/Cryptography/docs/01-symmetric/block-ciphers.md), [modes](Others/Cryptography/docs/01-symmetric/modes-of-operation.md), [stream ciphers](Others/Cryptography/docs/01-symmetric/stream-ciphers.md)<br>• Asymmetric: [RSA](Others/Cryptography/docs/02-asymmetric/rsa.md), [Diffie-Hellman](Others/Cryptography/docs/02-asymmetric/diffie-hellman.md), [ECC](Others/Cryptography/docs/02-asymmetric/ecc.md), [ElGamal & DSA](Others/Cryptography/docs/02-asymmetric/elgamal-and-dsa.md)<br>• Post-quantum: [overview](Others/Cryptography/docs/03-post-quantum/overview.md), [ML-KEM](Others/Cryptography/docs/03-post-quantum/ml-kem.md), [signatures](Others/Cryptography/docs/03-post-quantum/pq-signatures.md), [hybrid](Others/Cryptography/docs/03-post-quantum/hybrid.md)<br>• [Hashes, MACs, KDFs](Others/Cryptography/docs/04-supporting-primitives.md), [TLS](Others/Cryptography/docs/05-tls.md), [comparisons](Others/Cryptography/docs/06-comparisons.md) | Guide |
 |  | [New Trends](Others/New-Trends/) | • Post-quantum migration, AI agent security<br>• Confidential computing, SBOMs, UN R155/R156 | To do |
 
 ## Folder layout
@@ -59,6 +59,11 @@ Knowledge-Nexus/
 ├── Development-Boards/
 │   └── Dragon-Q6A-QCS6490/
 │       └── Secure-Boot-and-APDP/
+├── Cryptography/
+│   ├── docs/
+│   ├── labs/
+│   ├── C-Programs/
+│   └── CPP-Programs/
 ├── Hardware-Security-Module/
 │   ├── SHE/
 │   ├── TEE/
@@ -75,7 +80,6 @@ Knowledge-Nexus/
 └── Others/
     ├── Cyberattacks/
     ├── Ethical-Hacking-Lab/
-    ├── Cryptography/
     └── New-Trends/
 ```
 

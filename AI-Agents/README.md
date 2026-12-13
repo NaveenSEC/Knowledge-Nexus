@@ -18,4 +18,4 @@ Also here:
 
 ## Related
 
-- [Cryptography](../Others/Cryptography/) and [Cyberattacks](../Others/Cyberattacks/) for the security background.
+- [Cryptography](../Cryptography/) and [Cyberattacks](../Others/Cyberattacks/) for the security background.
