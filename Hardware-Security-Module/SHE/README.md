@@ -1,6 +1,6 @@
 # SHE Memory Update Protocol (M1–M5)
 
-[![SHE CI](https://github.com/NaveenSEC/Knowledge-Nexus/actions/workflows/she-ci.yml/badge.svg)](https://github.com/NaveenSEC/Knowledge-Nexus/actions/workflows/she-ci.yml)
+[![SHE CI](https://github.com/naveenkumar-balasubramanian/Knowledge-Nexus/actions/workflows/she-ci.yml/badge.svg)](https://github.com/naveenkumar-balasubramanian/Knowledge-Nexus/actions/workflows/she-ci.yml)
 
 An implementation of the AUTOSAR/HIS **Secure Hardware Extension (SHE)** key update
 protocol (`CMD_LOAD_KEY`), with a software SHE emulator to test against. It comes in two

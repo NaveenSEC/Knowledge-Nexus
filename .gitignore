@@ -30,3 +30,7 @@ AI-Agents/AI-Agents-From-Zero/07_multi_agent/brief.md
 .env
 *.key
 *.pem
+
+# Website build output
+_site_src/
+site/

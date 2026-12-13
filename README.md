@@ -1,5 +1,7 @@
 # Knowledge Nexus
 
+**Website:** https://naveenkumar-balasubramanian.github.io/Knowledge-Nexus/ (searchable, organised by topic)
+
 My knowledge base for security engineering and research: notes, diagrams, and hands-on projects, organised by topic.
 Every folder has its own README that explains what is inside and how to run it.
 
@@ -52,6 +54,7 @@ Knowledge-Nexus/
 
 ## Finding things
 
+- On the [website](https://naveenkumar-balasubramanian.github.io/Knowledge-Nexus/), use the search box at the top (press `/`).
 - On GitHub, press `/` (or use the search box) and choose **In this repository** to search all notes and code.
 - Each area's README lists everything in it with a one-line description.
 
@@ -64,7 +67,8 @@ Knowledge-Nexus/
 1. Create a folder inside the right area, e.g. `Operating-System/RTOS-Comparison/`.
 2. Add a `README.md` that says what the topic is and what the folder contains.
 3. Add a row to the table above and to the area's README.
-4. `git add .`, `git commit -m "Add <topic>"`, `git push`.
+4. Add the page to the `nav:` list in `mkdocs.yml` so it appears in the website menu.
+5. `git add .`, `git commit -m "Add <topic>"`, `git push`.
 
 ## Continuous integration
 
