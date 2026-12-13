@@ -71,118 +71,118 @@ validation:
 nav:
   - Home: index.md
   - Home Lab:
-      - Home-Lab/README.md
-      - Rack: Home-Lab/Rack.md
-      - Connections and wiring: Home-Lab/Connections.md
-      - 1 Lab setup: Home-Lab/01-Lab-Setup.md
-      - 2 Raspberry Pi Linux: Home-Lab/02-Raspberry-Pi-Linux.md
-      - 3 Raspberry Pi QNX: Home-Lab/03-Raspberry-Pi-QNX.md
-      - 4 Raspberry Pi OP-TEE: Home-Lab/04-Raspberry-Pi-OP-TEE.md
-      - 5 CAN and UDS: Home-Lab/05-CAN-and-Automotive-Network.md
-      - 6 Dragon Q6A: Home-Lab/06-Dragon-Q6A.md
-      - 7 STM32 Discovery: Home-Lab/07-STM32-Discovery.md
+      - 01_Home-Lab/README.md
+      - Rack: 01_Home-Lab/Rack.md
+      - Connections and wiring: 01_Home-Lab/Connections.md
+      - 1 Lab setup: 01_Home-Lab/01-Lab-Setup.md
+      - 2 Raspberry Pi Linux: 01_Home-Lab/02-Raspberry-Pi-Linux.md
+      - 3 Raspberry Pi QNX: 01_Home-Lab/03-Raspberry-Pi-QNX.md
+      - 4 Raspberry Pi OP-TEE: 01_Home-Lab/04-Raspberry-Pi-OP-TEE.md
+      - 5 CAN and UDS: 01_Home-Lab/05-CAN-and-Automotive-Network.md
+      - 6 Dragon Q6A: 01_Home-Lab/06-Dragon-Q6A.md
+      - 7 STM32 Discovery: 01_Home-Lab/07-STM32-Discovery.md
   - Development Boards:
-      - Development-Boards/README.md
+      - 02_Development-Boards/README.md
       - Dragon Q6A (QCS6490):
-          - Development-Boards/Dragon-Q6A-QCS6490/README.md
-          - Comparison with other Qualcomm chips: Development-Boards/Dragon-Q6A-QCS6490/Comparison.md
+          - 02_Development-Boards/Dragon-Q6A-QCS6490/README.md
+          - Comparison with other Qualcomm chips: 02_Development-Boards/Dragon-Q6A-QCS6490/Comparison.md
           - Secure Boot and APDP:
-              - Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/README.md
-              - Secure Boot flow: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Secure-Boot-Flow.md
-              - APDP debug policy flow: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md
-              - What else you can verify: Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md
+              - 02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/README.md
+              - Secure Boot flow: 02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Secure-Boot-Flow.md
+              - APDP debug policy flow: 02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/APDP-Debug-Policy-Flow.md
+              - What else you can verify: 02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md
   - Security Architecture:
-      - Security-Architecture/README.md
+      - 03_Security-Architecture/README.md
       - Security Concepts:
-          - Security-Architecture/Security-Concepts/README.md
-          - Secure Boot: Security-Architecture/Security-Concepts/Secure-Boot.md
-          - Secure JTAG: Security-Architecture/Security-Concepts/Secure-JTAG.md
-          - Root of Trust and Fuses: Security-Architecture/Security-Concepts/Root-of-Trust.md
-      - Diagnostic Sessions (0x27 / 0x29): Security-Architecture/Diagnostic-Sessions/README.md
-      - HSM Concept: Security-Architecture/HSM-Concept/README.md
-      - RH850 Secure Boot: Security-Architecture/RH850-Secure-Boot/README.md
-      - Qualcomm SA8255 Secure Boot: Security-Architecture/Qualcomm-SA8255-Secure-Boot/README.md
-      - Qualcomm SA8255 Secure JTAG: Security-Architecture/Qualcomm-SA8255-Secure-JTAG/README.md
+          - 03_Security-Architecture/Security-Concepts/README.md
+          - Secure Boot: 03_Security-Architecture/Security-Concepts/Secure-Boot.md
+          - Secure JTAG: 03_Security-Architecture/Security-Concepts/Secure-JTAG.md
+          - Root of Trust and Fuses: 03_Security-Architecture/Security-Concepts/Root-of-Trust.md
+      - Diagnostic Sessions (0x27 / 0x29): 03_Security-Architecture/Diagnostic-Sessions/README.md
+      - HSM Concept: 03_Security-Architecture/HSM-Concept/README.md
+      - RH850 Secure Boot: 03_Security-Architecture/RH850-Secure-Boot/README.md
+      - Qualcomm SA8255 Secure Boot: 03_Security-Architecture/Qualcomm-SA8255-Secure-Boot/README.md
+      - Qualcomm SA8255 Secure JTAG: 03_Security-Architecture/Qualcomm-SA8255-Secure-JTAG/README.md
   - Hardware Security Module:
-      - Hardware-Security-Module/README.md
+      - 04_Hardware-Security-Module/README.md
       - SHE:
-          - Hardware-Security-Module/SHE/README.md
-          - Protocol M1–M5: Hardware-Security-Module/SHE/docs/PROTOCOL.md
-          - C version: Hardware-Security-Module/SHE/c/README.md
-      - TEE: Hardware-Security-Module/TEE/README.md
-      - OP-TEE: Hardware-Security-Module/OP-TEE/README.md
-      - QTEE: Hardware-Security-Module/QTEE/README.md
-      - HSM: Hardware-Security-Module/HSM/README.md
+          - 04_Hardware-Security-Module/SHE/README.md
+          - Protocol M1–M5: 04_Hardware-Security-Module/SHE/docs/PROTOCOL.md
+          - C version: 04_Hardware-Security-Module/SHE/c/README.md
+      - TEE: 04_Hardware-Security-Module/TEE/README.md
+      - OP-TEE: 04_Hardware-Security-Module/OP-TEE/README.md
+      - QTEE: 04_Hardware-Security-Module/QTEE/README.md
+      - HSM: 04_Hardware-Security-Module/HSM/README.md
   - Operating System:
-      - Operating-System/README.md
-      - QNX: Operating-System/QNX/README.md
-      - Linux: Operating-System/Linux/README.md
-      - Android: Operating-System/Android/README.md
-      - AUTOSAR: Operating-System/AUTOSAR/README.md
+      - 05_Operating-System/README.md
+      - QNX: 05_Operating-System/QNX/README.md
+      - Linux: 05_Operating-System/Linux/README.md
+      - Android: 05_Operating-System/Android/README.md
+      - AUTOSAR: 05_Operating-System/AUTOSAR/README.md
   - Cryptography:
-      - Cryptography/README.md
-      - Quick notes: Cryptography/README_QUICK.md
-      - Block ciphers: Cryptography/docs/01-symmetric/block-ciphers.md
-      - Modes of operation: Cryptography/docs/01-symmetric/modes-of-operation.md
-      - Stream ciphers: Cryptography/docs/01-symmetric/stream-ciphers.md
-      - Asymmetric overview: Cryptography/docs/02-asymmetric/overview.md
-      - RSA: Cryptography/docs/02-asymmetric/rsa.md
-      - Diffie-Hellman: Cryptography/docs/02-asymmetric/diffie-hellman.md
-      - ECC: Cryptography/docs/02-asymmetric/ecc.md
-      - ElGamal and DSA: Cryptography/docs/02-asymmetric/elgamal-and-dsa.md
-      - Post-quantum overview: Cryptography/docs/03-post-quantum/overview.md
-      - ML-KEM: Cryptography/docs/03-post-quantum/ml-kem.md
-      - PQ signatures: Cryptography/docs/03-post-quantum/pq-signatures.md
-      - Hybrid PQ: Cryptography/docs/03-post-quantum/hybrid.md
-      - Supporting primitives: Cryptography/docs/04-supporting-primitives.md
-      - TLS: Cryptography/docs/05-tls.md
-      - Comparisons: Cryptography/docs/06-comparisons.md
-      - Embedded and automotive: Cryptography/docs/07-embedded-automotive.md
-      - Python labs: Cryptography/labs/README.md
-      - C programs (Visual Studio): Cryptography/C-Programs/README.md
-      - C++ programs (Visual Studio): Cryptography/CPP-Programs/README.md
+      - 06_Cryptography/README.md
+      - Quick notes: 06_Cryptography/README_QUICK.md
+      - Block ciphers: 06_Cryptography/docs/01-symmetric/block-ciphers.md
+      - Modes of operation: 06_Cryptography/docs/01-symmetric/modes-of-operation.md
+      - Stream ciphers: 06_Cryptography/docs/01-symmetric/stream-ciphers.md
+      - Asymmetric overview: 06_Cryptography/docs/02-asymmetric/overview.md
+      - RSA: 06_Cryptography/docs/02-asymmetric/rsa.md
+      - Diffie-Hellman: 06_Cryptography/docs/02-asymmetric/diffie-hellman.md
+      - ECC: 06_Cryptography/docs/02-asymmetric/ecc.md
+      - ElGamal and DSA: 06_Cryptography/docs/02-asymmetric/elgamal-and-dsa.md
+      - Post-quantum overview: 06_Cryptography/docs/03-post-quantum/overview.md
+      - ML-KEM: 06_Cryptography/docs/03-post-quantum/ml-kem.md
+      - PQ signatures: 06_Cryptography/docs/03-post-quantum/pq-signatures.md
+      - Hybrid PQ: 06_Cryptography/docs/03-post-quantum/hybrid.md
+      - Supporting primitives: 06_Cryptography/docs/04-supporting-primitives.md
+      - TLS: 06_Cryptography/docs/05-tls.md
+      - Comparisons: 06_Cryptography/docs/06-comparisons.md
+      - Embedded and automotive: 06_Cryptography/docs/07-embedded-automotive.md
+      - Python labs: 06_Cryptography/labs/README.md
+      - C programs (Visual Studio): 06_Cryptography/C-Programs/README.md
+      - C++ programs (Visual Studio): 06_Cryptography/CPP-Programs/README.md
   - Core Concepts:
-      - Core-Concepts/README.md
-      - TCP/IP: Core-Concepts/TCP_IP/README.md
+      - 07_Core-Concepts/README.md
+      - TCP/IP: 07_Core-Concepts/TCP_IP/README.md
   - ProgramC:
-      - ProgramC/README.md
-      - Standards (C89-C23): ProgramC/standards/README.md
+      - 08_ProgramC/README.md
+      - Standards (C89-C23): 08_ProgramC/standards/README.md
   - ProgramC++:
-      - ProgramC++/README.md
-      - Standards (C++11-C++23): ProgramC++/standards/README.md
+      - 09_ProgramC++/README.md
+      - Standards (C++11-C++23): 09_ProgramC++/standards/README.md
   - Coding Rules:
-      - Coding-Rules/README.md
-      - MISRA C: Coding-Rules/MISRA-C.md
-      - CERT C: Coding-Rules/CERT-C.md
-      - C++ rules: Coding-Rules/CPP-Rules.md
-      - Tools: Coding-Rules/Tools.md
+      - 10_Coding-Rules/README.md
+      - MISRA C: 10_Coding-Rules/MISRA-C.md
+      - CERT C: 10_Coding-Rules/CERT-C.md
+      - C++ rules: 10_Coding-Rules/CPP-Rules.md
+      - Tools: 10_Coding-Rules/Tools.md
   - AI Agents:
-      - AI-Agents/README.md
+      - 11_AI-Agents/README.md
       - AI Agents From Zero:
-          - AI-Agents/AI-Agents-From-Zero/README.md
-          - 00 Python basics: AI-Agents/AI-Agents-From-Zero/00_python_basics/README.md
-          - 01 LLM basics: AI-Agents/AI-Agents-From-Zero/01_llm_basics/README.md
-          - 02 Fine-tuning: AI-Agents/AI-Agents-From-Zero/02_fine_tuning/README.md
-          - 03 First agent: AI-Agents/AI-Agents-From-Zero/03_first_agent/README.md
-          - 04 Agent memory: AI-Agents/AI-Agents-From-Zero/04_agent_memory/README.md
-          - 05 One attack: AI-Agents/AI-Agents-From-Zero/05_one_attack/README.md
-          - 06 Many attacks: AI-Agents/AI-Agents-From-Zero/06_many_attacks/README.md
-          - 07 Multi-agent system: AI-Agents/AI-Agents-From-Zero/07_multi_agent/README.md
-      - LLM Engineering Path: AI-Agents/LLM-Engineering-Path/README.md
+          - 11_AI-Agents/AI-Agents-From-Zero/README.md
+          - 00 Python basics: 11_AI-Agents/AI-Agents-From-Zero/00_python_basics/README.md
+          - 01 LLM basics: 11_AI-Agents/AI-Agents-From-Zero/01_llm_basics/README.md
+          - 02 Fine-tuning: 11_AI-Agents/AI-Agents-From-Zero/02_fine_tuning/README.md
+          - 03 First agent: 11_AI-Agents/AI-Agents-From-Zero/03_first_agent/README.md
+          - 04 Agent memory: 11_AI-Agents/AI-Agents-From-Zero/04_agent_memory/README.md
+          - 05 One attack: 11_AI-Agents/AI-Agents-From-Zero/05_one_attack/README.md
+          - 06 Many attacks: 11_AI-Agents/AI-Agents-From-Zero/06_many_attacks/README.md
+          - 07 Multi-agent system: 11_AI-Agents/AI-Agents-From-Zero/07_multi_agent/README.md
+      - LLM Engineering Path: 11_AI-Agents/LLM-Engineering-Path/README.md
       - Simple MAS:
-          - AI-Agents/Simple MAS/README.md
-          - How to run: AI-Agents/Simple MAS/HOW_TO_RUN.md
-          - A Demo Mode: AI-Agents/Simple MAS/A_Demo_Mode/README.md
-          - B Claude API: AI-Agents/Simple MAS/B_Claude_API/README.md
-          - C Local Model: AI-Agents/Simple MAS/C_Local_Model/README.md
-      - Tiny LLM Agent: AI-Agents/Tiny_LLM_Agent/README.md
-      - Backprop Detection MAS: AI-Agents/Backprop_Detection_MAS/README.md
-      - MAS Consensus Attack Lab: AI-Agents/MAS-Consensus-Attack-Lab/README.md
-      - Reading list: AI-Agents/Basics.md
-  - Cyberattacks: Cyberattacks/README.md
+          - 11_AI-Agents/Simple MAS/README.md
+          - How to run: 11_AI-Agents/Simple MAS/HOW_TO_RUN.md
+          - A Demo Mode: 11_AI-Agents/Simple MAS/A_Demo_Mode/README.md
+          - B Claude API: 11_AI-Agents/Simple MAS/B_Claude_API/README.md
+          - C Local Model: 11_AI-Agents/Simple MAS/C_Local_Model/README.md
+      - Tiny LLM Agent: 11_AI-Agents/Tiny_LLM_Agent/README.md
+      - Backprop Detection MAS: 11_AI-Agents/Backprop_Detection_MAS/README.md
+      - MAS Consensus Attack Lab: 11_AI-Agents/MAS-Consensus-Attack-Lab/README.md
+      - Reading list: 11_AI-Agents/Basics.md
+  - Cyberattacks: 12_Cyberattacks/README.md
   - Ethical Hacking Lab:
-      - Ethical-Hacking-Lab/README.md
-      - Exploitation: Ethical-Hacking-Lab/EXPLOITATION.md
-      - IoT Security Research Guide: Ethical-Hacking-Lab/IoT_Security_Research_Guide.md
-  - New Trends: New-Trends/README.md
+      - 13_Ethical-Hacking-Lab/README.md
+      - Exploitation: 13_Ethical-Hacking-Lab/EXPLOITATION.md
+      - IoT Security Research Guide: 13_Ethical-Hacking-Lab/IoT_Security_Research_Guide.md
+  - New Trends: 14_New-Trends/README.md
   - Development hints: Development-Hints.md

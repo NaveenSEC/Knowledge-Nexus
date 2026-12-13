@@ -1,15 +1,15 @@
 name: SHE CI
 
-# Runs the tests of Hardware-Security-Module/SHE whenever that folder changes.
+# Runs the tests of 04_Hardware-Security-Module/SHE whenever that folder changes.
 on:
   push:
-    paths: ["Hardware-Security-Module/SHE/**", ".github/workflows/she-ci.yml"]
+    paths: ["04_Hardware-Security-Module/SHE/**", ".github/workflows/she-ci.yml"]
   pull_request:
-    paths: ["Hardware-Security-Module/SHE/**", ".github/workflows/she-ci.yml"]
+    paths: ["04_Hardware-Security-Module/SHE/**", ".github/workflows/she-ci.yml"]
 
 defaults:
   run:
-    working-directory: Hardware-Security-Module/SHE
+    working-directory: 04_Hardware-Security-Module/SHE
 
 jobs:
   python:

@@ -3,17 +3,17 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ProgramC", "ProgramC\ProgramC.vcxproj", "{FC0BF8BB-1DAB-4047-AC7F-41010169C8F3}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ProgramC", "08_ProgramC\ProgramC.vcxproj", "{FC0BF8BB-1DAB-4047-AC7F-41010169C8F3}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ProgramCpp", "ProgramC++\ProgramCpp.vcxproj", "{A3DFF990-63CA-4F56-98E0-B29EBB01A9EA}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ProgramCpp", "09_ProgramC++\ProgramCpp.vcxproj", "{A3DFF990-63CA-4F56-98E0-B29EBB01A9EA}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CodingRulesC", "Coding-Rules\examples-c\CodingRulesC.vcxproj", "{666BF6A1-06BF-48AD-B45A-40D39D219EFC}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CodingRulesC", "10_Coding-Rules\examples-c\CodingRulesC.vcxproj", "{666BF6A1-06BF-48AD-B45A-40D39D219EFC}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CodingRulesCpp", "Coding-Rules\examples-cpp\CodingRulesCpp.vcxproj", "{C5E648DF-0EA0-4FCD-92AB-F65FB6FEFEF7}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CodingRulesCpp", "10_Coding-Rules\examples-cpp\CodingRulesCpp.vcxproj", "{C5E648DF-0EA0-4FCD-92AB-F65FB6FEFEF7}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CryptoC", "Cryptography\C-Programs\CryptoC.vcxproj", "{62E33EF6-FD84-410C-9268-B8329229486D}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CryptoC", "06_Cryptography\C-Programs\CryptoC.vcxproj", "{62E33EF6-FD84-410C-9268-B8329229486D}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CryptoCpp", "Cryptography\CPP-Programs\CryptoCpp.vcxproj", "{881D3396-F65E-43FE-8AFF-5B808FF571E7}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CryptoCpp", "06_Cryptography\CPP-Programs\CryptoCpp.vcxproj", "{881D3396-F65E-43FE-8AFF-5B808FF571E7}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Learning", "Learning", "{AC29DBAF-58CA-4A92-92C7-47E1145E5868}"
 EndProject

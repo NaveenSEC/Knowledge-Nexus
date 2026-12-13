@@ -17,14 +17,14 @@ dist/
 Thumbs.db
 
 # Generated results from the AI projects (recreated when scripts run)
-AI-Agents/**/results/*.png
-AI-Agents/**/results.csv
-AI-Agents/**/attack_matrix.png
-AI-Agents/AI-Agents-From-Zero/02_fine_tuning/pirate_adapter/
-AI-Agents/AI-Agents-From-Zero/04_agent_memory/user_facts.json
-AI-Agents/AI-Agents-From-Zero/04_agent_memory/compare_store.json
-AI-Agents/AI-Agents-From-Zero/00_python_basics/robot_memory.json
-AI-Agents/AI-Agents-From-Zero/07_multi_agent/brief.md
+11_AI-Agents/**/results/*.png
+11_AI-Agents/**/results.csv
+11_AI-Agents/**/attack_matrix.png
+11_AI-Agents/AI-Agents-From-Zero/02_fine_tuning/pirate_adapter/
+11_AI-Agents/AI-Agents-From-Zero/04_agent_memory/user_facts.json
+11_AI-Agents/AI-Agents-From-Zero/04_agent_memory/compare_store.json
+11_AI-Agents/AI-Agents-From-Zero/00_python_basics/robot_memory.json
+11_AI-Agents/AI-Agents-From-Zero/07_multi_agent/brief.md
 
 # Secrets: never commit keys or tokens
 .env
