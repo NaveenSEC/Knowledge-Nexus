@@ -70,6 +70,7 @@ validation:
 
 nav:
   - Home: index.md
+  - Summary: SUMMARY.md
   - Home Lab:
       - 01_Home-Lab/README.md
       - Rack: 01_Home-Lab/Rack.md
