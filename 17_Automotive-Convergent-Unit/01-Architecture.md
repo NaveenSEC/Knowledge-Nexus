@@ -155,11 +155,97 @@ sequenceDiagram
 | Path | Transport | Protection |
 |---|---|---|
 | Android ↔ QNX vehicle server | virtio-vsock (shared memory) | Allow-list of vehicle properties; Android can **read** most, **write** only a few (HVAC, seat), never ADAS/brakes |
-| SoC ↔ safety MCU | SPI, Ethernet or mailbox | Message authentication (SecOC-like) or a protected link; MCU validates every command (plausibility, vehicle state) |
+| SoC ↔ safety MCU | SPI, Ethernet or mailbox | Message authentication (SecOC-like) or a protected link; MCU validates every command (plausibility, vehicle state). Details: [1.6](#16-protecting-the-soc--mcu-link-spi-ethernet-ipc-gpio) |
 | MCU ↔ other ECUs | CAN-FD / LIN | **SecOC** (AES-CMAC + freshness) on safety- and security-relevant PDUs |
 | SoC ↔ TCU / zonal ECUs / ADAS sensors | Automotive Ethernet, SOME/IP, DDS | VLANs, switch ACLs, **MACsec** or IPsec/TLS, firewall |
 | SoC ↔ displays, cameras | SerDes (GMSL, FPD-Link) | HDCP/link protection where available; cluster frame **CRC checks** for safety |
 | Unit ↔ cloud | Through TCU (4G/5G) | Mutual TLS 1.3 with device certificates in HSM |
+
+## 1.6 Protecting the SoC ↔ MCU link (SPI, Ethernet, IPC, GPIO)
+
+The arrow "SPI / Ethernet / IPC: signals, power commands, heartbeat" is a **security boundary**: the SoC runs Android and a large software stack, while the MCU switches power and talks to the vehicle buses. If an attacker can **inject, change or replay** messages on this link, they can fake vehicle signals for the cluster, send power commands, or hide a dead SoC from the watchdog.
+
+**Short answer: yes, SPI data can be protected with cryptography.** SPI itself has no security, so the protection is added **on top of it, at the message level**, the same way SecOC protects CAN. Ethernet has its own standard (MACsec). On-chip IPC and GPIO lines are protected mainly by **hardware isolation and plausibility checks**, not crypto.
+
+### Overview
+
+| Link | Built-in security | Crypto you can add | Other protection | Typical choice |
+|---|---|---|---|---|
+| **SPI** (or UART, I²C) between SoC and MCU | None: plain bits on PCB traces | **Message MAC** (AES-CMAC, SecOC-style) + freshness counter; optionally **AEAD** (AES-GCM / AES-CCM) if the data must also be secret | Short buried traces, no test points, tamper-evident housing, CRC/E2E for safety | CMAC + counter with a **session key per boot** |
+| **Ethernet** (100BASE-T1 / 1000BASE-T1, or RGMII on the board) | None at layer 2 | **MACsec** (IEEE 802.1AE, GCM-AES) with **MKA** key agreement; or **IPsec**, **TLS/DTLS**; or **SecOC over SOME/IP** | VLANs, switch ACLs, rate limits | MACsec in switch/PHY hardware; SecOC for selected signals |
+| **On-chip IPC** (mailbox, shared memory between cores or VMs on the same SoC) | Hardware access control if configured | Usually **not useful**: both sides share the same chip and key storage | **SMMU / MPU / bus firewalls** (TrustZone address-space controllers, resource domain controllers), hypervisor stage-2 tables, message validation | Hardware isolation + strict message parsing |
+| **GPIO lines** (wake, reset, interrupt, power-good) | None | **Not possible**: a single wire carries no data to sign | MCU owns reset; SoC can only *request*; debounce, timing windows, plausibility | Design so a stuck/forced line fails safe |
+
+### SPI: secure message format
+
+```text
+| Header (ID, length) | Counter (4 B) | Payload (n B) | MAC (8–16 B, truncated AES-CMAC) | CRC (E2E, optional) |
+          └──────────── covered by the MAC ─────────────┘
+```
+
+- **Integrity + authenticity:** `MAC = AES-CMAC(K_session, ID ‖ counter ‖ payload)`, truncated to 64–128 bits. A forged or modified frame is rejected.
+- **Freshness (anti-replay):** a **monotonic counter per direction**. The receiver accepts only `counter > last_accepted` (allow a small window if frames can be lost).
+- **Confidentiality (optional):** use **AES-GCM** or **AES-CCM** instead of CMAC if the payload is secret (e.g. key material during provisioning, user data). Vehicle signals and power commands usually need **authenticity, not secrecy**.
+- **Safety vs security:** keep the AUTOSAR **E2E** CRC/alive counter for random errors (ISO 26262); the CMAC protects against **deliberate** attacks. They complement each other.
+- **AUTOSAR:** SecOC works on PDUs and doesn't care about the bus, so the same SecOC module can protect PDUs sent over an SPI-based IPC driver. See the [SecOC flow](../06_Cryptography/docs/08-flow-diagrams.md#autosar-secoc).
+
+### SPI: key setup at every boot
+
+```mermaid
+sequenceDiagram
+    participant SOC as SoC (key in TEE / HSM, not in Android)
+    participant MCU as Safety MCU (key in HSM / SHE slot)
+    Note over SOC,MCU: End of line: same long-term key K_link injected into both HSMs<br/>(or each side gets a certificate for an ECDH handshake)
+    MCU->>SOC: Nonce N_mcu (from TRNG)
+    SOC->>MCU: Nonce N_soc + CMAC(K_link, N_mcu ‖ N_soc)
+    MCU->>MCU: Verify → SoC proved it holds K_link
+    SOC->>SOC: K_session = KDF(K_link, N_mcu ‖ N_soc)
+    MCU->>MCU: K_session = KDF(K_link, N_mcu ‖ N_soc)
+    Note over SOC,MCU: Counters restart at 0 with a NEW key each boot,<br/>so old recorded frames never verify again
+    SOC->>MCU: Frame: ID ‖ ctr ‖ payload ‖ CMAC(K_session, …)
+    MCU->>MCU: Check MAC + counter, then plausibility of the command
+```
+
+Why a **session key per boot**: the counter can start from zero after every reset without persisting it in flash, and a frame recorded yesterday can't be replayed today. This is the same idea as SHE's KDF and TLS session keys ([HKDF / CMAC flows](../06_Cryptography/docs/08-flow-diagrams.md#hkdf)).
+
+### Performance
+
+| Item | Rough number | Comment |
+|---|---|---|
+| SPI clock | 10–50 MHz | 64-byte payload + 12 bytes overhead takes a few µs to send |
+| AES-CMAC on an MCU HSM | a few µs for 64 bytes | Hardware AES; software AES on a small core is ~10× slower |
+| Overhead per frame | Counter 4 B + MAC 8–16 B | Batch several signals in one frame to amortise it |
+| Heartbeat at 10–100 Hz | negligible | Still authenticate it, otherwise a fake heartbeat can hide a dead SoC |
+
+### Ethernet between SoC and MCU or switch
+
+| Option | Layer | Protects | Notes |
+|---|---|---|---|
+| **MACsec** (802.1AE) + **MKA** (802.1X-2020) | 2 | Integrity, optional encryption (GCM-AES-128/256), replay (packet number) | Line-rate in switch/PHY hardware; protects everything on the link, including SOME/IP, PTP and diagnostics |
+| **IPsec** | 3 | Integrity + encryption per IP flow | More CPU cost; flexible routing |
+| **TLS 1.3 / DTLS 1.3** | 4–7 | Per connection, mutual certificate authentication | Good for SoC ↔ TCU / backend, heavy for small MCUs |
+| **SecOC over SOME/IP** | PDU | Selected signals end-to-end, even across gateways | Same CMAC + freshness as CAN |
+
+### What crypto can't fix
+
+| Situation | Why crypto doesn't help | What does |
+|---|---|---|
+| The SoC host itself is compromised | It holds a valid key and sends correctly MAC'd but **malicious** commands | Keep the key in the **TEE / QNX host, never in Android**; MCU **plausibility checks** (no "power off ADAS" at speed); rate limits; the MCU stays the final authority for safety actions |
+| Attacker probes the PCB and reads the key from flash | Key was stored in normal memory | Keys only in **HSM / SHE slots / TEE**, never on the SPI bus, never in plain flash |
+| GPIO reset/wake line forced by a probe | A wire can't carry a MAC | Fail-safe design: MCU owns resets, SoC only *requests*; detect abnormal toggling |
+| Same-chip IPC between VMs | Both ends share hardware; a key wouldn't separate them | **SMMU, stage-2 page tables, mailbox access control**, strict message parsing |
+
+### Try it: STM32 + Raspberry Pi over SPI
+
+| Step | What to do |
+|---|---|
+| 1 | Pi 4 as "SoC" (SPI master), STM32 B-U585I-IOT02A as "safety MCU" (SPI slave): [home-lab wiring](../01_Home-Lab/Connections.md) |
+| 2 | Put the same 128-bit test key on both (lab only; on the STM32 later in the secure world) |
+| 3 | Pi sends `ID ‖ counter ‖ payload ‖ CMAC` (Python `cryptography` library); STM32 checks it with its AES peripheral |
+| 4 | Attack it: change one payload byte, replay an old frame, send a counter that goes backwards: all must be rejected and logged |
+| 5 | Add the nonce + KDF handshake from the diagram above so the key changes at every boot |
+
+Related code: [CMAC / SecOC lab](../06_Cryptography/labs/04_cmac_secoc.py), [STM32 TrustZone and crypto exercises](../01_Home-Lab/07-STM32-Discovery.md).
 
 ## References
 

@@ -96,6 +96,7 @@ flowchart LR
 |---|---|
 | **SecOC** | AES-CMAC + freshness on safety/security-relevant CAN/Ethernet PDUs ([flow](../06_Cryptography/docs/08-flow-diagrams.md#autosar-secoc)) |
 | **Plausibility checks** | MCU rejects commands that make no sense for the vehicle state (e.g. "open trunk" at 100 km/h) |
+| **SoC ↔ MCU link** | CMAC + counter on SPI frames with a per-boot session key, MACsec on Ethernet, hardware isolation for on-chip IPC: see [Architecture 1.6](01-Architecture.md#16-protecting-the-soc--mcu-link-spi-ethernet-ipc-gpio) |
 | **Firewall / gateway** | Ethernet switch ACLs, VLANs, stateful filtering between IVI and vehicle domains |
 | **MACsec / IPsec / TLS** | Encrypt and authenticate Ethernet links (MACsec at layer 2 is popular for zonal links) |
 | **IDS / IDPS** | AUTOSAR **IdsM** on ECUs + host IDS on the SoC; events to the OEM **VSOC** (vehicle security operations centre) |
