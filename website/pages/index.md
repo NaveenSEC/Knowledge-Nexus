@@ -137,6 +137,14 @@ Use the search box (press <kbd>/</kbd>) to find anything across every topic.
 
     [:octicons-arrow-right-24: Open](15_Arm-Profiles/README.md)
 
+-   :material-file-certificate-outline: **NIST Cybersecurity**
+
+    ---
+
+    63 NIST standards and guidelines with status and key takeaways: post-quantum, crypto modes, random numbers, firmware, IoT, CSF 2.0, AI.
+
+    [:octicons-arrow-right-24: Open](16_NIST-Cybersecurity/README.md)
+
 </div>
 
 [:fontawesome-brands-github: Source on GitHub](https://github.com/naveenkumar-balasubramanian/Knowledge-Nexus){ .md-button }

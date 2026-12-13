@@ -51,6 +51,7 @@ Two Raspberry Pi 4 Model B boards (QNX, and hardened Linux + CAN/UDS tester), OP
 | [Ethical Hacking Lab](13_Ethical-Hacking-Lab/) | [Ethical Hacking Lab](13_Ethical-Hacking-Lab/) | • Methodology and legal boundaries<br>• [Exploitation](13_Ethical-Hacking-Lab/EXPLOITATION.md)<br>• [IoT security research guide](13_Ethical-Hacking-Lab/IoT_Security_Research_Guide.md) | Guide |
 | [New Trends](14_New-Trends/) | [New Trends](14_New-Trends/) | • Post-quantum migration, AI agent security<br>• Confidential computing, SBOMs, UN R155/R156 | Notes + diagram |
 | [Arm Profiles](15_Arm-Profiles/) | [Arm Profiles](15_Arm-Profiles/) | • [A, R, M profiles: how they work, use cases, suppliers](15_Arm-Profiles/README.md)<br>• [Core internals + what to check on Pi 4, QCS6490, STM32 IoT Discovery](15_Arm-Profiles/Arm-Core-Internals.md) | Notes + diagrams |
+| [NIST Cybersecurity](16_NIST-Cybersecurity/) | [NIST publications](16_NIST-Cybersecurity/) | • 63 NIST FIPS / SP / IR documents with status (Dec 2026) and key takeaways<br>• PQC (FIPS 203–207, IR 8547), crypto modes, RNG (SP 800-90A/B/C), firmware, IoT, CSF 2.0, AI | Table + map |
 
 ## Build all C/C++ projects
 
@@ -108,7 +109,8 @@ Knowledge-Nexus/
 ├── 12_Cyberattacks/
 ├── 13_Ethical-Hacking-Lab/
 ├── 14_New-Trends/
-└── 15_Arm-Profiles/
+├── 15_Arm-Profiles/
+└── 16_NIST-Cybersecurity/
 ```
 
 ## Finding things
