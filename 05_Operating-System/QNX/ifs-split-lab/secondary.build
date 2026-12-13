@@ -1,0 +1,24 @@
+###############################################################################
+# SECONDARY IFS - split-IFS lab, Raspberry Pi 4 Model B, QNX SDP 8.0
+#
+# Not bootable: no .bootstrap, no .script. build.sh runs mkifs with
+# PROCESSOR=aarch64le so it picks Arm binaries (without it mkifs may pick
+# the host architecture). Files appear under /ifs2 after mount_ifs.
+###############################################################################
+[prefix=/ifs2]
+[perms=+x]
+
+# marker the primary script waits for
+[perms=0444] IFS2_MARKER = {
+secondary IFS mounted
+}
+
+# everything you removed from rpi4.build goes here, for example:
+ls
+cat
+pidin
+uname
+# <from rpi4.build>  USB, network, sshd binaries and their libraries ...
+
+# test payload that makes the load-time difference visible (32 MB, random)
+[perms=0444] payload.bin=./payload.bin

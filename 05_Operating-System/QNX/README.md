@@ -43,7 +43,8 @@ Security design rules: keep the safety guest's interface to the infotainment gue
 
 ## Hands-on
 
-- **[Build a QNX image from scratch for Raspberry Pi 4 Model B](Build-QNX-Image-Raspberry-Pi-4.md)**: custom target image (full SD image) and BSP route (IFS + buildfile + `mkifs`), flashing, first boot, customising.
+- **[Build a QNX image from scratch for Raspberry Pi 4 Model B](Build-QNX-Image-Raspberry-Pi-4.md)**: custom target image (full SD image) and BSP route (IFS + buildfile + `mkifs`), flashing, first boot, customising, and [how the IFS works](Build-QNX-Image-Raspberry-Pi-4.md#c7-how-the-ifs-works) in QNX's six boot steps.
+- **[Lab: split the IFS and measure the boot time](IFS-Split-Boot-Time-Lab.md)**: primary + secondary IFS with `mount_ifs`, boot markers, laptop timing script, results table.
 
 - **[Home Lab guide 3: QNX 8.0 on a Raspberry Pi](../../01_Home-Lab/03-Raspberry-Pi-QNX.md)**: boot, explore `pidin`, kill and restart drivers, message-passing server/client.
 - Build [ProgramC](../../08_ProgramC/) for QNX with `qcc -Vgcc_ntoaarch64le`: it's portable C17.

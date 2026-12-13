@@ -12,7 +12,7 @@ This page builds a bootable QNX 8.0 system for a **Raspberry Pi 4 Model B**, wri
 |---|---|---|---|
 | **A. Quick Start Target Image (QSTI)** | Nothing: QNX's ready-made `.img` | 15 min | You just want QNX running today |
 | **B. Custom Target Image (CTI)**: *recommended "from scratch"* | The **complete SD-card image**: boot + system + data partitions, drivers, network, SSH, graphics | 1–2 h (first build ~30 min+) | You want your own image you can change and rebuild |
-| **C. Board Support Package (BSP)** | Only the **boot image (IFS)**: kernel, startup code and drivers listed in a buildfile | 1–2 h | You want to understand how a QNX image is put together, step by step |
+| **C. Board Support Package (BSP)** | Only the **boot image (IFS)**: kernel, startup code and drivers listed in a buildfile | 1–2 h | You want to understand how a QNX image is put together, step by step ([how the IFS works](#c7-how-the-ifs-works), [split-IFS boot-time lab](IFS-Split-Boot-Time-Lab.md)) |
 
 Do **B** to get a full working system, then **C** to learn what's inside. Route A is in [Home Lab guide 3](../../01_Home-Lab/03-Raspberry-Pi-QNX.md#install).
 
@@ -268,6 +268,36 @@ cp hello $BSP_ROOT_DIR/install/aarch64le/usr/bin/
 ```
 Add a line `hello` to the file list in `rpi4.build` (and, to run it automatically, `hello` near the end of the `.script` block). Then rebuild with `make` in `$BSP_ROOT_DIR/images`, copy the new `ifs-rpi4.bin` to the card, and boot. Your message appears on the console.
 
+### C7. How the IFS works
+
+The file you just built, `ifs-rpi4.bin`, is an **image filesystem (IFS)**: one read-only image that holds the startup program, the kernel, the boot script, and the drivers, programs and data files the system needs to start. After boot its contents appear as an ordinary read-only directory, **`/proc/boot`**. ([Image Filesystem (IFS)](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/intro/intro_ifs.html), [OS images](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/os_images/images_about.html))
+
+![How the IFS is built, loaded and used on the Pi 4, in QNX's six boot steps](QNX_IFS_Boot_Flow.png)
+
+**The boot process, step by step.** The numbering follows QNX's [The boot process](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/intro/intro_startup_sequence.html):
+
+| QNX step | What QNX says happens | On your Pi 4 |
+|---|---|---|
+| ① **Hardware** | The board checks and initialises itself, then passes control to software at a fixed location | Boot ROM + EEPROM bootloader find the SD card |
+| ② **IPL** | Sets up the minimum hardware, finds the IFS, loads it and jumps to the startup program | **The Pi firmware does this**: `start4.elf` reads `config.txt` and copies `kernel=ifs-rpi4.bin` into RAM. There is no QNX IPL on the Pi |
+| ③ **Startup** | Configures timers, interrupt and cache controllers; hands over to the kernel | `startup-bcm2711-rpi4`; also decompresses the image if you built it with `+compress` |
+| ④ **Kernel** | `procnto` (kernel + process manager) sets itself up, then runs the buildfile's script | `procnto-smp-instr`; the IFS is now visible at `/proc/boot` |
+| ⑤ **Buildfile** | The script starts drivers and processes in order. The system counts as booted when every command has finished | The `.script` block of `rpi4.build`: serial console, SD card, network, shell |
+| ⑥ **SLM** | System Launch and Monitor starts large multi-process applications in a set order, without editing the buildfile | Optional; not in the basic BSP image |
+
+**What to know about the IFS:**
+
+- **Runtime access:** `/proc/boot` behaves like any POSIX directory: `ls /proc/boot`, `cat /proc/boot/.script`. A small directory table inside the image tells the process manager where each file is in memory.
+- **Read-only:** to change a file, edit the buildfile and rebuild. Anything that must be written or kept (logs, settings, user data) goes on a second filesystem: the QNX6 data partition of the CTI image, or a FAT partition mounted with `fs-dos`, as in [L3 of the lab](IFS-Split-Boot-Time-Lab.md#l3-variant-b-write-the-split-buildfiles).
+- **Building:** `mkifs` (make image filesystem) reads the **buildfile** and its command-line options and writes the image ([Building an OS image](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/os_images/image_build.html)). `[+compress]` on the `[virtual=…]` line compresses everything except the startup code and its header, which are needed to decompress the rest ([The bootstrap file](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/buildfiles/nto_bootstrap.html)).
+- **Size is boot time:** copying the IFS into RAM is usually the longest part of the kernel boot, and a very large image can take several seconds. Keep it small. Compression makes the file smaller but costs decompression time, so measure both ([Image Filesystem (IFS)](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/intro/intro_ifs.html)).
+- **Several images:** a **primary IFS** holds the kernel plus only what an essential service needs to come up fast. A **secondary IFS** holds the rest and is loaded later, for example with `mount_ifs`, which loads an IFS file from a block device into RAM and mounts it.
+- **IFS vs. other images:** an IFS is the **bootable OS image**. `mkefs` builds a **flash filesystem** image for raw flash, and `mkqfs` builds other QNX filesystem images. Those are for larger or writable storage. See [Combining multiple image files](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/os_images/multiple_images_combine.html).
+
+### C8. Try it: split the IFS and measure the boot time
+
+Follow the lab: **[Split the IFS and measure the boot time](IFS-Split-Boot-Time-Lab.md)**. You build the BSP image three ways: single image, primary + secondary, and compressed primary + secondary. A script on your laptop timestamps the Pi's serial console over 10 power cycles each, and you compare when the critical function is ready and when the whole system is ready.
+
 ---
 
 ## Troubleshooting
@@ -298,6 +328,9 @@ Add a line `hello` to the file list in `rpi4.build` (and, to run it automaticall
   - Quick Start Target Image guide (flashing, first boot, interacting with the system)
 - CTI repository: https://gitlab.com/qnx/custom-target-image-builds/repo
 - QNX SDP 8.0 BSP User's Guide: Raspberry Pi 4 (build, SD card, transfer): https://www.qnx.com/developers/docs/BSP8.0/
+- QNX, *The boot process* (six boot steps): https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/intro/intro_startup_sequence.html
+- QNX, *Image Filesystem (IFS)*: https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/intro/intro_ifs.html
+- QNX Boot Optimization Guide: https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.fastboot/topic/fb_about.html
 - `mkifs` and buildfile reference: https://www.qnx.com/developers/docs/8.0/ (Utilities Reference → mkifs; Building Embedded Systems)
 - Raspberry Pi firmware: https://github.com/raspberrypi/firmware
 - QNX developer blog (headless Pi, Pi 400 custom image): https://devblog.qnx.com/

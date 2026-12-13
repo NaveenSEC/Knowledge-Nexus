@@ -1,0 +1,66 @@
+###############################################################################
+# PRIMARY IFS - split-IFS lab, Raspberry Pi 4 Model B, QNX SDP 8.0
+#
+# SKELETON. Start from YOUR BSP's images/rpi4.build and copy its exact lines
+# where you see  <from rpi4.build> . Library names, driver options and the
+# serial driver differ between BSP versions; do not guess them.
+#
+# Rule: keep ONLY what the critical function needs, plus what is needed to
+# reach and mount secondary.ifs. Everything else moves to secondary.build.
+###############################################################################
+[image=0x80000]
+[virtual=aarch64le,raw] .bootstrap = {
+    # <from rpi4.build>  e.g. startup-bcm2711-rpi4 -v -D miniuart -W 2500 -u reg
+    startup-bcm2711-rpi4 -v -D miniuart -W 2500 -u reg
+    PATH=/proc/boot:/ifs2 LD_LIBRARY_PATH=/proc/boot:/ifs2 procnto-smp-instr -v
+}
+
+[+script] .script = {
+    display_msg MARK_SCRIPT_START
+
+    # <from rpi4.build>  runtime linker link, environment
+    procmgr_symlink ../../proc/boot/libc.so /usr/lib/ldqnx-64.so.2
+
+    # 1. Console: copy the serial driver line + waitfor/reopen from rpi4.build
+    # <from rpi4.build>  <serial driver> ... &
+    waitfor /dev/ser1
+    reopen /dev/ser1
+
+    # 2. The critical function (stand-in for "camera up" / "CAN alive")
+    bootmark CRITICAL_READY
+
+    # 3. Storage: SD card driver + FAT partition holding secondary.ifs
+    #    (commands from the QNX Pi 4 BSP guide, "Driver Commands")
+    devb-sdmmc-bcm2711 sdio addr=0xfe340000,irq=158,bs=bmstr_base=0xc0000000 disk name=sd
+    waitfor /dev/sd0 3
+    mount -t dos /dev/sd0t12 /fs/sd
+
+    # 4. Load + mount the secondary IFS ([prefix=/ifs2] in secondary.build)
+    mount_ifs -f /fs/sd/secondary.ifs -m /
+    waitfor /ifs2/IFS2_MARKER 5
+    bootmark IFS2_MOUNTED
+
+    # 5. The rest of the system, now started from /ifs2:
+    #    move the remaining driver/service lines of rpi4.build here
+    #    (USB, network, sshd ...). They are found through PATH=/ifs2.
+    # <from rpi4.build>  ...
+
+    bootmark FULL_READY
+    [+session] PATH=/proc/boot:/ifs2 LD_LIBRARY_PATH=/proc/boot:/ifs2 ksh &
+}
+
+# ---------------- files in the PRIMARY image (keep this list small) ----------
+# <from rpi4.build>  C runtime + the libraries the files below need
+libc.so
+# <from rpi4.build>  serial driver binary
+# SD card + block I/O + FAT  (check the exact .so names in rpi4.build)
+devb-sdmmc-bcm2711
+io-blk.so
+cam-disk.so
+libcam.so
+fs-dos.so
+# tools used by the script
+mount
+mount_ifs
+ksh
+bootmark=./bootmark

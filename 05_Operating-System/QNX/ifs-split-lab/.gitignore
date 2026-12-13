@@ -1,0 +1,6 @@
+# build outputs and the random test payload
+payload.bin
+*.ifs
+ifs-rpi4.bin
+bootmark
+results*.csv
