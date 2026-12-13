@@ -1,0 +1,24 @@
+# Knowledge-Nexus: build every C/C++ project with one command.
+#   Visual Studio:  File -> Open -> Folder (this repo)       VS Code: CMake Tools extension
+#   Terminal:       cmake -S . -B build && cmake --build build --config Release
+#   Raspberry Pi / Linux: the same commands (the Windows-only crypto projects are skipped)
+cmake_minimum_required(VERSION 3.16)
+project(KnowledgeNexus LANGUAGES C CXX)
+
+add_subdirectory(ProgramC)
+add_subdirectory(ProgramC++)
+
+if(WIN32)
+  add_subdirectory(Cryptography/C-Programs)
+  add_subdirectory(Cryptography/CPP-Programs)
+else()
+  message(STATUS "Skipping Cryptography C/C++ projects: they use Windows CNG (bcrypt.h)")
+endif()
+
+enable_testing()
+add_test(NAME ProgramC   COMMAND ProgramC all   WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
+add_test(NAME ProgramCpp COMMAND ProgramCpp all WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
+if(WIN32)
+  add_test(NAME CryptoC   COMMAND CryptoC)
+  add_test(NAME CryptoCpp COMMAND CryptoCpp)
+endif()

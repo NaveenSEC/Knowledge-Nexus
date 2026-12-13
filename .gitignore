@@ -34,3 +34,12 @@ AI-Agents/AI-Agents-From-Zero/07_multi_agent/brief.md
 # Website build output
 _site_src/
 site/
+
+# Visual Studio / CMake build output
+.vs/
+build/
+out/
+bin/
+obj/
+*.user
+CMakeSettings.json

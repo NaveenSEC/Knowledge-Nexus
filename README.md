@@ -40,6 +40,16 @@ Every folder has its own README that explains what is inside and how to run it.
 |  | [Ethical Hacking Lab](Others/Ethical-Hacking-Lab/) | • Methodology and legal boundaries<br>• [Exploitation](Others/Ethical-Hacking-Lab/EXPLOITATION.md)<br>• [IoT security research guide](Others/Ethical-Hacking-Lab/IoT_Security_Research_Guide.md) | Guide |
 |  | [New Trends](Others/New-Trends/) | • Post-quantum migration, AI agent security<br>• Confidential computing, SBOMs, UN R155/R156 | To do |
 
+## Build all C/C++ projects
+
+| Way | Opens | Use when |
+|---|---|---|
+| **`Knowledge-Nexus.sln`** (repo root) | All 4 projects in folders *Learning* (ProgramC, ProgramCpp) and *Cryptography* (CryptoC, CryptoCpp) | Day-to-day work in Visual Studio. Right-click a project → **Set as Startup Project**, then Ctrl+F5 |
+| Per-folder `.sln` (`ProgramC/ProgramC.sln`, `ProgramC++/ProgramCpp.sln`, `Cryptography/C-Programs/CryptoC.sln`, `Cryptography/CPP-Programs/CryptoCpp.sln`) | One project | Sharing or studying a single course |
+| **`CMakeLists.txt`** (repo root) | Same projects via CMake | VS "Open Folder", VS Code, **Raspberry Pi / Linux** (`cmake -S . -B build && cmake --build build && ctest --test-dir build`) |
+
+Each project writes its output to its own `bin\<Platform>\<Configuration>\` folder, so every solution builds the same files.
+
 ## Folder layout
 
 ```
