@@ -11,7 +11,7 @@ The repository is published as a searchable website at
 Preview on your own computer:
 
 ```
-pip install mkdocs-material
+pip install mkdocs-material mdx_truly_sane_lists
 python website/prepare.py
 mkdocs serve
 ```

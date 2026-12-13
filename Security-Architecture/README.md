@@ -85,7 +85,7 @@
 
 <img width="720" height="846" alt="image" src="https://github.com/user-attachments/assets/c202ed14-5052-4d80-9d5f-8a41ffae1ae9" />
 
-<img width="2040" height="3378" alt="uds_0x29_acr_ecdsa_p256_sequence" src="https://github.com/user-attachments/assets/4d9c6a75-a683-4f9d-abb6-4ee2af173908" />
+![uds_0x29_acr_ecdsa_p256_sequence](uds_0x29_acr_ecdsa_p256_sequence.png)
 
 The authentication process, depending on unidirectional or bidirectional needs, involves a series of steps including challenge creation, certificate verification, ephemeral key pair generation for session key establishment, and proof of ownership calculation
 
@@ -101,22 +101,22 @@ The authentication process, depending on unidirectional or bidirectional needs, 
 ####### Symmetric cryptography
 
 ### Authentication with PKI Certificate Exchange (APCE) - Unidirectional Mode + Session Keys
-<img width="2040" height="4212" alt="APCE_UNI_Session_keys" src="https://github.com/user-attachments/assets/c80d028f-586a-4619-8e8d-718f32cbb1ce" />
+![APCE_UNI_Session_keys](APCE_UNI_Session_keys.png)
 
 ### Authentication with PKI Certificate Exchange (APCE) - Bidirectional Mode + Session Keys
-<img width="2040" height="4272" alt="APCE_BI_Session_Keys" src="https://github.com/user-attachments/assets/c4abc454-c790-476f-9dad-534b19dc8e68" />
+![APCE_BI_Session_Keys](APCE_BI_Session_Keys.png)
 
 ### Authentication with Challenge-Response (ACR) - Bidirectional Mode + Aymmetric
-<img width="2040" height="3798" alt="ACR_BI_Asymmetric" src="https://github.com/user-attachments/assets/971e032a-9967-46e0-bc9a-c9cc9546deb4" />
+![ACR_BI_Asymmetric](ACR_BI_Asymmetric.png)
 
 ### Authentication with Challenge-Response (ACR) - Unidirectional Mode + Symmetric
-<img width="2040" height="3798" alt="ACR_Uni_Symmetric" src="https://github.com/user-attachments/assets/871fdd47-1e12-4a86-b5d7-0fa9275f522f" />
+![ACR_Uni_Symmetric](ACR_UNI_Symmetric.png)
 
 ### Authentication with Challenge-Response (ACR) - Unidirectional Mode + Aymmetric
-<img width="2040" height="4386" alt="ACR_BI_Symmetric" src="https://github.com/user-attachments/assets/390a6995-16bd-4742-96dd-e47698649088" />
+![ACR_BI_Symmetric](ACR_BI_Symmetric.png)
 
 ### UDS_0x29_Variants_Comparison
-<img width="3188" height="2340" alt="UDS_0x29_Variants_Comparison" src="https://github.com/user-attachments/assets/1a66256c-f0ea-4212-8db1-ff54d4757461" />
+![UDS_0x29_Variants_Comparison](UDS_0x29_Variants_Comparison.png)
 
 ### What I learned
 - UDS Service - 0x27 is Weak and Vulnerable
