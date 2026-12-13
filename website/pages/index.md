@@ -129,6 +129,14 @@ Use the search box (press <kbd>/</kbd>) to find anything across every topic.
 
     [:octicons-arrow-right-24: Open](14_New-Trends/README.md)
 
+-   :material-chip: **Arm Profiles**
+
+    ---
+
+    A, R and M profiles, how Arm cores work inside, chip suppliers, and what to check on the Pi 4, QCS6490 and STM32.
+
+    [:octicons-arrow-right-24: Open](15_Arm-Profiles/README.md)
+
 </div>
 
 [:fontawesome-brands-github: Source on GitHub](https://github.com/naveenkumar-balasubramanian/Knowledge-Nexus){ .md-button }
