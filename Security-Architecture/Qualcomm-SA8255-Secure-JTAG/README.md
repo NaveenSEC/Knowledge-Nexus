@@ -27,6 +27,6 @@ Debug access (JTAG) must be open during development and closed in production, wi
 - [Concept page and comparison with other Qualcomm chips](../Security-Concepts/Secure-JTAG.md)
 - [SA8255 secure boot](../Qualcomm-SA8255-Secure-Boot/)
 - [TEE](../../Hardware-Security-Module/TEE/)
-- [Ethical Hacking Lab](../../Others/Ethical-Hacking-Lab/) (hardware debug attacks)
+- [Ethical Hacking Lab](../../Ethical-Hacking-Lab/) (hardware debug attacks)
 
 Diagram source: [diagram-sources](diagram-sources/)

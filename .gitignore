@@ -43,3 +43,6 @@ bin/
 obj/
 *.user
 CMakeSettings.json
+
+# Python wheels / downloads
+*.whl

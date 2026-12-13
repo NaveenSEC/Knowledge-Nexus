@@ -13,6 +13,22 @@ Use the search box (press <kbd>/</kbd>) to find anything across every topic.
 
 <div class="grid cards" markdown>
 
+-   :material-home-city-outline: **Home Lab**
+
+    ---
+
+    Two Raspberry Pi 4s, STM32 Discovery and the Dragon Q6A in one rack: wiring, network, and 7 step-by-step labs.
+
+    [:octicons-arrow-right-24: Open](Home-Lab/README.md)
+
+-   :material-developer-board: **Development Boards**
+
+    ---
+
+    Radxa Dragon Q6A (QCS6490): specs, comparison with other Qualcomm chips, secure boot, APDP and security verification.
+
+    [:octicons-arrow-right-24: Open](Development-Boards/README.md)
+
 -   :material-shield-lock-outline: **Security Architecture**
 
     ---
@@ -20,14 +36,6 @@ Use the search box (press <kbd>/</kbd>) to find anything across every topic.
     UDS 0x27 / 0x29 diagnostic security, HSM concept, RH850 secure boot, Qualcomm SA8255 secure boot and secure JTAG.
 
     [:octicons-arrow-right-24: Open](Security-Architecture/README.md)
-
--   :material-robot-outline: **AI Agents**
-
-    ---
-
-    LLMs, agents, memory, prompt-injection attacks and multi-agent systems, with runnable projects.
-
-    [:octicons-arrow-right-24: Open](AI-Agents/README.md)
 
 -   :material-chip: **Hardware Security Module**
 
@@ -45,14 +53,6 @@ Use the search box (press <kbd>/</kbd>) to find anything across every topic.
 
     [:octicons-arrow-right-24: Open](Operating-System/README.md)
 
--   :material-lan: **Core Concepts**
-
-    ---
-
-    Networking fundamentals: TCP/IP, automotive Ethernet, DoIP.
-
-    [:octicons-arrow-right-24: Open](Core-Concepts/README.md)
-
 -   :material-lock: **Cryptography**
 
     ---
@@ -61,13 +61,69 @@ Use the search box (press <kbd>/</kbd>) to find anything across every topic.
 
     [:octicons-arrow-right-24: Open](Cryptography/README.md)
 
--   :material-key-chain-variant: **Others**
+-   :material-lan: **Core Concepts**
 
     ---
 
-    Ethical Hacking Lab, cyberattacks and new trends.
+    Networking fundamentals: TCP/IP, CAN, automotive Ethernet, DoIP, SOME/IP.
 
-    [:octicons-arrow-right-24: Open](Others/README.md)
+    [:octicons-arrow-right-24: Open](Core-Concepts/README.md)
+
+-   :material-language-c: **ProgramC**
+
+    ---
+
+    26 C topics from basics to secure and embedded C, plus C89–C23 standards, all self-checking.
+
+    [:octicons-arrow-right-24: Open](ProgramC/README.md)
+
+-   :material-language-cpp: **ProgramC++**
+
+    ---
+
+    26 modern C++ topics from classes to C++20/23, plus C++11–C++23 standards.
+
+    [:octicons-arrow-right-24: Open](ProgramC++/README.md)
+
+-   :material-format-list-checks: **Coding Rules**
+
+    ---
+
+    MISRA C, CERT C, MISRA C++ / AUTOSAR C++14 and CERT C++, with real tool output.
+
+    [:octicons-arrow-right-24: Open](Coding-Rules/README.md)
+
+-   :material-robot-outline: **AI Agents**
+
+    ---
+
+    LLMs, agents, memory, prompt-injection attacks and multi-agent systems, with runnable projects.
+
+    [:octicons-arrow-right-24: Open](AI-Agents/README.md)
+
+-   :material-bug-outline: **Cyberattacks**
+
+    ---
+
+    Attack types, frameworks (STRIDE, TARA, ATT&CK) and vehicle attack case studies.
+
+    [:octicons-arrow-right-24: Open](Cyberattacks/README.md)
+
+-   :material-incognito: **Ethical Hacking Lab**
+
+    ---
+
+    Methodology, exploitation and IoT security research guides.
+
+    [:octicons-arrow-right-24: Open](Ethical-Hacking-Lab/README.md)
+
+-   :material-trending-up: **New Trends**
+
+    ---
+
+    Post-quantum migration, software-defined vehicles, regulation, Rust, AI security.
+
+    [:octicons-arrow-right-24: Open](New-Trends/README.md)
 
 </div>
 

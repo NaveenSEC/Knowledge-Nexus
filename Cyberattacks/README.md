@@ -1,6 +1,6 @@
 # Cyberattacks
 
-A map of attack types, how they are described (frameworks and scoring), and how they apply to **vehicles and embedded systems**, with the controls that stop each step. Hands-on practice lives in the [Ethical Hacking Lab](../Ethical-Hacking-Lab/) and the [Home Lab](../../Home-Lab/).
+A map of attack types, how they are described (frameworks and scoring), and how they apply to **vehicles and embedded systems**, with the controls that stop each step. Hands-on practice lives in the [Ethical Hacking Lab](../Ethical-Hacking-Lab/) and the [Home Lab](../Home-Lab/).
 
 ![Vehicle attack surface](Vehicle_Attack_Surface.png)
 
@@ -12,11 +12,11 @@ A map of attack types, how they are described (frameworks and scoring), and how 
 | **Social engineering** | Phishing, pretexting, malicious dealer tools | Training, MFA, signed tools |
 | **Network attacks** | Scanning, **MITM / ARP spoofing**, DNS spoofing, session hijack | TLS 1.3, MACsec, port security, IDS |
 | **Denial of service** | SYN flood, DDoS on backends, **CAN bus flooding**, bus-off attacks | Rate limiting, gateway filtering, CAN IDS |
-| **Software exploitation** | Buffer overflows, use-after-free, format strings, injection | [Coding Rules](../../Coding-Rules/), sanitizers, fuzzing, ASLR/CFI |
+| **Software exploitation** | Buffer overflows, use-after-free, format strings, injection | [Coding Rules](../Coding-Rules/), sanitizers, fuzzing, ASLR/CFI |
 | **Supply chain** | Compromised libraries, build systems or update servers | SBOM, signed builds, reproducible builds, SLSA |
 | **Hardware attacks** | **Side channels** (power, EM, timing), **fault injection** (voltage/clock glitch, laser), **JTAG/UART** access, flash dump | Locked debug, secure boot, glitch detectors, constant-time crypto, HSM |
 | **Automotive-specific** | CAN injection, **key-fob relay / roll-jam**, telematics compromise, UDS abuse (weak 0x27), TPMS spoofing, malicious OBD dongles | Gateway, SecOC, UDS 0x29, UWB distance bounding, IDS + VSOC |
-| **Attacks on AI** | Prompt injection, tool misuse, data/memory poisoning, model extraction | See [AI-Agents attacks and defences](../../AI-Agents/) |
+| **Attacks on AI** | Prompt injection, tool misuse, data/memory poisoning, model extraction | See [AI-Agents attacks and defences](../AI-Agents/) |
 
 ## How attacks are described and rated
 
@@ -53,9 +53,9 @@ A map of attack types, how they are described (frameworks and scoring), and how 
 ## Hands-on
 
 - [Ethical Hacking Lab](../Ethical-Hacking-Lab/): exploitation and IoT research guides.
-- [Home Lab guide 5](../../Home-Lab/05-CAN-and-Automotive-Network.md): CAN replay/flooding, the weak 0x27 bypass and its fixes, network attacks on the lab subnet.
-- [Cryptography labs](../../Cryptography/labs/): padding oracle, nonce reuse, length extension, ECDSA key recovery.
-- [MAS Consensus Attack Lab](../../AI-Agents/MAS-Consensus-Attack-Lab/): Byzantine attacks on multi-agent systems.
+- [Home Lab guide 5](../Home-Lab/05-CAN-and-Automotive-Network.md): CAN replay/flooding, the weak 0x27 bypass and its fixes, network attacks on the lab subnet.
+- [Cryptography labs](../Cryptography/labs/): padding oracle, nonce reuse, length extension, ECDSA key recovery.
+- [MAS Consensus Attack Lab](../AI-Agents/MAS-Consensus-Attack-Lab/): Byzantine attacks on multi-agent systems.
 
 ## References
 

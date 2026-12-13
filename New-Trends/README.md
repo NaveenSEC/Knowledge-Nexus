@@ -15,12 +15,12 @@ What is changing in the field now, why it matters, and where in this repo to sta
 | Hybrid TLS (X25519 + ML-KEM) | Deployed in major browsers and servers | Protects today's traffic against "harvest now, decrypt later" |
 
 **Automotive angle:** a car designed today is on the road for 15–20 years. Boot ROMs and HSM firmware need **crypto agility** (algorithm and key-size changes through updates) and room for much larger keys and signatures (ML-DSA-65 signatures are about 3.3 KB vs 64 bytes for ECDSA P-256).
-→ [Cryptography: post-quantum](../../Cryptography/docs/03-post-quantum/overview.md), [lab 09](../../Cryptography/labs/09_post_quantum.py)
+→ [Cryptography: post-quantum](../Cryptography/docs/03-post-quantum/overview.md), [lab 09](../Cryptography/labs/09_post_quantum.py)
 
 ## 2. Software-defined vehicles (SDV) and zonal architectures
 
 Fewer, more powerful computers (central compute + zone controllers), Ethernet backbones, frequent OTA updates and third-party apps. More software means a bigger attack surface, so isolation (hypervisors, containers), signed updates (UN R156) and runtime monitoring (IdsM, VSOC) become central.
-→ [AUTOSAR](../../Operating-System/AUTOSAR/), [QNX](../../Operating-System/QNX/), [Home Lab](../../Home-Lab/) (the Pis can act as zone controllers)
+→ [AUTOSAR](../Operating-System/AUTOSAR/), [QNX](../Operating-System/QNX/), [Home Lab](../Home-Lab/) (the Pis can act as zone controllers)
 
 ## 3. Regulation becomes engineering work
 
@@ -34,11 +34,11 @@ Fewer, more powerful computers (central compute + zone controllers), Ethernet ba
 
 ## 4. Memory-safe languages
 
-Most critical C/C++ vulnerabilities are memory-safety bugs. **Rust** is now accepted in the Linux kernel, Android and firmware projects. Meanwhile, C/C++ code is hardened with [coding rules](../../Coding-Rules/), sanitizers and hardware features such as **Arm MTE** (memory tagging) and **PAC/BTI** (pointer authentication, branch target identification).
+Most critical C/C++ vulnerabilities are memory-safety bugs. **Rust** is now accepted in the Linux kernel, Android and firmware projects. Meanwhile, C/C++ code is hardened with [coding rules](../Coding-Rules/), sanitizers and hardware features such as **Arm MTE** (memory tagging) and **PAC/BTI** (pointer authentication, branch target identification).
 
 ## 5. Confidential computing
 
-Workloads that stay encrypted even from the cloud host or hypervisor: **AMD SEV-SNP**, **Intel TDX**, **Arm CCA** (realms). The attestation ideas match vehicle backends and edge AI. → [TEE](../../Hardware-Security-Module/TEE/)
+Workloads that stay encrypted even from the cloud host or hypervisor: **AMD SEV-SNP**, **Intel TDX**, **Arm CCA** (realms). The attestation ideas match vehicle backends and edge AI. → [TEE](../Hardware-Security-Module/TEE/)
 
 ## 6. AI and security, both directions
 
@@ -47,7 +47,7 @@ Workloads that stay encrypted even from the cloud host or hypervisor: **AMD SEV-
 | Prompt injection, tool misuse, data/memory poisoning, model theft, insecure agent-to-agent protocols (OWASP Top 10 for LLM applications) | Faster log triage and alert correlation in a VSOC, AI-assisted fuzzing and code review, threat-model drafting |
 | Edge AI on NPUs (e.g. the QCS6490 on the Dragon Q6A): model integrity, secure model updates | Anomaly detection on CAN/Ethernet traffic |
 
-→ [AI-Agents](../../AI-Agents/) (attacks, defences, multi-agent consensus attacks), [LLM Engineering Path](../../AI-Agents/LLM-Engineering-Path/) (guardrails, evaluation)
+→ [AI-Agents](../AI-Agents/) (attacks, defences, multi-agent consensus attacks), [LLM Engineering Path](../AI-Agents/LLM-Engineering-Path/) (guardrails, evaluation)
 
 ## 7. Supply-chain security
 
