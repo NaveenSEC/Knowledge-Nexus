@@ -1,0 +1,6 @@
+{"question": "Which UDS service do I use to read fault codes?", "expected": "0x19"}
+{"question": "How do I unlock protected services using a seed?", "expected": "0x27"}
+{"question": "Which service begins flashing new software?", "expected": "0x34"}
+{"question": "How can I read a value such as the part number?", "expected": "0x22"}
+{"question": "Which service changes the diagnostic session?", "expected": "0x10"}
+{"question": "How do I delete all DTCs?", "expected": "0x14"}

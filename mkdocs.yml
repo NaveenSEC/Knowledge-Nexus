@@ -94,6 +94,7 @@ nav:
           - 05 One attack: AI-Agents/AI-Agents-From-Zero/05_one_attack/README.md
           - 06 Many attacks: AI-Agents/AI-Agents-From-Zero/06_many_attacks/README.md
           - 07 Multi-agent system: AI-Agents/AI-Agents-From-Zero/07_multi_agent/README.md
+      - LLM Engineering Path: AI-Agents/LLM-Engineering-Path/README.md
       - Simple MAS:
           - AI-Agents/Simple MAS/README.md
           - How to run: AI-Agents/Simple MAS/HOW_TO_RUN.md

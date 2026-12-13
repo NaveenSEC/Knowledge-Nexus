@@ -1,0 +1,30 @@
+{"question": "How do I switch the ECU to the programming session?", "answer": "Use service 0x10 (DiagnosticSessionControl)."}
+{"question": "Which service restarts the ECU?", "answer": "Use service 0x11 (ECUReset)."}
+{"question": "How do I erase stored fault codes?", "answer": "Use service 0x14 (ClearDiagnosticInformation)."}
+{"question": "Which service reads diagnostic trouble codes?", "answer": "Use service 0x19 (ReadDTCInformation)."}
+{"question": "How do I read the VIN from an ECU?", "answer": "Use service 0x22 (ReadDataByIdentifier)."}
+{"question": "Which service reads raw memory at an address?", "answer": "Use service 0x23 (ReadMemoryByAddress)."}
+{"question": "Which service unlocks the ECU with seed and key?", "answer": "Use service 0x27 (SecurityAccess)."}
+{"question": "How do I stop the ECU sending normal CAN messages?", "answer": "Use service 0x28 (CommunicationControl)."}
+{"question": "Which service authenticates the tester with certificates?", "answer": "Use service 0x29 (Authentication)."}
+{"question": "How do I write a data identifier?", "answer": "Use service 0x2E (WriteDataByIdentifier)."}
+{"question": "Which service forces an actuator output for testing?", "answer": "Use service 0x2F (InputOutputControlByIdentifier)."}
+{"question": "How do I start an erase-memory routine?", "answer": "Use service 0x31 (RoutineControl)."}
+{"question": "Which service starts a firmware download to the ECU?", "answer": "Use service 0x34 (RequestDownload)."}
+{"question": "Which service starts reading a block out of the ECU?", "answer": "Use service 0x35 (RequestUpload)."}
+{"question": "Which service sends the data blocks during flashing?", "answer": "Use service 0x36 (TransferData)."}
+{"question": "How do I finish a data transfer?", "answer": "Use service 0x37 (RequestTransferExit)."}
+{"question": "How do I keep a non-default session alive?", "answer": "Use service 0x3E (TesterPresent)."}
+{"question": "How do I stop the ECU from storing new DTCs during flashing?", "answer": "Use service 0x85 (ControlDTCSetting)."}
+{"question": "Which service writes raw memory at an address?", "answer": "Use service 0x3D (WriteMemoryByAddress)."}
+{"question": "Which service opens the extended diagnostic session?", "answer": "Use service 0x10 (DiagnosticSessionControl)."}
+{"question": "How do I perform a hard reset of the ECU?", "answer": "Use service 0x11 (ECUReset)."}
+{"question": "Which service lists the DTCs that are currently active?", "answer": "Use service 0x19 (ReadDTCInformation)."}
+{"question": "How do I read the software version DID?", "answer": "Use service 0x22 (ReadDataByIdentifier)."}
+{"question": "Which service performs challenge-response authentication?", "answer": "Use service 0x29 (Authentication)."}
+{"question": "Which service requests a seed for security access?", "answer": "Use service 0x27 (SecurityAccess)."}
+{"question": "How do I run a self-test routine on the ECU?", "answer": "Use service 0x31 (RoutineControl)."}
+{"question": "Which service clears the fault memory?", "answer": "Use service 0x14 (ClearDiagnosticInformation)."}
+{"question": "How do I write a calibration value by DID?", "answer": "Use service 0x2E (WriteDataByIdentifier)."}
+{"question": "Which service is sent periodically so the session does not time out?", "answer": "Use service 0x3E (TesterPresent)."}
+{"question": "Which service turns DTC recording off?", "answer": "Use service 0x85 (ControlDTCSetting)."}

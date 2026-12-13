@@ -7,35 +7,36 @@ Every folder has its own README that explains what is inside and how to run it.
 
 ## Contents
 
-| Area | Topic | What's inside | Status |
+| Area | Topic | Topics inside | Status |
 |---|---|---|---|
-| [Security Architecture](Security-Architecture/) | [Security Concepts](Security-Architecture/Security-Concepts/) | Secure boot, secure JTAG, root of trust: concept + Qualcomm chip comparison | Concept pages |
-| | [Diagnostic Sessions](Security-Architecture/Diagnostic-Sessions/) | UDS 0x27 / 0x29 security, sequence and comparison diagrams | Notes + diagrams |
-| | [HSM Concept](Security-Architecture/HSM-Concept/) | How an HSM works inside an MCU | Overview |
-| | [RH850 Secure Boot](Security-Architecture/RH850-Secure-Boot/) | HSM-checked boot on Renesas RH850 | Overview |
-| | [Qualcomm SA8255 Secure Boot](Security-Architecture/Qualcomm-SA8255-Secure-Boot/) | Chain of trust on SA8255 | Overview |
-| | [Qualcomm SA8255 Secure JTAG](Security-Architecture/Qualcomm-SA8255-Secure-JTAG/) | Debug lock and signed unlock | Overview |
-| [AI Agents](AI-Agents/) | [AI Agents From Zero](AI-Agents/AI-Agents-From-Zero/) | 8-step course: Python, LLMs, fine-tuning, agents, memory, attacks, multi-agent systems (with slides) | Course |
-| | [Simple MAS](AI-Agents/Simple%20MAS/) | Planner, Researcher, Writer, Reviewer agents with demo, Claude API and local-model backends | Project |
-| | [Tiny LLM Agent](AI-Agents/Tiny_LLM_Agent/) | Miniature GPT in numpy as the brain of a CAN-bus attack detector | Project |
-| | [Backprop Detection MAS](AI-Agents/Backprop_Detection_MAS/) | 20 backprop-trained agents voting on CAN-bus attacks | Project |
-| | [MAS Consensus Attack Lab](AI-Agents/MAS-Consensus-Attack-Lab/) | Byzantine attack on distributed consensus, with the W-MSR defense | Project |
-| | [Reading list](AI-Agents/Basics.md) | Papers and visual explainers on LLMs | Notes |
-| [Development Boards](Development-Boards/) | [Dragon Q6A (QCS6490)](Development-Boards/Dragon-Q6A-QCS6490/) | Edge-AI board; specs, use in this repo, comparison with SA8775P/SA8255P and other Qualcomm chips | Overview + comparison |
-| [Hardware Security Module](Hardware-Security-Module/) | [SHE](Hardware-Security-Module/SHE/) | SHE key update protocol M1–M5, Python + C99, with tests | Project |
-| | [TEE](Hardware-Security-Module/TEE/) | Trusted execution environments | To do |
-| | [OP-TEE](Hardware-Security-Module/OP-TEE/) | Open-source TEE for Arm TrustZone | To do |
-| | [QTEE](Hardware-Security-Module/QTEE/) | Qualcomm TEE | To do |
-| | [HSM](Hardware-Security-Module/HSM/) | Hardware security modules | To do |
-| [Operating System](Operating-System/) | [QNX](Operating-System/QNX/) | Microkernel RTOS security | To do |
-| | [Linux](Operating-System/Linux/) | Linux security mechanisms | To do |
-| | [Android](Operating-System/Android/) | Android platform security | To do |
-| | [AUTOSAR](Operating-System/AUTOSAR/) | Classic and Adaptive AUTOSAR security | To do |
-| [Core Concepts](Core-Concepts/) | [TCP_IP](Core-Concepts/TCP_IP/) | Networking fundamentals | To do |
-| [Others](Others/) | [Cyberattacks](Others/Cyberattacks/) | Attack types and frameworks | To do |
-| | [Ethical Hacking Lab](Others/Ethical-Hacking-Lab/) | IoT and embedded vulnerability research method | Guide |
-| | [Cryptography](Others/Cryptography/) | Symmetric, asymmetric, post-quantum, TLS, comparisons | Guide |
-| | [New Trends](Others/New-Trends/) | Emerging topics to watch | To do |
+| [Security Architecture](Security-Architecture/) | [Security Concepts](Security-Architecture/Security-Concepts/) | • [Secure Boot](Security-Architecture/Security-Concepts/Secure-Boot.md)<br>• [Secure JTAG](Security-Architecture/Security-Concepts/Secure-JTAG.md)<br>• [Root of Trust and Fuses](Security-Architecture/Security-Concepts/Root-of-Trust.md)<br>• Qualcomm chip comparison | Concept pages |
+|  | [Diagnostic Sessions](Security-Architecture/Diagnostic-Sessions/) | • ISO 14229 family, UDS client–server<br>• Sessions (0x10)<br>• 0x27 Security Access variants<br>• Why 0x29 replaced 0x27<br>• 0x29 variants: APCE uni/bi, ACR uni/bi<br>• ACR ECDSA P-256 sequence | Notes + 12 diagrams |
+|  | [HSM Concept](Security-Architecture/HSM-Concept/) | • Host vs HSM core<br>• Key store, crypto engines, TRNG<br>• Security services<br>• SHE vs HSM, EVITA | Overview |
+|  | [RH850 Secure Boot](Security-Architecture/RH850-Secure-Boot/) | • HSM-first boot flow<br>• Bootloader and application checks<br>• Failure handling, reference updates | Overview |
+|  | [Qualcomm SA8255 Secure Boot](Security-Architecture/Qualcomm-SA8255-Secure-Boot/) | • Fused root of trust<br>• PBL → XBL → QTEE → OS<br>• Signed images, anti-rollback | Overview |
+|  | [Qualcomm SA8255 Secure JTAG](Security-Architecture/Qualcomm-SA8255-Secure-JTAG/) | • Debug lifecycle<br>• Signed debug policy<br>• Debug domains, key protection | Overview |
+| [AI Agents](AI-Agents/) | [AI Agents From Zero](AI-Agents/AI-Agents-From-Zero/) | • [00 Python basics](AI-Agents/AI-Agents-From-Zero/00_python_basics/)<br>• [01 LLM basics](AI-Agents/AI-Agents-From-Zero/01_llm_basics/)<br>• [02 Fine-tuning](AI-Agents/AI-Agents-From-Zero/02_fine_tuning/)<br>• [03 First agent](AI-Agents/AI-Agents-From-Zero/03_first_agent/)<br>• [04 Agent memory](AI-Agents/AI-Agents-From-Zero/04_agent_memory/)<br>• [05 One attack](AI-Agents/AI-Agents-From-Zero/05_one_attack/)<br>• [06 Many attacks](AI-Agents/AI-Agents-From-Zero/06_many_attacks/)<br>• [07 Multi-agent system](AI-Agents/AI-Agents-From-Zero/07_multi_agent/)<br>• Slides (docs/) | Course |
+|  | [LLM Engineering Path](AI-Agents/LLM-Engineering-Path/) | • How LLMs work: tokenization, embeddings, transformer, self-attention<br>• Training: pretraining, instruction tuning, fine-tuning, LoRA, QLoRA<br>• Serving: quantization, inference optimization, vLLM<br>• Apps: RAG, function calling, MCP, agentic workflows<br>• Shipping: evaluation, guardrails, production deployment | 19-step path |
+|  | [Simple MAS](AI-Agents/Simple%20MAS/) | • Planner, Researcher, Writer, Reviewer<br>• A: demo mode · B: Claude API · C: local model | Project |
+|  | [Tiny LLM Agent](AI-Agents/Tiny_LLM_Agent/) | • TinyGPT in numpy, layer by layer<br>• CAN-bus attack detection agent | Project |
+|  | [Backprop Detection MAS](AI-Agents/Backprop_Detection_MAS/) | • 20 backprop-trained detector agents<br>• Coordinator voting on CAN-bus attacks | Project |
+|  | [MAS Consensus Attack Lab](AI-Agents/MAS-Consensus-Attack-Lab/) | • Single agent → consensus<br>• Byzantine attacks<br>• W-MSR defense, experiments | Project |
+|  | [Reading list](AI-Agents/Basics.md) | • Transformer and GPT explainers<br>• Key papers | Notes |
+| [Development Boards](Development-Boards/) | [Dragon Q6A (QCS6490)](Development-Boards/Dragon-Q6A-QCS6490/) | • Specifications<br>• Edge AI and security practice<br>• [Comparison with SA8775P, SA8255P and other Qualcomm chips](Development-Boards/Dragon-Q6A-QCS6490/Comparison.md) | Overview + comparison |
+| [Hardware Security Module](Hardware-Security-Module/) | [SHE](Hardware-Security-Module/SHE/) | • Key update protocol M1–M5<br>• [Protocol walkthrough](Hardware-Security-Module/SHE/docs/PROTOCOL.md)<br>• Python + C99, emulator, tests | Project |
+|  | [TEE](Hardware-Security-Module/TEE/) | • TrustZone, SGX, SEV<br>• GlobalPlatform APIs, trusted apps, attestation | To do |
+|  | [OP-TEE](Hardware-Security-Module/OP-TEE/) | • Architecture, TF-A boot<br>• QEMU build, hello-world TA | To do |
+|  | [QTEE](Hardware-Security-Module/QTEE/) | • Snapdragon boot chain<br>• Trusted apps, comparison with OP-TEE | To do |
+|  | [HSM](Hardware-Security-Module/HSM/) | • Automotive and data-centre HSMs<br>• Key lifecycle, FIPS 140-3 | To do |
+| [Operating System](Operating-System/) | [QNX](Operating-System/QNX/) | • Microkernel, message passing<br>• secpol, hypervisor | To do |
+|  | [Linux](Operating-System/Linux/) | • Permissions, SELinux/AppArmor<br>• Namespaces, seccomp, dm-verity, IMA | To do |
+|  | [Android](Operating-System/Android/) | • App sandbox, SELinux, AVB<br>• Keystore/KeyMint, Android Automotive | To do |
+|  | [AUTOSAR](Operating-System/AUTOSAR/) | • Classic vs Adaptive<br>• Crypto stack, SecOC, KeyM, IdsM | To do |
+| [Core Concepts](Core-Concepts/) | [TCP_IP](Core-Concepts/TCP_IP/) | • OSI vs TCP/IP, IP, TCP/UDP<br>• DoIP, SOME/IP, network attacks | To do |
+| [Others](Others/) | [Cyberattacks](Others/Cyberattacks/) | • Attack types<br>• Automotive and AI attacks<br>• MITRE ATT&CK, TARA | To do |
+|  | [Ethical Hacking Lab](Others/Ethical-Hacking-Lab/) | • Methodology and legal boundaries<br>• [Exploitation](Others/Ethical-Hacking-Lab/EXPLOITATION.md)<br>• [IoT security research guide](Others/Ethical-Hacking-Lab/IoT_Security_Research_Guide.md) | Guide |
+|  | [Cryptography](Others/Cryptography/) | • Symmetric: [block ciphers](Others/Cryptography/docs/01-symmetric/block-ciphers.md), [modes](Others/Cryptography/docs/01-symmetric/modes-of-operation.md), [stream ciphers](Others/Cryptography/docs/01-symmetric/stream-ciphers.md)<br>• Asymmetric: [RSA](Others/Cryptography/docs/02-asymmetric/rsa.md), [Diffie-Hellman](Others/Cryptography/docs/02-asymmetric/diffie-hellman.md), [ECC](Others/Cryptography/docs/02-asymmetric/ecc.md), [ElGamal & DSA](Others/Cryptography/docs/02-asymmetric/elgamal-and-dsa.md)<br>• Post-quantum: [overview](Others/Cryptography/docs/03-post-quantum/overview.md), [ML-KEM](Others/Cryptography/docs/03-post-quantum/ml-kem.md), [signatures](Others/Cryptography/docs/03-post-quantum/pq-signatures.md), [hybrid](Others/Cryptography/docs/03-post-quantum/hybrid.md)<br>• [Hashes, MACs, KDFs](Others/Cryptography/docs/04-supporting-primitives.md), [TLS](Others/Cryptography/docs/05-tls.md), [comparisons](Others/Cryptography/docs/06-comparisons.md) | Guide |
+|  | [New Trends](Others/New-Trends/) | • Post-quantum migration, AI agent security<br>• Confidential computing, SBOMs, UN R155/R156 | To do |
 
 ## Folder layout
 
@@ -50,6 +51,7 @@ Knowledge-Nexus/
 │   └── Qualcomm-SA8255-Secure-JTAG/
 ├── AI-Agents/
 │   ├── AI-Agents-From-Zero/
+│   ├── LLM-Engineering-Path/
 │   ├── Simple MAS/
 │   ├── Tiny_LLM_Agent/
 │   ├── Backprop_Detection_MAS/

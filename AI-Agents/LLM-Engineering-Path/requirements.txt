@@ -1,0 +1,12 @@
+# Laptop (CPU) steps. Install CPU PyTorch first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+ollama
+numpy
+matplotlib
+transformers
+peft
+mcp
+fastapi
+uvicorn
+pydantic
+httpx
