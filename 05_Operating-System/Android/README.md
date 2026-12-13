@@ -49,6 +49,7 @@ adb shell getprop ro.build.version.security_patch      # patch level
 
 ## Hands-on
 
+- **[Build Android (AOSP) for Raspberry Pi 4](Build-Android-Image-Raspberry-Pi-4.md)**: Raspberry Vanilla tablet/TV/car build, boot flow (init stages, zygote, system_server), boot-stage timing over adb.
 - **[Home Lab guide 6, part C](../../01_Home-Lab/06-Dragon-Q6A.md#part-c-android)**: Android on the Dragon Q6A.
 - [QTEE](../../04_Hardware-Security-Module/QTEE/): the TEE that backs Keystore/KeyMint on Snapdragon.
 - [AI-Agents](../../11_AI-Agents/) mobile and agent security topics.

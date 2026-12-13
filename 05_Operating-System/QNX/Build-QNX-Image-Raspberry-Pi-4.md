@@ -33,6 +33,13 @@ Do **B** to get a full working system, then **C** to learn what's inside. Route 
 
 **Windows users:** QNX's docs state Linux as the host. **WSL2 + Ubuntu 22.04/24.04** gives you that Linux on your Windows laptop, but QNX doesn't list it explicitly, so I haven't confirmed it. If anything fails in WSL, use a Linux PC or a Linux VM. Keep the build inside the WSL home folder (`~/`), not under `/mnt/c`, because it's much faster.
 
+**Oracle VirtualBox (or VMware) also works:** an Ubuntu 22.04/24.04 VM is a real Linux host, which is all the CTI asks for (QNX's docs don't mention VMs either way; I haven't tested it).
+- Give the VM 4+ CPUs, 8 GB RAM if possible, and a 60 GB+ disk.
+- Build on the VM's own disk (`~/qnx/...`), not in a shared folder (`/media/sf_*`): shared folders are slow and can break file permissions.
+- Use the NAT network adapter (default). The build downloads packages with your myQNX login.
+- To flash, copy `build/rpi4/rpi4.img` to Windows through a shared folder and write it with Raspberry Pi Imager on Windows. That's easier than passing the card reader through to the VM.
+- If WSL2/Hyper-V is enabled in Windows, VirtualBox runs on Hyper-V and can be slower. If the build crawls, try WSL2 instead.
+
 ---
 
 ## Route B: build the full image with the Custom Target Image (CTI)

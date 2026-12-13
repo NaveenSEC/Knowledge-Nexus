@@ -1,0 +1,61 @@
+/* Classic AUTOSAR startup, simulated with Trampoline (OSEK/VDX + AUTOSAR OS 4.2 API)
+ * on its POSIX target, i.e. as a normal Linux process on the Pi 4.
+ * Structure copied from Trampoline's examples/posix/periodic. NOT TESTED in this repo:
+ * see the AUTOSAR page for how to build it.                                         */
+OIL_VERSION = "2.5";
+
+IMPLEMENTATION trampoline {
+  TASK { UINT32 STACKSIZE = 32768; };
+  ISR  { UINT32 STACKSIZE = 32768; };
+};
+
+CPU ecu_startup {
+  OS config {
+    STATUS = EXTENDED;
+    BUILD = TRUE {
+      APP_SRC = "ecu_startup.c";
+      TRAMPOLINE_BASE_PATH = "../trampoline";   /* path to your trampoline clone */
+      CFLAGS = "-ggdb";
+      APP_NAME = "ecu_startup_exe";
+      LINKER = "gcc";
+      SYSTEM = PYTHON;
+    };
+  };
+
+  APPMODE stdAppmode {};
+
+  /* StartPostOS: the first task after StartOS = where EcuM_StartupTwo() runs */
+  TASK InitTask {
+    PRIORITY = 10;
+    AUTOSTART = TRUE { APPMODE = stdAppmode; };
+    ACTIVATION = 1;
+    SCHEDULE = FULL;
+  };
+
+  /* cyclic "runnable" task, started by the BSW/RTE once init is done */
+  TASK Task10ms {
+    PRIORITY = 5;
+    AUTOSTART = FALSE;
+    ACTIVATION = 1;
+    SCHEDULE = FULL;
+  };
+
+  TASK StopTask {
+    PRIORITY = 20;
+    AUTOSTART = FALSE;
+    ACTIVATION = 1;
+    SCHEDULE = FULL;
+  };
+
+  ALARM Alarm10ms {
+    COUNTER = SystemCounter;
+    ACTION = ACTIVATETASK { TASK = Task10ms; };
+    AUTOSTART = FALSE;
+  };
+
+  ALARM AlarmStop {
+    COUNTER = SystemCounter;
+    ACTION = ACTIVATETASK { TASK = StopTask; };
+    AUTOSTART = FALSE;
+  };
+};

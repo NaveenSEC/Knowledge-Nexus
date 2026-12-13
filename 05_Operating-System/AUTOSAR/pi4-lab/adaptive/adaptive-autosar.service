@@ -1,0 +1,32 @@
+# systemd unit: starts the Adaptive AUTOSAR demo platform (its Execution Management) at boot.
+# Install:  sudo cp adaptive-autosar.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#           sudo systemctl enable adaptive-autosar
+#
+# VARIANT A (as shipped): normal ordering, waits for the network to be online.
+# VARIANT B (early start): uncomment the three lines marked [B] and comment out the [A] lines.
+# Markers go to the serial console so boot_times.py on the laptop can time them.
+
+[Unit]
+Description=Adaptive AUTOSAR demo platform (Execution Management) - home lab
+# [A] default ordering
+After=network-online.target
+Wants=network-online.target
+# [B] early start: only needs local filesystems
+#DefaultDependencies=no
+#After=local-fs.target
+#Before=sysinit.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/Adaptive-AUTOSAR
+ExecStartPre=/usr/local/bin/bootmark EM_START
+# The demo asks for a Volvo Extended Vehicle API key and token on stdin. Keep them in a
+# root-only file (chmod 600), never in git. Behaviour without a valid key: not tested here.
+EnvironmentFile=-/etc/adaptive-autosar.env
+ExecStart=/bin/sh -c 'printf "%%s\n%%s\n" "$VCC_API_KEY" "$VCC_TOKEN" | ./build/adaptive_autosar ./configuration/execution_manifest.arxml ./configuration/extended_vehicle_manifest.arxml ./configuration/diagnostic_manager_manifest.arxml ./configuration/health_monitoring_manifest.arxml'
+ExecStartPost=/usr/local/bin/bootmark EM_RUNNING
+StandardOutput=journal+console
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

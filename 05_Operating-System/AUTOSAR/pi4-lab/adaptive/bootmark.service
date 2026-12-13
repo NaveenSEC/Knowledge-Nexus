@@ -1,0 +1,12 @@
+# Marks "Linux userspace reached multi-user" on the serial console (compare with EM_START).
+[Unit]
+Description=Boot marker: multi-user reached
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/bootmark FULL_READY
+StandardOutput=journal+console
+
+[Install]
+WantedBy=multi-user.target

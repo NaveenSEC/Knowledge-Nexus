@@ -65,6 +65,7 @@ See the [Diagnostic Sessions folder](../../03_Security-Architecture/Diagnostic-S
 
 ## Hands-on
 
+- **[AUTOSAR on Raspberry Pi 4](AUTOSAR-on-Raspberry-Pi-4.md)**: Adaptive platform on Linux (Execution Management start-up, boot-time lab) and the Classic startup order simulated with Trampoline.
 - [SHE project](../../04_Hardware-Security-Module/SHE/): the key update protocol (M1–M5) and CMAC that a Crypto Driver talks to.
 - [Crypto lab 04](../../06_Cryptography/labs/04_cmac_secoc.py): SecOC with replay and tamper detection.
 - [Home Lab guide 5](../../01_Home-Lab/05-CAN-and-Automotive-Network.md) and [guide 7](../../01_Home-Lab/07-STM32-Discovery.md): CAN, UDS and an MCU "ECU".

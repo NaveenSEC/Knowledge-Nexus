@@ -35,7 +35,7 @@ The **32 MB random payload** is a stand-in for large content (maps, models, asse
 | [`secondary.build`](ifs-split-lab/secondary.build) | Skeleton secondary buildfile (`[prefix=/ifs2]`, marker file, payload) |
 | [`bootmark.c`](ifs-split-lab/bootmark.c) | Prints `MARK_<name> t=<ms>` using `ClockCycles()` |
 | [`build.sh`](ifs-split-lab/build.sh) | Creates the payload, builds `bootmark`, runs `mkifs` for both images |
-| [`boot_times.py`](ifs-split-lab/boot_times.py) | Laptop side: timestamps console lines over N power cycles, writes CSV, prints medians |
+| [`boot_times.py`](../boot-timing/boot_times.py) (shared with the Linux and AUTOSAR labs) | Laptop side: timestamps console lines over N power cycles, writes CSV, prints medians |
 
 ⚠ The two buildfiles are **skeletons**. Copy the exact startup line, serial driver and library names from **your** BSP's `images/rpi4.build`; they're marked `<from rpi4.build>`. I couldn't run them here (no QNX licence or Pi in this environment).
 
@@ -60,7 +60,7 @@ You get two clocks:
 ### L1. Prepare the bench (once)
 
 1. USB-UART on Pi-1 pins 8/10/6 to the laptop (cable **C10** in [Connections](../../01_Home-Lab/Connections.md)).
-2. Laptop: `pip install pyserial`, then check the script with `python boot_times.py --selftest`.
+2. Laptop: `pip install pyserial`, then check the script with `python boot_times.py --selftest`. The script is in [`05_Operating-System/boot-timing/`](../boot-timing/).
 3. Add to `config.txt` on the SD card, and keep it the **same for every variant**:
    ```ini
    uart_2ndstage=1      # firmware logs to the UART -> gives T0 close to power-on

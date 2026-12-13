@@ -1,0 +1,25 @@
+#!/bin/sh
+# /init of the small EARLY initramfs (the Linux counterpart of a QNX primary IFS).
+# The Pi firmware loads it next to the kernel (config.txt: initramfs initramfs.cpio.gz followkernel).
+# 1. start the critical function at once  2. mount the real root filesystem  3. hand over to it
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+exec >/dev/console 2>&1
+
+/bin/bootmark INITRAMFS_START
+# --- the critical function would start here (camera, CAN heartbeat, ...) ---
+/bin/bootmark CRITICAL_READY
+
+# wait (max ~10 s) for the SD card's root partition
+ROOTDEV=/dev/mmcblk0p2
+i=0
+while [ ! -b "$ROOTDEV" ] && [ $i -lt 1000 ]; do sleep 0.01; i=$((i + 1)); done
+if ! mount -o ro "$ROOTDEV" /newroot; then
+    echo "initramfs: cannot mount $ROOTDEV, dropping to a shell"; exec /bin/sh
+fi
+/bin/bootmark ROOTFS_MOUNTED
+
+umount /proc /sys
+mount --move /dev /newroot/dev
+exec switch_root /newroot /sbin/init

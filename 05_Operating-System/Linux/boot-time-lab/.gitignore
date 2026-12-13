@@ -1,0 +1,4 @@
+bootmark
+initramfs.cpio.gz
+initramfs-root/
+results*.csv

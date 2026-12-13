@@ -1,0 +1,5 @@
+#!/bin/sh
+# Variant A/B: the critical function starts as the FIRST init script of the full root filesystem.
+case "$1" in
+  start) /usr/bin/bootmark CRITICAL_READY > /dev/console ;;
+esac

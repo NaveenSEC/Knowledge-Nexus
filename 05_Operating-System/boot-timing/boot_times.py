@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""boot_times.py - measure QNX boot markers from the Pi's serial console.
+"""boot_times.py - measure boot markers (QNX, Linux, AUTOSAR on Linux) from the Pi's serial console.
 
 Runs on the laptop (Windows or Linux) with the USB-UART of the Pi (cable C10).
 For each run you power-cycle the Pi; the script takes the FIRST byte it
@@ -23,7 +23,7 @@ import statistics
 import sys
 import time
 
-MARKERS = ["SCRIPT_START", "CRITICAL_READY", "IFS2_MOUNTED", "FULL_READY"]
+MARKERS = ["SCRIPT_START", "CRITICAL_READY", "IFS2_MOUNTED", "FULL_READY"]   # selftest only; any MARK_<NAME> is recorded
 MARK_RE = re.compile(r"MARK_([A-Z0-9_]+)(?:\s+t=(\d+)\s*ms)?")
 CSV_FIELDS = ["label", "run", "marker", "host_ms", "pi_ms"]
 
@@ -78,8 +78,10 @@ def summarize(path):
         for row in csv.DictReader(f):
             data.setdefault(row["label"], {}).setdefault(row["marker"], []).append(float(row["host_ms"]))
     labels = list(data)
-    markers = [m for m in MARKERS if any(m in data[l] for l in labels)]
-    markers += sorted({m for l in labels for m in data[l]} - set(markers))
+    every = {m for l in labels for m in data[l]}
+    # order markers by when they happen (median over all labels)
+    markers = sorted(every, key=lambda m: statistics.median(
+        [v for l in labels for v in data[l].get(m, [])]))
     out = ["Time from first console byte (T0), milliseconds: median [min-max] (n)", ""]
     out.append(f"{'marker':<16}" + "".join(f"{l:>28}" for l in labels))
     for m in markers:

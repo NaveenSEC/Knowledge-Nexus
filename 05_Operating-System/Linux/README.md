@@ -56,6 +56,7 @@ Yocto image, A/B partitions, both dm-verity protected, signed with the OEM key
 
 ## Hands-on
 
+- **[Build a Linux image from scratch for Raspberry Pi 4](Build-Linux-Image-Raspberry-Pi-4.md)**: Buildroot, flashing, boot flow step by step, boot-time lab (quiet, early initramfs).
 - **[Home Lab guide 2](../../01_Home-Lab/02-Raspberry-Pi-Linux.md)**: install, measure with Lynis, harden 10 controls, check each one, seccomp example.
 - [Dragon Q6A feature verification](../../02_Development-Boards/Dragon-Q6A-QCS6490/Secure-Boot-and-APDP/Feature-Verification.md): `verify_security.sh` checks many of these settings automatically.
 - [Coding Rules](../../10_Coding-Rules/) for the C code that runs on top.

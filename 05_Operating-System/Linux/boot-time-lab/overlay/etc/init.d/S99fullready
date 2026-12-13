@@ -1,0 +1,5 @@
+#!/bin/sh
+# All variants: the LAST init script; the system is fully up.
+case "$1" in
+  start) /usr/bin/bootmark FULL_READY > /dev/console ;;
+esac
