@@ -126,6 +126,7 @@ nav:
       - Linux:
           - 05_Operating-System/Linux/README.md
           - Build a Linux image for Raspberry Pi 4: 05_Operating-System/Linux/Build-Linux-Image-Raspberry-Pi-4.md
+          - Ways to build Linux (Yocto, Buildroot, ...): 05_Operating-System/Linux/Ways-to-Build-Linux.md
       - Android:
           - 05_Operating-System/Android/README.md
           - Build Android for Raspberry Pi 4: 05_Operating-System/Android/Build-Android-Image-Raspberry-Pi-4.md
