@@ -12,7 +12,7 @@ Preview on your own computer:
 
 ```
 pip install mkdocs-material mdx_truly_sane_lists
-python website/prepare.py
+python 100_website/prepare.py
 mkdocs serve
 ```
 
