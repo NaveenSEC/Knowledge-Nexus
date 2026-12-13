@@ -21,6 +21,7 @@ Every folder has its own README that explains what is inside and how to run it.
 | | [Backprop Detection MAS](AI-Agents/Backprop_Detection_MAS/) | 20 backprop-trained agents voting on CAN-bus attacks | Project |
 | | [MAS Consensus Attack Lab](AI-Agents/MAS-Consensus-Attack-Lab/) | Byzantine attack on distributed consensus, with the W-MSR defense | Project |
 | | [Reading list](AI-Agents/Basics.md) | Papers and visual explainers on LLMs | Notes |
+| [Development Boards](Development-Boards/) | [Dragon Q6A (QCS6490)](Development-Boards/Dragon-Q6A-QCS6490/) | Edge-AI board; specs, use in this repo, comparison with SA8775P/SA8255P and other Qualcomm chips | Overview + comparison |
 | [Hardware Security Module](Hardware-Security-Module/) | [SHE](Hardware-Security-Module/SHE/) | SHE key update protocol M1–M5, Python + C99, with tests | Project |
 | | [TEE](Hardware-Security-Module/TEE/) | Trusted execution environments | To do |
 | | [OP-TEE](Hardware-Security-Module/OP-TEE/) | Open-source TEE for Arm TrustZone | To do |
@@ -53,6 +54,8 @@ Knowledge-Nexus/
 │   ├── Tiny_LLM_Agent/
 │   ├── Backprop_Detection_MAS/
 │   └── MAS-Consensus-Attack-Lab/
+├── Development-Boards/
+│   └── Dragon-Q6A-QCS6490/
 ├── Hardware-Security-Module/
 │   ├── SHE/
 │   ├── TEE/

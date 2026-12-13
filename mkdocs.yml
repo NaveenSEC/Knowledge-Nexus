@@ -104,6 +104,11 @@ nav:
       - Backprop Detection MAS: AI-Agents/Backprop_Detection_MAS/README.md
       - MAS Consensus Attack Lab: AI-Agents/MAS-Consensus-Attack-Lab/README.md
       - Reading list: AI-Agents/Basics.md
+  - Development Boards:
+      - Development-Boards/README.md
+      - Dragon Q6A (QCS6490):
+          - Development-Boards/Dragon-Q6A-QCS6490/README.md
+          - Comparison with other Qualcomm chips: Development-Boards/Dragon-Q6A-QCS6490/Comparison.md
   - Hardware Security Module:
       - Hardware-Security-Module/README.md
       - SHE:
