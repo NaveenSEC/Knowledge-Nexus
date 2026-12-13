@@ -10,6 +10,8 @@ Secure and safety-critical embedded code (automotive ECUs, HSM firmware, bootloa
 | [MISRA C](MISRA-C.md) | MISRA C:2012/2023: categories, directives, the rule groups you meet daily, deviations |
 | [CERT C](CERT-C.md) | SEI CERT C: rule IDs, risk levels, the most important rules with fixes |
 | [C++ rules](CPP-Rules.md) | MISRA C++:2023, AUTOSAR C++14, SEI CERT C++, C++ Core Guidelines |
+| [Secure coding guidelines](Secure-Coding-Guidelines.md) | Project-style secure coding rules (input, memory, integers, crypto/secrets, errors, concurrency, firmware/boot), hardening flags, review checklist |
+| [MISRA vs CERT vs secure coding](MISRA-vs-CERT-vs-Secure-Coding.md) | How the three differ: side-by-side table, same bug through three lenses, overlap map, which to use |
 | [Tools](Tools.md) | cppcheck (MISRA add-on), clang-tidy (CERT), Visual Studio Code Analysis, GCC/Clang flags, commercial checkers, CI |
 | [examples-c/](examples-c/) | C: [`analysis/noncompliant.c`](examples-c/analysis/noncompliant.c) (for the tools) and [`src/compliant.c`](examples-c/src/compliant.c) (runnable, self-checking) |
 | [examples-cpp/](examples-cpp/) | C++: [`analysis/noncompliant.cpp`](examples-cpp/analysis/noncompliant.cpp) and [`src/compliant.cpp`](examples-cpp/src/compliant.cpp) |
@@ -18,7 +20,7 @@ Secure and safety-critical embedded code (automotive ECUs, HSM firmware, bootloa
 
 | Standard | Owner | Language | Goal | Typical users | Licence |
 |---|---|---|---|---|---|
-| **MISRA C:2012** (+ Amendments 1–4) / **MISRA C:2023** / C:2025 | MISRA consortium (UK) | C90/C99/C11/C17 | **Safety**: predictable, analysable code | Automotive (ISO 26262), rail, medical, aerospace | Paid PDF (low cost); rule numbers and headlines are public |
+| **MISRA C:2012** (+ Amendments 1–4) / **MISRA C:2023** / **C:2025** (current) | MISRA consortium (UK) | C90/C99/C11/C17 | **Safety**: predictable, analysable code | Automotive (ISO 26262), rail, medical, aerospace | Paid PDF (low cost); rule numbers and headlines are public |
 | **MISRA C++:2023** | MISRA | C++17 | Safety; merges AUTOSAR C++14 | New automotive C++ projects | Paid PDF |
 | **AUTOSAR C++14** | AUTOSAR | C++14 | Safety + security for Adaptive AUTOSAR | Adaptive platform ECUs | Free PDF (superseded by MISRA C++:2023) |
 | **SEI CERT C / CERT C++** | Carnegie Mellon SEI | C11 / C++14 | **Security**: prevent exploitable bugs | Any security-relevant code, ISO/SAE 21434 evidence | Free online wiki |

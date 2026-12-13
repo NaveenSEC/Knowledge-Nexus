@@ -170,6 +170,8 @@ nav:
       - MISRA C: 10_Coding-Rules/MISRA-C.md
       - CERT C: 10_Coding-Rules/CERT-C.md
       - C++ rules: 10_Coding-Rules/CPP-Rules.md
+      - Secure coding guidelines: 10_Coding-Rules/Secure-Coding-Guidelines.md
+      - MISRA vs CERT vs secure coding: 10_Coding-Rules/MISRA-vs-CERT-vs-Secure-Coding.md
       - Tools: 10_Coding-Rules/Tools.md
   - AI Agents:
       - 11_AI-Agents/README.md
