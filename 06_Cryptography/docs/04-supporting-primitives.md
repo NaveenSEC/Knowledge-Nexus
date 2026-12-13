@@ -2,6 +2,8 @@
 
 [🏠 Back to index](../README.md)  ·  **Status legend:** ✅ Recommended  ·  ⚠️ Legacy / use with care  ·  ❌ Broken / do not use
 
+> 📈 **Flow diagrams** for every concept on this page, each with a *How it differs* hint: [Flow diagrams](08-flow-diagrams.md#d-hashes-macs-kdfs-rng)
+
 ---
 
 Ciphers alone aren't enough; real systems also need these building blocks.

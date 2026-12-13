@@ -20,6 +20,7 @@
 | 5 | **TLS** | [TLS 1.2 vs TLS 1.3 handshakes](docs/05-tls.md) |
 | 6 | **Comparisons** | [Master comparison tables & what to use today](docs/06-comparisons.md) |
 | 7 | **Embedded & automotive** | [Where each algorithm is used: secure boot, SHE, SecOC, UDS 0x29, V2X, OTA; side channels; key lifecycle](docs/07-embedded-automotive.md) |
+| 8 | **Flow diagrams** | [Flow diagram + *How it differs* hint for every concept](docs/08-flow-diagrams.md): Feistel/AES, all modes incl. **GCM encrypt/decrypt**, CCM, GCM-SIV, XTS, ChaCha20-Poly1305, SHA-2/3, HMAC, CMAC, HKDF, Argon2, RNG chain, RSA-OAEP/PSS, DH/ECDH, ECDSA/EdDSA, ML-KEM/ML-DSA/SLH-DSA, cert chain, secure boot, SecOC, SHE M1–M5 |
 
 ## 🛠️ Hands-on code
 

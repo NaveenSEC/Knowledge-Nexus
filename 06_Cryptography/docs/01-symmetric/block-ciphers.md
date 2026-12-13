@@ -2,6 +2,8 @@
 
 [🏠 Back to index](../../README.md)  ·  **Status legend:** ✅ Recommended  ·  ⚠️ Legacy / use with care  ·  ❌ Broken / do not use
 
+> 📈 **Flow diagrams** for every concept on this page, each with a *How it differs* hint: [Flow diagrams](../08-flow-diagrams.md#a-block-ciphers)
+
 ---
 
 The **same key** encrypts and decrypts. Security rests on two ideas from Claude Shannon:

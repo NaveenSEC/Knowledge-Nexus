@@ -2,6 +2,8 @@
 
 [🏠 Back to index](../../README.md)  ·  **Status legend:** ✅ Recommended  ·  ⚠️ Legacy / use with care  ·  ❌ Broken / do not use
 
+> 📈 **Flow diagrams** for every concept on this page, each with a *How it differs* hint: [Flow diagrams](../08-flow-diagrams.md#e-asymmetric)
+
 ---
 
 Uses a **mathematically linked key pair**. The public key can be shared with anyone; the private key never leaves its owner.

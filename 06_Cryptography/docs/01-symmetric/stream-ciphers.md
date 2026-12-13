@@ -2,6 +2,8 @@
 
 [🏠 Back to index](../../README.md)  ·  **Status legend:** ✅ Recommended  ·  ⚠️ Legacy / use with care  ·  ❌ Broken / do not use
 
+> 📈 **Flow diagrams** for every concept on this page, each with a *How it differs* hint: [Flow diagrams](../08-flow-diagrams.md#c-stream-ciphers)
+
 ---
 
 Stream ciphers generate a pseudo-random **keystream** from a key and nonce, then XOR it with the data one bit or byte at a time. Ideal for continuous streams, network traffic and devices without AES hardware.

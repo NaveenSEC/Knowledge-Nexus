@@ -2,6 +2,8 @@
 
 [🏠 Back to index](../README.md)  ·  **Status legend:** ✅ Recommended  ·  ⚠️ Legacy / use with care  ·  ❌ Broken / do not use
 
+> 📈 **Flow diagrams** for every concept on this page, each with a *How it differs* hint: [Flow diagrams](08-flow-diagrams.md#tls-13)
+
 ---
 
 TLS uses **asymmetric crypto** to authenticate the server and agree on keys, then **symmetric crypto** for the data.

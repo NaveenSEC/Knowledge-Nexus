@@ -2,6 +2,8 @@
 
 [🏠 Back to index](../../README.md)  ·  **Status legend:** ✅ Recommended  ·  ⚠️ Legacy / use with care  ·  ❌ Broken / do not use
 
+> 📈 **Flow diagrams** for every concept on this page, each with a *How it differs* hint: [Flow diagrams](../08-flow-diagrams.md#b-modes-of-operation)
+
 ---
 
 A block cipher alone only encrypts one block. A **mode** defines how to encrypt messages longer than a block and how blocks are chained.
@@ -57,16 +59,43 @@ flowchart LR
 
 **GCM = CTR mode for encryption + GHASH for authentication.** It is an *AEAD* (Authenticated Encryption with Associated Data) mode: it provides confidentiality **and** integrity, and can also authenticate unencrypted headers (the "associated data").
 
+**Encrypt** (96-bit nonce):
+
 ```mermaid
-flowchart LR
-    P["Plaintext"] --> CTR["AES-CTR"] --> C["Ciphertext"]
-    C --> G["GHASH<br/>(multiplication in GF(2¹²⁸))"]
-    AAD["Associated data<br/>(e.g. headers)"] --> G
-    G --> T["Auth tag (128-bit)"]
+flowchart TB
+    K["Key K"]:::secret
+    IV["IV / nonce (96 bit)<br/>NEVER repeat per key"]
+    K --> EH("E(K, 0¹²⁸)") --> H["Hash key H"]
+    IV --> J0["J0 = IV ‖ 0…01"]
+    J0 --> INC("inc32: J0+1, J0+2, …")
+    INC --> ECTR("E(K, counter i)") --> KS["Keystream blocks"]
+    P["Plaintext P1 … Pn"] --> XP(("⊕"))
+    KS --> XP --> C["Ciphertext C1 … Cn"]:::out
+    AAD["AAD: associated data<br/>(header, IDs: sent in clear)"] --> GH
+    C --> GH("GHASH with H:<br/>AAD ‖ pad ‖ C ‖ pad ‖ len(AAD) ‖ len(C)<br/>multiply-and-add in GF(2¹²⁸)")
+    H --> GH
+    GH --> S["S"]
+    J0 --> EJ0("E(K, J0)") --> XT(("⊕"))
+    S --> XT --> T["Tag T (128 bit, may be truncated)"]:::out
+    classDef secret fill:#f8d7da,stroke:#c00
+    classDef out fill:#d4edda,stroke:#2a7
+```
+
+**Decrypt:** check the tag *before* releasing any plaintext.
+
+```mermaid
+flowchart TB
+    RX["Received: IV, AAD, C, T"] --> GH("Recompute GHASH over AAD and C,<br/>then T' = E(K, J0) ⊕ S")
+    GH --> CMP{"T' == T ?<br/>(constant-time compare)"}
+    CMP -- "no" --> REJ["Reject: return error,<br/>release NO plaintext"]
+    CMP -- "yes" --> DEC("CTR decrypt: P = C ⊕ E(K, J0+i)") --> OUT["Plaintext P"]
+    style REJ fill:#f8d7da,stroke:#c00
+    style OUT fill:#d4edda,stroke:#2a7
 ```
 
 - ✅ Fast (parallel, hardware-accelerated with AES-NI + CLMUL), tamper-evident.
 - ⚠️ Uses a 96-bit nonce that must **never** repeat per key; reuse breaks both confidentiality and authentication. AES-GCM-SIV is a nonce-misuse-resistant alternative.
+- 💡 **How GCM differs** from CTR, CCM, ChaCha20-Poly1305 and GCM-SIV, plus flows for CCM, GCM-SIV, CFB, OFB and XTS: see [Flow diagrams → GCM](../08-flow-diagrams.md#gcm-encrypt).
 
 ## ➕ Added: other modes
 

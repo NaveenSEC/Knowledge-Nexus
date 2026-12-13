@@ -2,6 +2,8 @@
 
 [🏠 Back to index](../../README.md)  ·  **Status legend:** ✅ Recommended  ·  ⚠️ Legacy / use with care  ·  ❌ Broken / do not use
 
+> 📈 **Flow diagrams** for every concept on this page, each with a *How it differs* hint: [Flow diagrams](../08-flow-diagrams.md#hybrid-key-exchange)
+
 ---
 
 **Hybrid** means running a **classical** algorithm and a **post-quantum** algorithm *together*, and combining their outputs so the result is secure as long as **at least one** of them is unbroken.

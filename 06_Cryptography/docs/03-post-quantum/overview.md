@@ -2,6 +2,8 @@
 
 [🏠 Back to index](../../README.md)  ·  **Status legend:** ✅ Recommended  ·  ⚠️ Legacy / use with care  ·  ❌ Broken / do not use
 
+> 📈 **Flow diagrams** for every concept on this page, each with a *How it differs* hint: [Flow diagrams](../08-flow-diagrams.md#f-post-quantum)
+
 ---
 
 A large quantum computer running **Shor's algorithm** would break RSA, DH, DSA and ECC. **Grover's algorithm** only halves symmetric security (AES-128 → about 64-bit, AES-256 → about 128-bit), so **AES-256 stays safe**.

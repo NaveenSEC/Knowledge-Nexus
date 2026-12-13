@@ -2,6 +2,8 @@
 
 [🏠 Back to index](../../README.md)  ·  **Status legend:** ✅ Recommended  ·  ⚠️ Legacy / use with care  ·  ❌ Broken / do not use
 
+> 📈 **Flow diagrams** for every concept on this page, each with a *How it differs* hint: [Flow diagrams](../08-flow-diagrams.md#ecdh-x25519)
+
 ---
 
 Same ideas as DH and DSA, but performed on points of an elliptic curve `y² = x³ + ax + b` over a finite field.

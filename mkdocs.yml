@@ -153,6 +153,7 @@ nav:
       - TLS: 06_Cryptography/docs/05-tls.md
       - Comparisons: 06_Cryptography/docs/06-comparisons.md
       - Embedded and automotive: 06_Cryptography/docs/07-embedded-automotive.md
+      - Flow diagrams (every concept): 06_Cryptography/docs/08-flow-diagrams.md
       - Python labs: 06_Cryptography/labs/README.md
       - C programs (Visual Studio): 06_Cryptography/C-Programs/README.md
       - C++ programs (Visual Studio): 06_Cryptography/CPP-Programs/README.md

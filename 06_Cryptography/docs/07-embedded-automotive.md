@@ -2,6 +2,8 @@
 
 [🏠 Back to index](../README.md)  ·  **Status legend:** ✅ Recommended  ·  ⚠️ Legacy / use with care  ·  ❌ Broken / do not use
 
+> 📈 **Flow diagrams** for every concept on this page, each with a *How it differs* hint: [Flow diagrams](08-flow-diagrams.md#g-protocols-and-automotive)
+
 ---
 
 The same algorithms as in the rest of this guide, placed where they are actually used on an ECU or SoC, with links to the other parts of this repo.
@@ -55,4 +57,5 @@ The same algorithms as in the rest of this guide, placed where they are actually
 
 ---
 
-⬅️ [📊 Comparisons](06-comparisons.md)  ·  🏠 [Index](../README.md)
+⬅️ [📊 Comparisons](06-comparisons.md)  ·  🏠 [Index](../README.md)  ·  [📈 Flow diagrams](08-flow-diagrams.md) ➡️
+
