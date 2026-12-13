@@ -36,16 +36,79 @@ Do **B** to get a full working system, then **C** to learn what's inside. Route 
 
 **Windows users:** QNX's docs state Linux as the host. **WSL2 + Ubuntu 22.04/24.04** gives you that Linux on your Windows laptop, but QNX doesn't list it explicitly, so I haven't confirmed it. If anything fails in WSL, use a Linux PC or a Linux VM. Keep the build inside the WSL home folder (`~/`), not under `/mnt/c`, because it's much faster.
 
-**Oracle VirtualBox (or VMware) also works:** an Ubuntu 22.04/24.04 VM is a real Linux host, which is all the CTI asks for (QNX's docs don't mention VMs either way; I haven't tested it).
-- Give the VM 4+ CPUs, 8 GB RAM if possible, and a 60 GB+ disk.
-- Build on the VM's own disk (`~/qnx/...`), not in a shared folder (`/media/sf_*`): shared folders are slow and can break file permissions.
-- Use the NAT network adapter (default). The build downloads packages with your myQNX login.
-- To flash, copy `build/rpi4/rpi4.img` to Windows through a shared folder and write it with Raspberry Pi Imager on Windows. That's easier than passing the card reader through to the VM.
-- If WSL2/Hyper-V is enabled in Windows, VirtualBox runs on Hyper-V and can be slower. If the build crawls, try WSL2 instead.
+**Oracle VirtualBox (or VMware) also works:** an Ubuntu VM is a real Linux host, which is all the CTI asks for. Follow **[B0. Set up Ubuntu in Oracle VirtualBox](#b0-set-up-ubuntu-in-oracle-virtualbox-if-you-have-no-linux-pc)** below.
 
 ---
 
 ## Route B: build the full image with the Custom Target Image (CTI)
+
+### B0. Set up Ubuntu in Oracle VirtualBox (if you have no Linux PC)
+
+An Ubuntu VM on your Windows laptop is enough for Route B (CTI) and Route C (BSP). QNX SDP 8.0.5 lists Ubuntu Desktop 22.04 and 24.04 LTS as supported 64-bit hosts. QNX's docs don't mention running the host in a VM either way, so this setup is **not tested by QNX or by me**; nothing in the build needs real hardware, though.
+
+**1. Check the laptop**
+
+| Need | Why |
+|---|---|
+| Free disk on Windows: **100 GB+** | VM disk (Ubuntu + QNX SDP + CTI build) plus room for snapshots |
+| RAM: 16 GB in the laptop (8 GB for the VM) | The CTI build compiles many packages in parallel |
+| CPU virtualisation (VT-x / AMD-V) **enabled in BIOS/UEFI** | Without it, 64-bit Ubuntu won't start. Check Task Manager → Performance → CPU → "Virtualization: Enabled" |
+
+**2. Create the VM** (VirtualBox → *New*)
+
+| Setting | Value |
+|---|---|
+| ISO | Ubuntu Desktop 24.04 LTS (or 22.04), 64-bit |
+| Base memory | **8192 MB** (6144 MB minimum) |
+| Processors | **4** or more (half your cores) |
+| Hard disk | **100 GB, dynamically allocated** (VDI): grows only as it's used |
+| Network | **NAT** (default): internet for package downloads and myQNX |
+| Display | 128 MB video memory (comfort only; the build has no graphics needs) |
+
+Install Ubuntu normally. Then in Ubuntu:
+```bash
+sudo apt update && sudo apt full-upgrade -y
+sudo apt install -y build-essential dkms linux-headers-$(uname -r) bzip2
+```
+
+**3. Install the Guest Additions** (shared folders, clipboard, screen size)
+
+VirtualBox menu **Devices → Insert Guest Additions CD image…**, then:
+```bash
+cd /media/$USER/VBox_GAs_*/ && sudo ./VBoxLinuxAdditions.run
+sudo usermod -aG vboxsf $USER          # allow your user to use shared folders
+sudo reboot
+```
+
+**4. Add one shared folder, only for finished images**
+
+VM **Settings → Shared Folders → +**: Folder path `D:\QNX-Out` (create it on Windows first), Folder name `qnxout`, tick **Auto-mount**. In Ubuntu it appears as `/media/sf_qnxout`.
+Use it only to **copy results out**. Build on the VM's own disk (`~/qnx/...`): shared folders are slow and can break file permissions.
+
+**5. Check the VM**
+```bash
+nproc            # should show the CPUs you gave it
+free -h          # ~8 GB
+df -h ~          # plenty of free space
+ping -c 2 gitlab.com
+ls /media/sf_qnxout   # works after the reboot (empty is fine)
+```
+
+**6. Take a snapshot**
+
+VirtualBox **Machine → Take Snapshot** → "clean Ubuntu". If a later step breaks the VM, restore it in a minute.
+
+**7. Continue with B1** inside the VM. Everything from B1 to B6 runs in the VM's terminal. Keep `options_file` (your myQNX login) inside the VM, with `chmod 600`.
+
+**8. After the build** (B7), copy the image out and flash it on Windows:
+```bash
+cp ~/qnx-cti/build/rpi4/rpi4.img /media/sf_qnxout/          # the clone from B3
+```
+Then use Raspberry Pi Imager **on Windows** with `D:\QNX-Out\rpi4.img`. Writing the SD card from inside the VM is possible (USB passthrough), but needs more setup and risks picking the wrong disk.
+
+**9. Serial console and SSH stay on Windows.** Open the USB-UART (cable C10) with PuTTY or Tera Term on Windows; you don't need to pass it into the VM. SSH to the Pi from Windows (`ssh -m hmac-sha2-256 qnxuser@qnxpi.local`) or from the VM. With NAT, the VM can reach the Pi, but the Pi can't open connections back into the VM.
+
+**If the VM is very slow:** when Hyper-V or WSL2 is enabled in Windows, VirtualBox runs on top of Hyper-V. A small **green turtle** icon in the VM's status bar shows this. Either turn off Hyper-V/WSL2 features (Windows Features), or use WSL2 for the build instead of VirtualBox.
 
 ### B1. Prepare the Linux host (once)
 
@@ -115,7 +178,7 @@ If it fails while installing packages ("Failed to synchronize repositories ...")
 ### B7. Write the image to the microSD card
 
 **Easiest (Windows or Linux): Raspberry Pi Imager**
-1. From WSL, copy the image to Windows: `cp build/rpi4/rpi4.img /mnt/c/Users/<you>/Downloads/`
+1. Copy the image to Windows. From WSL: `cp build/rpi4/rpi4.img /mnt/c/Users/<you>/Downloads/`. From the VirtualBox VM: `cp build/rpi4/rpi4.img /media/sf_qnxout/` (see [B0](#b0-set-up-ubuntu-in-oracle-virtualbox-if-you-have-no-linux-pc), step 8).
 2. Raspberry Pi Imager → **Device:** Raspberry Pi 4 → **OS:** *Use custom* → pick `rpi4.img` → **Storage:** your SD card → *Next*.
 3. When it asks about OS customisation, choose **No**. Those settings are for Raspberry Pi OS, not QNX.
 
