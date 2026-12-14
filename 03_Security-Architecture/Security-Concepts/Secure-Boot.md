@@ -1,5 +1,8 @@
 # Secure Boot
 
+> [!WARNING]
+> **Heads-up: how this content was made.** Written from public documents (Qualcomm whitepapers, Arm/TF-A, Android AVB, NXP public notes) **with the help of Claude** (Anthropic's AI assistant). No NDA content: fuse maps, key formats and internal profiles stay out. ⛔ marks irreversible steps.
+
 Secure boot makes a device run only software that its maker authorised. Each stage of the boot checks the signature of the next stage before running it, starting from code that can't be changed.
 
 ## The concept (any chip)
@@ -10,6 +13,65 @@ Secure boot makes a device run only software that its maker authorised. Each sta
 - **Anti-rollback:** a version number in the image is compared with a counter in fuses, so old, vulnerable images are refused
 - **Binding:** images can be tied to one manufacturer, one product, or even one device's serial number
 - **Enforcement:** blowing the "secure boot enable" fuse is permanent; from then on unsigned images do not boot
+
+## Flow 1: chain of trust, stage by stage
+
+```mermaid
+flowchart LR
+    PWR([Power-on reset]) --> ROM["Boot ROM (immutable)<br/>reads fuses: SB enable,<br/>root-key hash, ARB counters"]
+    ROM -->|"verify sig + SVN"| BL1["1st-stage loader<br/>(PBL→XBL / BL2 / SBL)"]
+    BL1 -->|"verify"| TEE["Secure monitor + TEE<br/>(BL31 + OP-TEE / QTEE)"]
+    BL1 -->|"verify"| HYP["Hypervisor<br/>(QNX / Gunyah / Xen)"]
+    HYP -->|"verify"| OS["OS kernels<br/>(QNX IFS, Linux, Android boot.img)"]
+    OS -->|"dm-verity / AVB hashtree"| FS["Root file systems<br/>(verified on read)"]
+    HSM["HSM / TME<br/>(keys, crypto, counters)"] -.-> ROM
+    HSM -.-> BL1
+```
+
+## Flow 2: what happens inside one verification step
+
+```mermaid
+flowchart TB
+    S([Stage N wants to start stage N+1]) --> L["Load image + signed header/metadata<br/>into protected RAM (not executable yet)"]
+    L --> K["Check certificate chain:<br/>hash(root public key) == fuse value"]
+    K -- mismatch --> X["Fail: recovery / download mode,<br/>log + DTC"]
+    K -- ok --> R{"Root key revoked?<br/>(revocation fuse / list)"}
+    R -- yes --> X
+    R -- no --> M["Check metadata bindings:<br/>HW ID, OEM ID, product ID,<br/>serial (if debug image), lifecycle"]
+    M -- mismatch --> X
+    M -- ok --> H["Hash image (SHA-256/384)<br/>compare with signed hash table"]
+    H -- mismatch --> X
+    H -- ok --> V{"image.SVN ≥ ARB counter?"}
+    V -- no --> X
+    V -- yes --> G["Double-check result<br/>(glitch hardening)"]
+    G --> P["Lock image memory (MPU / SMMU / XPU),<br/>so it can't be changed after the check"]
+    P --> J["Jump to stage N+1<br/>(never re-read from external flash)"]
+    J --> C{"Commit policy reached?<br/>(booted OK)"}
+    C -- yes --> U["Raise ARB counter if SVN higher<br/>(see anti-rollback page)"]
+```
+
+The "lock after verify" step is the lesson from CVE-2024-45555 (image overwritten after verification).
+
+## Flow 3: provisioning (factory) → enforcement
+
+```mermaid
+sequenceDiagram
+    participant F as Factory station (HSM-backed)
+    participant D as Device (open part)
+    F->>D: Flash signed images (test that they boot while still open)
+    F->>D: Program root-key hash into OTP ⛔
+    F->>D: Program OEM ID / product ID / anti-rollback start values ⛔
+    D-->>F: Read back + verify fuse values
+    F->>D: Boot test with signed images (still not enforced)
+    F->>D: Blow "secure boot enable" ⛔
+    F->>D: Close debug (see Secure JTAG) ⛔ and write-lock fuse regions ⛔
+    D-->>F: Reboot: unsigned test image must FAIL, signed must PASS (negative + positive test)
+    F->>F: Log serial, fuse state, result (traceability)
+```
+
+## Anti-rollback and secure flashing
+
+Where the counter lives (OTP thermometer bits, RPMB, HSM monotonic counters, TF-A/TF-M NV counters) and how it is updated power-fail-safe: [Anti-rollback storage](../Secure-Flashing/Anti-Rollback-Storage.md). How images get onto the ECU: [Secure flashing](../Secure-Flashing/README.md). Which regulation requires what: [Regulations mapping](Regulations-Mapping.md#31-secure-boot).
 
 ## How Qualcomm's secure boot changed across generations
 

@@ -99,6 +99,11 @@ nav:
           - Secure Boot: 03_Security-Architecture/Security-Concepts/Secure-Boot.md
           - Secure JTAG: 03_Security-Architecture/Security-Concepts/Secure-JTAG.md
           - Root of Trust and Fuses: 03_Security-Architecture/Security-Concepts/Root-of-Trust.md
+          - Regulations mapping (21434, R155, R156, GB 44495/44496): 03_Security-Architecture/Security-Concepts/Regulations-Mapping.md
+      - Secure Flashing:
+          - 03_Security-Architecture/Secure-Flashing/README.md
+          - Anti-rollback storage: 03_Security-Architecture/Secure-Flashing/Anti-Rollback-Storage.md
+          - Learnings from OEMs and Tier-1s: 03_Security-Architecture/Secure-Flashing/OEM-Tier1-Learnings.md
       - Diagnostic Sessions (0x27 / 0x29): 03_Security-Architecture/Diagnostic-Sessions/README.md
       - HSM Concept: 03_Security-Architecture/HSM-Concept/README.md
       - RH850 Secure Boot: 03_Security-Architecture/RH850-Secure-Boot/README.md
@@ -174,6 +179,7 @@ nav:
       - Comparisons: 06_Cryptography/docs/06-comparisons.md
       - Embedded and automotive: 06_Cryptography/docs/07-embedded-automotive.md
       - Flow diagrams (every concept): 06_Cryptography/docs/08-flow-diagrams.md
+      - Chinese SM2, SM3, SM4 (SM9, ZUC): 06_Cryptography/docs/09-chinese-sm-algorithms.md
       - Python labs: 06_Cryptography/labs/README.md
       - C programs (Visual Studio): 06_Cryptography/C-Programs/README.md
       - C++ programs (Visual Studio): 06_Cryptography/CPP-Programs/README.md
@@ -250,4 +256,5 @@ nav:
           - 20_Regulatory/CRA/README.md
           - What you need to implement: 20_Regulatory/CRA/01-Implementation.md
           - FAQ: 20_Regulatory/CRA/02-FAQ.md
+      - RED Delegated Act: 20_Regulatory/RED-DA/README.md
   - Development hints: Development-Hints.md

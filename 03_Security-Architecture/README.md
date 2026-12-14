@@ -8,6 +8,7 @@ Security concepts, designs and features for automotive ECUs and SoCs.
 | Folder | Topic | Status |
 |---|---|---|
 | [Security-Concepts](Security-Concepts/) | One page per concept (secure boot, secure JTAG, root of trust), with how it differs across Qualcomm chips | Concept pages + diagram |
+| [Secure-Flashing](Secure-Flashing/README.md) | UDS reprogramming sequence, FBL state machine, anti-rollback counter storage (OTP, RPMB, HSM NVM, TF-A/TF-M, TPM) with power-fail-safe updates, OEM/Tier-1 learnings (VW SFD, Stellantis SGW, GM SPS2/SDAC, Uptane) | 3 pages + flow diagrams |
 | [Diagnostic-Sessions](Diagnostic-Sessions/) | UDS diagnostic security: Security Access (0x27) and Authentication (0x29), with sequence and comparison diagrams | Notes + 12 diagrams |
 | [HSM-Concept](HSM-Concept/) | How a hardware security module works inside a microcontroller | Overview + diagram |
 | **Chip secure boot (one folder per chip)** | | |

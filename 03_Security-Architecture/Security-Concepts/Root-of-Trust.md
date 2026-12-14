@@ -9,6 +9,40 @@ Everything in secure boot and secure debug rests on a small set of things an att
 - **Write-locking:** after provisioning, lock bits stop anyone changing those fuse regions again
 - **Key hierarchy:** hardware keys derived inside the chip and never exposed; software sees only handles or wrapped keys
 
+> [!WARNING]
+> **Heads-up: how this content was made.** Written from public documents **with the help of Claude** (Anthropic's AI assistant). No fuse maps or key formats from NDA documents. ⛔ marks irreversible steps.
+
+### What sits in OTP and who reads it
+
+```mermaid
+flowchart TB
+    subgraph OTP["OTP / eFuse array"]
+        RK["Root-key hash(es)<br/>+ revocation bits"]
+        SB["Secure-boot enable ⛔"]
+        ARB["Anti-rollback fields<br/>(thermometer bits)"]
+        DBG["Debug-disable bits per domain ⛔"]
+        ID["OEM ID / product ID"]
+        HUK["Hardware unique key<br/>(read-blocked, only to crypto engine)"]
+        LCK["Write-lock / read-lock bits ⛔"]
+    end
+    ROM["Boot ROM"] --> RK & SB & ARB & ID
+    DAP["Debug access port logic"] --> DBG
+    CE["Crypto engine / HSM / TME"] --> HUK
+    CE --> KDF["Derived keys:<br/>storage key, RPMB key,<br/>attestation key"]
+```
+
+### Key revocation / rotation flow
+
+```mermaid
+flowchart LR
+    A["Key 0 compromised"] --> B["Sign new images with key 1<br/>(hash already in OTP slot 1)"]
+    B --> C["Field update delivers key-1 images"]
+    C --> D["After all ECUs updated:<br/>blow revoke bit for key 0 ⛔"]
+    D --> E["ROM now rejects key-0 images"]
+```
+
+Plan several root-key slots from the start; a single slot means no recovery from a key compromise.
+
 ## How it works on Qualcomm chips
 
 - **QFPROM** is Qualcomm's fuse block. Blowing a fuse is a one-time operation that can't be undone.

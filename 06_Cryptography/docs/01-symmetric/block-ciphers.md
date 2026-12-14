@@ -109,7 +109,7 @@ Used in early PGP. Not broken in practice, but the 64-bit block and the existenc
 | **Serpent** ✅ | 128 | 128/192/256 | SPN, 32 rounds | AES runner-up; very conservative security margin, slower |
 | **Camellia** ✅ | 128 | 128/192/256 | Feistel, 18/24 rounds | Japanese standard, security comparable to AES, supported in TLS and ISO |
 | **ARIA** ✅ | 128 | 128/192/256 | SPN | South Korean national standard |
-| **SM4** ✅ | 128 | 128 | Unbalanced Feistel, 32 rounds | Chinese national standard (used in Chinese TLS/WAPI) |
+| **SM4** ✅ | 128 | 128 | Unbalanced Feistel, 32 rounds | Chinese national standard (used in Chinese TLS/WAPI); see [SM2, SM3, SM4](../09-chinese-sm-algorithms.md) |
 | **RC5 / RC6** ⚠️ | 32–128 | up to 2040 | ARX, data-dependent rotations | RC6 was an AES finalist |
 | **CAST-128** ⚠️ | 64 | 40–128 | Feistel | Older PGP default; 64-bit block |
 
