@@ -71,6 +71,8 @@ Two Raspberry Pi 4 Model B boards (QNX, and hardened Linux + CAN/UDS tester), OP
 | [NIST Cybersecurity](16_NIST-Cybersecurity/) | [NIST publications](16_NIST-Cybersecurity/) | • 63 NIST FIPS / SP / IR documents with status (Dec 2026) and key takeaways<br>• PQC (FIPS 203–207, IR 8547), crypto modes, RNG (SP 800-90A/B/C), firmware, IoT, CSF 2.0, AI | Table + map |
 | [Automotive IVI Unit](17_Automotive-IVI-Unit/) | [Infotainment + Cluster + ADAS in one box](17_Automotive-IVI-Unit/) | • [Architecture](17_Automotive-IVI-Unit/01-Architecture.md): QNX Hypervisor host, Android Automotive guest, AUTOSAR on the safety MCU<br>• [OTA](17_Automotive-IVI-Unit/02-OTA.md): Uptane, A/B, UDS flashing, R156 / AIS-190<br>• [Security](17_Automotive-IVI-Unit/03-Security.md): TARA, isolation, secure boot, SecOC, IDS<br>• [ECU placement](17_Automotive-IVI-Unit/04-Vehicle-ECU-Placement.md): distributed → domain → zonal<br>• [5 OEMs](17_Automotive-IVI-Unit/05-OEM-Comparison.md): Mercedes, BYD, Toyota, Tesla, Mahindra<br>• [Best practices](17_Automotive-IVI-Unit/06-Best-Practices.md) | Guide + diagrams |
 | [SoC Hardware Attacks](18_SoC-Hardware-Attacks/) | [Hardware attacks](18_SoC-Hardware-Attacks/) | • [Attack types](18_SoC-Hardware-Attacks/01-Attack-Types.md): debug ports, buses, side channels, fault injection, microarchitectural, invasive, supply chain, boot ROM, radio<br>• [Real-world attacks 1996–2026](18_SoC-Hardware-Attacks/02-Real-World-Attacks.md): Tesla, VW/BMW gateways, RH850, Tegra, TEE.fail, DDRop<br>• [Papers, books, tools, study path](18_SoC-Hardware-Attacks/03-Papers-and-Study.md)<br>• [Countermeasures + safe lab](18_SoC-Hardware-Attacks/04-Countermeasures-and-Lab.md) | Guide + diagrams |
+| [Standards](19_Standards/) | [Standards map](19_Standards/README.md) | • ISO/SAE 21434, ISO 24089, ISO 26262, SOTIF, AUTOSAR, UDS<br>• IEC 62443, EN 303 645, EN 18031, EN 40000 (CRA)<br>• Common Criteria, SESIP, FIPS 140-3, ISO/IEC 29147/30111 | Guide + map |
+| [Regulatory](20_Regulatory/) | [Regulations overview](20_Regulatory/README.md) | • UN R155/R156, CRA, RED, NIS2, AI Act, PLD, UK PSTI, China GB 44495/44496, India AIS-189/190<br>• [CRA](20_Regulatory/CRA/README.md): [what to implement](20_Regulatory/CRA/01-Implementation.md), [FAQ (Commission, ENISA, chip vendors, automotive)](20_Regulatory/CRA/02-FAQ.md) | Guide + checklists |
 
 ## Build all C/C++ projects
 
@@ -134,6 +136,9 @@ Knowledge-Nexus/
 ├── 16_NIST-Cybersecurity/
 ├── 17_Automotive-IVI-Unit/
 ├── 18_SoC-Hardware-Attacks/
+├── 19_Standards/
+├── 20_Regulatory/
+│   └── CRA/
 └── 99_website/           ← builds the MkDocs website (prepare.py + site-only pages)
 ```
 

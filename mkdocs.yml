@@ -243,4 +243,11 @@ nav:
       - Real-world attacks: 18_SoC-Hardware-Attacks/02-Real-World-Attacks.md
       - Papers and study path: 18_SoC-Hardware-Attacks/03-Papers-and-Study.md
       - Countermeasures and lab: 18_SoC-Hardware-Attacks/04-Countermeasures-and-Lab.md
+  - Standards: 19_Standards/README.md
+  - Regulatory:
+      - 20_Regulatory/README.md
+      - CRA (Cyber Resilience Act):
+          - 20_Regulatory/CRA/README.md
+          - What you need to implement: 20_Regulatory/CRA/01-Implementation.md
+          - FAQ: 20_Regulatory/CRA/02-FAQ.md
   - Development hints: Development-Hints.md

@@ -31,6 +31,8 @@ Knowledge Nexus is a learning and research base for **embedded and automotive se
 | 16 | [NIST Cybersecurity](16_NIST-Cybersecurity/README.md) | 63 NIST publications with status (Dec 2026) and key takeaways: PQC, RNG (SP 800-90B), crypto modes, firmware, CSF, AI | [README](16_NIST-Cybersecurity/README.md) |
 | 17 | [Automotive IVI Unit](17_Automotive-IVI-Unit/README.md) | Infotainment + cluster + ADAS in one box: QNX hypervisor with Android on top, AUTOSAR MCU, hardware blocks, OTA, security, ECU placement, five OEMs compared, best practices | [Architecture](17_Automotive-IVI-Unit/01-Architecture.md) |
 | 18 | [SoC Hardware Attacks](18_SoC-Hardware-Attacks/README.md) | All hardware attack classes, 40+ real-world attacks (Tesla, gateway ECUs, RH850, TEE.fail, DDRop), white papers and study path, countermeasures | [Real-world attacks](18_SoC-Hardware-Attacks/02-Real-World-Attacks.md) |
+| 19 | [Standards](19_Standards/README.md) | Map of security and safety standards (ISO/SAE 21434, ISO 24089, ISO 26262, IEC 62443, EN 40000, Common Criteria, FIPS 140-3…) with what each is for and where it is used in this repo | [README](19_Standards/README.md) |
+| 20 | [Regulatory](20_Regulatory/README.md) | Which cybersecurity law applies to which product (UN R155/R156, CRA, RED, NIS2, AI Act, PLD, China, India, UK, US); **CRA** deep dive with implementation checklist and FAQ | [CRA](20_Regulatory/CRA/README.md) |
 | 99 | [Website](https://github.com/Naveenkumar-Balasubramanian/Knowledge-Nexus/tree/main/99_website) | Builds the MkDocs website from the repository | [README](https://github.com/Naveenkumar-Balasubramanian/Knowledge-Nexus/blob/main/99_website/README.md) |
 
 ## Brief: secure boot across chips (folder 03)
