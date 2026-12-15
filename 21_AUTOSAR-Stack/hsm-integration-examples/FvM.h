@@ -21,4 +21,5 @@ Std_ReturnType SecOC_GetRxFreshness(uint16 SecOCFreshnessValueID,
 void FvM_RxVerified(uint16 id, const uint8 fv[8]);
 /* NvM hooks: counters must survive resets */
 void FvM_NvMRestore(uint16 id, uint64 txCounter, uint64 rxLatest);
+void FvM_NvMGet(uint16 id, uint64* txCounterOut, uint64* rxLatestOut);
 #endif

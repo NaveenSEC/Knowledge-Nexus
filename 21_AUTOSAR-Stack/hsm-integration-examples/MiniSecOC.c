@@ -3,7 +3,7 @@
 #include "FvM.h"
 #include "Csm_HostStub.h"
 
-/* MAC input = DataId(16) ‖ authentic PDU ‖ full FV(64) */
+/* MAC input = DataId(16) || authentic PDU || full FV(64) */
 static uint32 build_mac_input(const uint8* pdu, const uint8 fv[8], uint8* out)
 {
     out[0] = (uint8)(SECOC_DATA_ID_SPEED >> 8); out[1] = (uint8)SECOC_DATA_ID_SPEED;
@@ -37,7 +37,7 @@ Std_ReturnType MiniSecOC_Rx(const uint8 secured[SECOC_SECURED_LEN], uint8 authPd
                           in, n, tmac, SECOC_MAC_TRUNC_BITS, &res) == E_OK && res == CRYPTO_E_VER_OK) {
             FvM_RxVerified(SECOC_FV_ID_SPEED, fv);
             memcpy(authPduOut, pdu, SECOC_AUTH_PDU_LEN);
-            return E_OK;                                       /* → PduR → Com */
+            return E_OK;                                       /* -> PduR -> Com */
         }
     }
     return E_NOT_OK;                                           /* drop + report SEv to IdsM */

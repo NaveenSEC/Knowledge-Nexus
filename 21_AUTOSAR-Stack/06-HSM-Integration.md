@@ -1,6 +1,6 @@
 # 06 · Integrating the HSM into the AUTOSAR stack: crypto stack, SecOC, secure boot, 0x27/0x29, secure debug, IdsM, secure flashing
 
-[← MCAL and I/O](05-MCAL-and-IO.md) · [Release evolution](07-Release-Evolution.md) · [Examples (C, tested)](hsm-integration-examples/README.md)
+[← MCAL and I/O](05-MCAL-and-IO.md) · [Release evolution](07-Release-Evolution.md) · [Examples (C, tested)](hsm-integration-examples/README.md) · [Run on Pi / Dragon](08-Run-on-Raspberry-Pi-and-Dragon.md)
 
 > [!WARNING]
 > **Heads-up: how this content was made.** Written from **public AUTOSAR SWS documents** (Csm, CryIf, Crypto Driver, KeyM, SecOC, Dcm, IdsM, BswM) and public HSM vendor overviews **with the help of Claude** (Anthropic's AI assistant), 15 Dec 2026. Parameter names follow the SWS (R22-11 to R25-11); tools may differ slightly. **HSM firmware interfaces, key formats, lifecycle commands and debug-unlock protocols of real chips are NDA** (NXP HSE, Infineon HSM / CSRM, Renesas ICU-M, ST): only generic placeholders are used. ⛔ marks irreversible steps.

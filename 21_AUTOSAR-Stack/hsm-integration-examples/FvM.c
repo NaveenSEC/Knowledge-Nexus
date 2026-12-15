@@ -8,6 +8,8 @@ static uint64 get64(const uint8* b) { uint64 v = 0; for (int i = 0; i < 8; i++) 
 
 void FvM_NvMRestore(uint16 id, uint64 tx, uint64 rx) { if (id < FVM_NUM_IDS) { txCounter[id] = tx; rxLatest[id] = rx; } }
 
+void FvM_NvMGet(uint16 id, uint64* tx, uint64* rx) { if (id < FVM_NUM_IDS) { *tx = txCounter[id]; *rx = rxLatest[id]; } }
+
 Std_ReturnType SecOC_GetTxFreshness(uint16 id, uint8* fv, uint32* fvLenBits)
 {
     if (id >= FVM_NUM_IDS || *fvLenBits < 64u) { return E_NOT_OK; }

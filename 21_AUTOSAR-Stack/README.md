@@ -14,7 +14,8 @@ AUTOSAR **Classic Platform (CP)** is the standard software architecture for micr
 | [05 MCAL, I/O and libraries](05-MCAL-and-IO.md) | Mcu (clocks, resets), Port, Dio, Adc, Pwm, Icu, Ocu, Gpt, Wdg, Spi, bus drivers, test drivers, IoHwAb, Complex Drivers, libraries, init order |
 | [06 HSM integration](06-HSM-Integration.md) | Crypto stack (Csm/CryIf/Crypto/KeyM), HSM IPC, configuring **secure boot, SecOC, UDS 0x27/0x29, secure debug (JTAG), IdsM, secure flashing**, with diagrams and checklists |
 | [07 Release evolution](07-Release-Evolution.md) | Last five releases **R21-11 → R25-11**: what was added, made obsolete or removed, how the memory and security stacks changed, module status matrix |
-| [hsm-integration-examples/](hsm-integration-examples/README.md) | Compilable C examples (host build with stubs): Csm MAC/verify, SecOC freshness callouts, Dcm seed/key via HSM, secure-boot status check |
+| [08 Run on Raspberry Pi / Dragon Q6A](08-Run-on-Raspberry-Pi-and-Dragon.md) | What runs where, two-board **SecOC over CAN** (SocketCAN) between Pi and Dragon, attack demos, configuration knobs |
+| [hsm-integration-examples/](hsm-integration-examples/README.md) | Buildable C examples (Visual Studio, CMake, make; no libraries): Csm MAC/verify, SecOC + freshness manager, Dcm seed/key via HSM, secure-boot gating, `secoc_node` |
 
 Related pages: [AUTOSAR security overview and Pi 4 lab](../05_Operating-System/AUTOSAR/README.md) · [Secure flashing](../03_Security-Architecture/Secure-Flashing/README.md) · [HSM hardware deep dive](../04_Hardware-Security-Module/Hardware-Deep-Dive/README.md) · [Regulations mapping](../03_Security-Architecture/Security-Concepts/Regulations-Mapping.md)
 
@@ -81,7 +82,7 @@ flowchart TB
 4. [Memory stack](04-Memory-Stack.md) and [MCAL](05-MCAL-and-IO.md).
 5. [HSM integration](06-HSM-Integration.md): crypto stack, then SecOC, secure boot, 0x29, secure debug.
 6. [Release evolution](07-Release-Evolution.md): what changed in R21-11 … R25-11 and what that means for your baseline.
-7. Build and run the [examples](hsm-integration-examples/README.md); then try the [Pi 4 AUTOSAR lab](../05_Operating-System/AUTOSAR/AUTOSAR-on-Raspberry-Pi-4.md).
+7. Build and run the [examples](hsm-integration-examples/README.md), then the [two-board lab on Pi / Dragon](08-Run-on-Raspberry-Pi-and-Dragon.md) and the [Pi 4 AUTOSAR lab](../05_Operating-System/AUTOSAR/AUTOSAR-on-Raspberry-Pi-4.md).
 
 ## References
 

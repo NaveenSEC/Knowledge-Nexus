@@ -1,1 +1,6 @@
 autosar_hsm_examples
+secoc_node
+*.nvm
+build/
+bin/
+obj/

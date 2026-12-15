@@ -266,5 +266,6 @@ nav:
       - 05 MCAL, I/O, libraries: 21_AUTOSAR-Stack/05-MCAL-and-IO.md
       - 06 HSM integration: 21_AUTOSAR-Stack/06-HSM-Integration.md
       - 07 Release evolution R21-11 to R25-11: 21_AUTOSAR-Stack/07-Release-Evolution.md
+      - 08 Run on Raspberry Pi and Dragon Q6A: 21_AUTOSAR-Stack/08-Run-on-Raspberry-Pi-and-Dragon.md
       - HSM integration examples (C): 21_AUTOSAR-Stack/hsm-integration-examples/README.md
   - Development hints: Development-Hints.md

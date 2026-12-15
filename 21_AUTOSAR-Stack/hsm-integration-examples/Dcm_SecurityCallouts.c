@@ -1,7 +1,7 @@
 /* Dcm 0x27 callouts using the HSM via Csm (USE_ASYNCH_FNC_CALL style, shown synchronous here).
  * Key = AES-CMAC(ECU-individual HSM key, seed), first 16 bytes. Attempt counter persisted. */
 #include <string.h>
-#include "Autosar_Stub_Types.h"
+#include "Dcm_SecurityCallouts.h"
 #include "Csm_HostStub.h"
 
 #define SEED_LEN       16u
