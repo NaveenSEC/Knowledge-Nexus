@@ -257,4 +257,14 @@ nav:
           - What you need to implement: 20_Regulatory/CRA/01-Implementation.md
           - FAQ: 20_Regulatory/CRA/02-FAQ.md
       - RED Delegated Act: 20_Regulatory/RED-DA/README.md
+  - AUTOSAR Stack:
+      - 21_AUTOSAR-Stack/README.md
+      - 01 Module list: 21_AUTOSAR-Stack/01-Module-List.md
+      - 02 System services: 21_AUTOSAR-Stack/02-System-Services.md
+      - 03 Communication stack: 21_AUTOSAR-Stack/03-Communication-Stack.md
+      - 04 Memory stack: 21_AUTOSAR-Stack/04-Memory-Stack.md
+      - 05 MCAL, I/O, libraries: 21_AUTOSAR-Stack/05-MCAL-and-IO.md
+      - 06 HSM integration: 21_AUTOSAR-Stack/06-HSM-Integration.md
+      - 07 Release evolution R21-11 to R25-11: 21_AUTOSAR-Stack/07-Release-Evolution.md
+      - HSM integration examples (C): 21_AUTOSAR-Stack/hsm-integration-examples/README.md
   - Development hints: Development-Hints.md

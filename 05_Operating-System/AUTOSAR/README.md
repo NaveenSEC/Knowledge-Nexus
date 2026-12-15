@@ -1,5 +1,7 @@
 # AUTOSAR security
 
+> Full stack walk-through (all BSW modules, HSM integration, release evolution R21-11 → R25-11): [21_AUTOSAR-Stack](../../21_AUTOSAR-Stack/README.md)
+
 **AUTOSAR** standardises ECU software architecture. The **Classic Platform** is static, runs on microcontrollers (AURIX, RH850, S32K) on OSEK-style RTOS, with a generated RTE. The **Adaptive Platform** is dynamic, POSIX-based and service-oriented, for high-performance computers (Qualcomm SA8xxx, NXP S32G). Both define security modules that this page maps out.
 
 ![AUTOSAR security stack](AUTOSAR_Security_Stack.png)
