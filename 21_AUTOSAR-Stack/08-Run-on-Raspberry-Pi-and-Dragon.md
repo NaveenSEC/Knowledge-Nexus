@@ -3,7 +3,7 @@
 [← AUTOSAR stack](README.md) · [HSM integration](06-HSM-Integration.md) · [Examples](hsm-integration-examples/README.md) · [Pi 4 AUTOSAR lab (Adaptive + Trampoline)](../05_Operating-System/AUTOSAR/AUTOSAR-on-Raspberry-Pi-4.md)
 
 > [!WARNING]
-> **Heads-up: how this content was made.** Written **with the help of Claude** (Anthropic's AI assistant), 15 Dec 2026, from public Radxa, Qualcomm Dragonwing, Raspberry Pi and Trampoline documentation. **What was tested:** the examples build with gcc, clang and an **arm64 cross-compiler** (Pi/Dragon architecture); the arm64 build passes all unit tests under QEMU and an arm64 receiver verified frames from an x86 transmitter; and the two-node SecOC demo was run over **UDP** (normal, replay, tamper, restart with/without NvM). **Not tested here:** SocketCAN on real CAN hardware (the build sandbox has no CAN). Lab keys only; only use an isolated bench bus, **never a vehicle**.
+> **Heads-up: how this content was made.** Written **with the help of Claude** (Anthropic's AI assistant), 15 Dec 2026, from public Radxa, Qualcomm Dragonwing, Raspberry Pi, Trampoline, CANable/candleLight and PEAK-System documentation. **What was tested:** the examples build with gcc, clang and an **arm64 cross-compiler** (Pi/Dragon architecture); the arm64 build passes all unit tests under QEMU and an arm64 receiver verified frames from an x86 transmitter; and the two-node SecOC demo was run over **UDP** (normal, replay, tamper, restart with/without NvM). **Not tested here:** SocketCAN on real CAN hardware (the build sandbox has no CAN). Lab keys only; only use an isolated bench bus, **never a vehicle**.
 
 ## 1. Short answer: what runs where
 
@@ -60,6 +60,40 @@ Frame on the bus (classic CAN, ID `0x123`, 8 bytes): `speed_hi speed_lo alive` �
 | **No hardware**: virtual CAN `vcan0` on one board | ✅ | ✅ | Run tx, rx and attacker on one machine |
 
 Qualcomm's own Dragonwing documentation describes CAN on its kits as an **SPI CAN controller + transceiver used through SocketCAN**, which is the same software interface `secoc_node` uses.
+
+### 3.1 Which USB-CAN adapter to buy
+
+**Recommendation:** two **CANable 2.0-based adapters that ship with candleLight firmware**, one for the Pi and one for the Dragon. candleLight implements the interface of the mainline Linux **`gs_usb`** driver, so the adapter shows up as `can0` on Raspberry Pi OS, Ubuntu and the Dragon's Linux with **nothing to install**. CANable 2.0 also supports **CAN FD** (useful later for longer SecOC MACs).
+
+| Pick | Type | Why | Notes |
+|---|---|---|---|
+| **DSD TECH SH-C31A** | CAN + CAN FD, CANable 2.0 based | Ships with candleLight (gs_usb); enclosure and protection circuitry | Good default |
+| **DSD TECH SH-C30A** | Classic CAN, CANable based | Ships with candleLight; cheaper | Enough for this lab (classic CAN, 8-byte frames) |
+| DSD TECH SH-C31G | CAN FD, CANable 2.0 Pro based, **galvanically isolated** | Isolation | Not needed on a two-board bench |
+| **PEAK PCAN-USB / PCAN-USB FD** | Professional | Mainline `peak_usb` driver (since kernel 3.4, CAN FD since 4.0); PCAN-View on Windows | Much more expensive; sold in India e.g. by The Engineer Store (Bengaluru) and Hubtronics |
+
+**Avoid:**
+
+- Generic **"USB-CAN analyzer" boxes with a USB-serial chip** (often sold as "USB-CAN-A" or similar): they use their own serial protocol, **not SocketCAN**, so `secoc_node can:can0` won't work with them.
+- **CANable clones shipping slcan firmware** (unless you are fine reflashing to candleLight): they appear as a virtual serial port, not a native CAN interface. Look for **"candleLight" or "gs_usb"** in the listing.
+
+**Ordering checklist:**
+
+- [ ] **2 adapters** (or 1 adapter + an MCP2515 HAT on the Pi; or none and use `vcan0` on one board)
+- [ ] **120 Ω termination** built in (switch/jumper), switched on at **both ends**
+- [ ] **Screw terminals** (easiest) or DB9 + cable
+- [ ] Short **twisted pair** for CAN_H / CAN_L plus a **GND** wire
+- [ ] Optional: galvanic isolation (not needed on the bench)
+
+**When the adapters arrive:**
+
+```bash
+dmesg | grep -i gs_usb                               # adapter detected by the mainline driver
+sudo ip link set can0 up type can bitrate 500000
+ip -details link show can0                           # then continue with 4.3
+```
+
+Product availability and prices change: check current listings before buying. No product links are endorsed here; the picks are examples of the adapter type that works.
 
 ## 4. Step by step
 
@@ -172,6 +206,7 @@ The third block is the key lesson: if an ECU forgets its freshness counter, it p
 ## References
 
 - [Radxa Dragon Q6A product page](https://docs.radxa.com/en/dragon/q6a) · [Dragon Q6A 40-pin GPIO](https://docs.radxa.com/en/dragon/q6a/hardware-use/pin-gpio)
+- [CANable 2.0 (open-source USB-CAN, candleLight firmware)](https://canable.io/index.html) · [candleLight firmware (gs_usb)](https://github.com/candle-usb/candleLight_fw) · [PEAK: PCAN interfaces on Linux](https://www.peak-system.com/fileadmin/media/linux/can-implementation.php)
 - [Radxa: MCP2515 CAN module guide (Cubie boards)](https://docs.radxa.com/en/accessories/peripherals/mcp2515-can)
 - [Qualcomm Dragonwing docs: CAN interface via SocketCAN](https://dragonwingdocs.qualcomm.com/System/Interfaces/can)
 - [Trampoline RTOS](https://github.com/TrampolineRTOS/trampoline) (POSIX target; Cortex-A7 Raspberry Pi 2 port)
